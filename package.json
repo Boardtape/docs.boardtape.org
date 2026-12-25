@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
+    "prebuild": "node scripts/fetch-history.mjs",
     "build": "astro build && node scripts/write-csp.mjs",
     "preview": "astro preview",
     "preview:cf": "wrangler dev",
