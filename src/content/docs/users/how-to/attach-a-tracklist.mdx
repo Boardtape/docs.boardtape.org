@@ -40,7 +40,9 @@ Drop the file on the **Ingest** screen, or paste its text and choose **Read the 
 1. Open the performance from the **Archive**.
 2. Choose **Edit the chapters**, change the rows, and choose **Save the edit**.
 
-   ![The chapter editor: each row has a timecode, an artist and a title to edit, the chapter it becomes, and the buttons Up, Down and Delete.](../../../../assets/screenshots/chapter-editor.png)
+   <Screenshot app="web" screen="Chapter editor">
+     ![The chapter editor with five rows: each has a timecode, an artist and a title to edit, the chapter it becomes, and the buttons Up, Down and Delete. Below them is the button Add a row.](../../../../assets/screenshots/chapter-editor.png)
+   </Screenshot>
 
 <Aside type="warning" title="Do not use the editor on an imported CUE file">
 In 0.1.0rc2, the editor misreads the times of a tracklist that came from a CUE file. It takes `00:30:00`, which is 30 seconds in a CUE file, as 30 minutes. If you save, even after changing only a title, the chapters move. Correct the CUE file and attach it again instead.

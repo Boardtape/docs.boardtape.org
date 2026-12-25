@@ -1,0 +1,62 @@
+---
+/**
+ * Screenshot — frames a picture of Boardtape's UI, and says which UI it is.
+ * Boardtape and these docs share a design, so a bare screenshot reads as part
+ * of the page.
+ *
+ *   <Screenshot app="web" screen="Ingest">
+ *     ![What the reader sees.](../../../../assets/screenshots/ingest.png)
+ *   </Screenshot>
+ */
+interface Props {
+  /** `web`: Boardtape in its own browser tab. `home-assistant`: the Home Assistant app. */
+  app: "web" | "home-assistant";
+  /** The name of the screen, as the UI's navigation has it. */
+  screen: string;
+}
+
+const { app, screen } = Astro.props;
+const labels: Record<Props["app"], string> = {
+  web: "Boardtape web UI",
+  "home-assistant": "Boardtape in Home Assistant",
+};
+---
+
+<figure data-slot="screenshot" data-app={app} class="screenshot">
+  <figcaption class="screenshot-bar">
+    <span class="screenshot-app">Screenshot: {labels[app]}</span>
+    <span>{screen}</span>
+  </figcaption>
+  <div class="screenshot-mat"><slot /></div>
+</figure>
+
+<style>
+  .screenshot {
+    margin: 1rem 0 1.5rem;
+    border: 2px solid var(--nb-border-strong);
+  }
+  /* Inverted, so that the bar belongs neither to the page nor to the picture. */
+  .screenshot-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 1rem;
+    padding: 0.25rem 0.75rem;
+    background: var(--nb-foreground);
+    color: var(--nb-background);
+    font-size: 0.8125rem;
+    line-height: 1.5rem;
+  }
+  .screenshot-app { font-weight: 700; }
+  .screenshot-mat {
+    padding: 0.75rem;
+    background: var(--nb-accent);
+  }
+  .screenshot-mat :global(p) { margin: 0; }
+  .screenshot-mat :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    outline: 1px solid var(--nb-border-strong);
+  }
+</style>
