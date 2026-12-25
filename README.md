@@ -52,10 +52,11 @@ The docs describe what exists in [Boardtape/boardtape](https://github.com/Boardt
 
 One-time setup, in the Cloudflare dashboard:
 
-1. **Workers & Pages**, **Create application**, **GitHub**: choose `Boardtape/docs.boardtape.org`. The Worker's name must be `docs-boardtape-org`, as in `wrangler.jsonc`.
-2. Build command `npm run build`, deploy command `npx wrangler deploy`, preview command `npx wrangler preview`, production branch `main`. Then **Save and Deploy**.
-3. In the Worker's **Settings**, **Build**, **Branch control**: turn on **Enable Preview Builds**.
-4. In **Settings**, **Domains & Routes**, **Add**, **Custom Domain**: enter `docs.boardtape.org`. The `boardtape.org` zone must be in the same account, with no CNAME record for `docs`.
+1. On GitHub, give the **Cloudflare Workers and Pages** app access to `Boardtape/docs.boardtape.org`.
+2. **Workers & Pages**, **Create application**, **GitHub**: choose `Boardtape/docs.boardtape.org`. If the Worker already exists, connect the repository in its **Settings**, **Build** instead. The Worker's name must be `docs-boardtape-org`, as in `wrangler.jsonc`.
+3. Build command `npm run build`, deploy command `npx wrangler deploy`, preview command `npx wrangler preview`, production branch `main`. Then **Save and Deploy**.
+4. In the Worker's **Settings**, **Build**, **Branch control**: turn on **Enable Preview Builds**.
+5. In **Settings**, **Domains & Routes**, **Add**, **Custom Domain**: enter `docs.boardtape.org`. The `boardtape.org` zone must be in the same account, with no CNAME record for `docs`.
 
 Cloudflare Web Analytics counts page views. Cloudflare adds its script to each page (automatic setup), and `scripts/write-csp.mjs` allows that script and no other from another origin. The privacy notice is on [boardtape.org](https://boardtape.org/privacy/).
 
