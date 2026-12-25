@@ -57,7 +57,7 @@ One-time setup, in the Cloudflare dashboard:
 3. In the Worker's **Settings**, **Build**, **Branch control**: turn on **Enable Preview Builds**.
 4. In **Settings**, **Domains & Routes**, **Add**, **Custom Domain**: enter `docs.boardtape.org`. The `boardtape.org` zone must be in the same account, with no CNAME record for `docs`.
 
-Leave Cloudflare Web Analytics off for this site, or allow it in `scripts/write-csp.mjs`: the policy blocks scripts from other origins.
+Cloudflare Web Analytics counts page views. Cloudflare adds its script to each page (automatic setup), and `scripts/write-csp.mjs` allows that script and no other from another origin. The privacy notice is on [boardtape.org](https://boardtape.org/privacy/).
 
 ### Beyond static
 

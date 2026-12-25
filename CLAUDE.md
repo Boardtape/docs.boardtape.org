@@ -79,7 +79,7 @@ Plain British English, short sentences, no emojis. **Boardtape** is one word and
 
 - The design system is `DESIGN.md` in Boardtape/boardtape. Change colours only through the `--nb-*` tokens in `globals.css`, for light and `[data-mode="dark"]` together. Text needs 4.5:1 on its background.
 - Square corners, no shadows, no gradients. Cobalt marks only what acts and where the reader is. Colour never carries meaning without a word.
-- Fonts are self-hosted: Overused Grotesk and Commit Mono in `public/assets/fonts/`, with their OFL notice. No font, script, style, image or analytics from another origin: the CSP blocks it.
+- Fonts are self-hosted: Overused Grotesk and Commit Mono in `public/assets/fonts/`, with their OFL notice. No font, script, style or image from another origin: the CSP blocks it. The one exception is the Cloudflare Web Analytics script, which Cloudflare adds.
 - Fonts are cached as immutable. A changed font gets a new file name.
 - Logos in `public/assets/brand/` are copies from boardtape.org. Do not redraw or recolour them.
 - Avoid new inline scripts: each adds a hash to a header line that is limited to 2,000 characters.
