@@ -17,5 +17,5 @@ For each page this touches:
 
 For every change:
 
-- [ ] `npm run build`, `npm run check` and `npm run typecheck` pass
+- [ ] `npm run build`, `npm run check`, `npm run typecheck` and `npm run check:drift` pass
 - [ ] Examples use invented names, and no real artists, titles, video IDs or secrets

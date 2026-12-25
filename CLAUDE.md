@@ -67,7 +67,8 @@ Internal links are absolute and end in a slash: `/users/how-to/upgrade/`.
 - Read `origin/main` (`git -C ../boardtape fetch`, then `git show origin/main:<path>`), not a local checkout, which may be old. The sibling repositories `../boardtape`, `../home-assistant-app` and `../boardtape.org` are **read-only** from here.
 - Where to look: `README.md` (install, settings, players), `docs/troubleshooting.md` (error codes), `docs/database.md`, `SECURITY.md`, `CONTRIBUTING.md`, `packages/server/src/boardtape/config/` (settings), `cli/`, `db/models.py`, `packages/sdk`, `CHANGELOG.md`. The code wins over prose.
 - Run each command and tutorial that you write or change.
-- User pages describe the latest release. When a release comes out, read its changelog, search for the old version (`grep -rn "0\.1\.0rc" src/content`) and update.
+- User pages describe the latest release. When a release comes out, read its changelog, set `release` in `drift.json`, run `npm run check:drift` and update what it lists.
+- `npm run check:drift` compares the reference pages with the release's code. Fix the page, not `drift.json`: an exception there is only for a page that is right. README.md says what the check cannot see.
 - Refresh the API reference with `npm run sync:openapi`, and commit both files in `openapi/`.
 - Planned or unsupported features get a stub, never a description as if they ship: `status: wip`, a `WIP` sidebar badge, and `<WorkInProgress>` at the top. The roadmap is in `../boardtape/docs/roadmap.md`.
 
@@ -93,7 +94,8 @@ npm run dev          # http://localhost:4321, no CSP and no search index
 npm run build        # production build in dist/, with search, llms.txt, .md twins and CSP
 npm run check        # Nimbus environment, structure, lint, links and types, then Diátaxis
 npm run typecheck    # Astro components
+npm run check:drift  # reference pages against Boardtape's release; needs uv and the network
 npm run preview:cf   # dist/ through Wrangler, with the real headers and 404s
 ```
 
-Before a pull request, `npm run build && npm run check && npm run typecheck` must pass. Build first: the link checker reads the built pages. After a change to layout, styles, scripts or headers, also open `npm run preview:cf` in light and dark mode, try the search, and look for CSP errors in the console. Fix a failing check at its cause; do not turn a rule off.
+Before a pull request, `npm run build && npm run check && npm run typecheck && npm run check:drift` must pass. Build first: the link checker reads the built pages. After a change to layout, styles, scripts or headers, also open `npm run preview:cf` in light and dark mode, try the search, and look for CSP errors in the console. Fix a failing check at its cause; do not turn a rule off.

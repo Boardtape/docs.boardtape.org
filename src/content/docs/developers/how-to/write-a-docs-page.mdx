@@ -51,8 +51,10 @@ If two rows fit, you have two pages. Write both, and link them.
 5. Run the checks:
 
    ```bash
-   npm run build && npm run check && npm run typecheck
+   npm run build && npm run check && npm run typecheck && npm run check:drift
    ```
+
+   The last one compares the reference pages with Boardtape's latest release. It needs [uv](https://docs.astral.sh/uv/).
 
 6. Look at the page in light and in dark mode with `npm run dev`.
 
