@@ -1,9 +1,24 @@
+import { readFileSync } from "node:fs";
 import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import nimbus, {
   defineConfig as defineNimbusConfig,
 } from "@cloudflare/nimbus-docs";
 import { tableScroll } from "@cloudflare/nimbus-docs/markdown";
+
+// The how-to groups in the rail are the `##` sections of each landing page, so the
+// two always agree. scripts/check-diataxis.mjs fails if a guide is in no section.
+const howToGroups = (audience: "users" | "developers") =>
+  readFileSync(
+    new URL(`./src/content/docs/${audience}/how-to/index.mdx`, import.meta.url),
+    "utf8",
+  )
+    .split(/^## /m)
+    .slice(1)
+    .map((section) => ({
+      label: section.split("\n", 1)[0].trim(),
+      items: Array.from(section.matchAll(/^- \[.+?\]\(\/(.+?)\/\)/gm), ([, slug]) => slug),
+    }));
 
 const nimbusConfig = defineNimbusConfig({
   site: "https://docs.boardtape.org",
@@ -21,12 +36,30 @@ const nimbusConfig = defineNimbusConfig({
   sidebar: {
     scope: "section",
     items: [
-      { label: "User Docs", autogenerate: { directory: "users" } },
+      {
+        label: "User Docs",
+        items: [
+          "users",
+          { label: "Tutorials", autogenerate: { directory: "users/tutorials" } },
+          { label: "How-to guides", items: howToGroups("users") },
+          { label: "Reference", autogenerate: { directory: "users/reference" } },
+          { label: "Explanation", autogenerate: { directory: "users/explanation" } },
+        ],
+      },
       {
         label: "Developer Docs",
         items: [
-          { autogenerate: { directory: "developers" } },
-          { label: "HTTP API reference", link: "/developers/reference/api/" },
+          "developers",
+          { label: "Tutorials", autogenerate: { directory: "developers/tutorials" } },
+          { label: "How-to guides", items: howToGroups("developers") },
+          {
+            label: "Reference",
+            items: [
+              { label: "HTTP API", link: "/developers/reference/api/" },
+              { autogenerate: { directory: "developers/reference" } },
+            ],
+          },
+          { label: "Explanation", autogenerate: { directory: "developers/explanation" } },
         ],
       },
     ],

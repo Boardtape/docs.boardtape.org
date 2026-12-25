@@ -46,7 +46,7 @@ Prohibited:
 | `public/_headers`, `scripts/write-csp.mjs` | Response headers. The build adds the CSP with script hashes. |
 | `wrangler.jsonc` | Worker `docs-boardtape-org`, serves `dist/` |
 
-`<quadrant>` is `tutorials`, `how-to`, `reference` or `explanation`, with no subfolders. The sidebar is generated from the folders. A new page also needs a link in its folder's `index.mdx`.
+`<quadrant>` is `tutorials`, `how-to`, `reference` or `explanation`, with no subfolders. The sidebar is generated from the folders, except the how-to guides: their groups and order are the `##` sections of each `how-to/index.mdx`, not `sidebar.order`. A new page also needs a link in its folder's `index.mdx`.
 
 Frontmatter:
 
