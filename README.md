@@ -44,7 +44,7 @@ Pages are MDX files in `src/content/docs/`. [Write a docs page](src/content/docs
 The docs describe what exists in [Boardtape/boardtape](https://github.com/Boardtape/boardtape), and its latest release.
 
 - **A pull request there changes what a user or developer sees:** open one here too, and merge it when the change is released.
-- **A release comes out:** read its changelog, set `release` in `drift.json`, and run `npm run check:drift`. It lists every page to update.
+- **A release comes out:** read its changelog, set `release` in `drift.json`, and run `npm run check:drift`. It lists every page to update. Then compare the screenshots in `src/assets/screenshots/` with the new UI, and take again those that differ: no check does this.
 - **The HTTP API changes:** run `npm run sync:openapi`, and commit `openapi/`. It exports `origin/main` of `../boardtape` to a temporary folder and generates the schema there. It needs [uv](https://docs.astral.sh/uv/), and leaves your checkout as it is.
 
 ### The drift check
