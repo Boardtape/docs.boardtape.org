@@ -26,6 +26,11 @@ Open <http://localhost:4321>. Search works only in a production build.
 
 CI runs the build and all checks on each pull request and on `main`.
 
+`overrides` in `package.json` holds two workarounds. Remove each when it is no longer needed:
+
+- `css-select`, `css-what` and `domutils`: patched versions, because `svgo` still asks for vulnerable ones. Remove them when `svgo` asks for `css-select` 7 and `css-what` 8.1 or later.
+- `satori` for Nimbus: our version is newer than Nimbus says it supports, and without this `npm install` fails. Remove it when Nimbus accepts our version.
+
 ## How the docs are organised
 
 The docs follow [Diátaxis](https://diataxis.fr/). There are two audiences, `users` and `developers`, and each has four quadrants. A page is in exactly one.
