@@ -54,7 +54,7 @@ One-time setup, in the Cloudflare dashboard:
 
 1. On GitHub, give the **Cloudflare Workers and Pages** app access to `Boardtape/docs.boardtape.org`.
 2. **Workers & Pages**, **Create application**, **GitHub**: choose `Boardtape/docs.boardtape.org`. If the Worker already exists, connect the repository in its **Settings**, **Build** instead. The Worker's name must be `docs-boardtape-org`, as in `wrangler.jsonc`.
-3. Build command `npm run build`, deploy command `npx wrangler deploy`, preview command `npx wrangler preview`, production branch `main`. Then **Save and Deploy**.
+3. Build command `npm run build`, deploy command `npx wrangler deploy`, preview command `npx wrangler preview`, production branch `main`. Then **Save and Deploy**. The build fetches the full Git history itself (`scripts/fetch-history.mjs`), for each page's "Updated" date.
 4. In the Worker's **Settings**, **Build**, **Branch control**: turn on **Enable Preview Builds**.
 5. In **Settings**, **Domains & Routes**, **Add**, **Custom Domain**: enter `docs.boardtape.org`. The `boardtape.org` zone must be in the same account, with no CNAME record for `docs`.
 
