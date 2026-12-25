@@ -8,8 +8,8 @@ sidebar:
 
 You need Music Assistant 2.10 or later, and an administrator account in it.
 
-1. **Add the library folder to Music Assistant.** Open its **Settings**, **Music**, and choose **Add a music source**. Search for `Local files`, and choose **Add**. Choose **Music**, open the library folder in the list, and choose **Finish**. The folder depends on where Music Assistant runs:
-   - **in Home Assistant**, open **Media folder**, then `boardtape`;
+1. **Add the library folder to Music Assistant.** Open its **Settings**, **Music**, and choose **Add a music source**. Search for `Local files`, and choose **Add**, or **+** if you already have such a source. Choose **Music**, open the library folder in the list, and choose **Finish**. The folder depends on where Music Assistant runs:
+   - **in Home Assistant**, open **Home Assistant media folder**, then `boardtape`;
    - **on another machine**, share the library folder over the network. Add the share in Music Assistant under **Settings**, **System**, **Storage**, **Add network share**, and pick it. Read-only is enough;
    - **with Docker**, mount the library folder, or the network share, in Music Assistant's container.
 
@@ -31,10 +31,11 @@ When a recording is published, Music Assistant now shows it within about half a 
 
 ## In Music Assistant 2.10
 
-Version 2.10 has other names in step 1. Add a *Filesystem (local disk)* music provider and type the path, or a *Filesystem (remote share)* provider for a network share. Leave the content type at *Music*.
+Version 2.10 has other names in step 1. Open **Settings**, **Music sources**, and choose **Add a music source**. Add a *Filesystem (local disk)* music provider and type the path, which is `/media/boardtape` in Home Assistant, or add a *Filesystem (remote share)* provider for a network share. Leave the content type at *Music*.
 
 ## If the player does not work
 
+- **Music Assistant says that the folder is already read by another source:** cancel, and choose that source in step 4.
 - **Boardtape did not find the address:** start Music Assistant and open the page again, or enter the address that you use to open Music Assistant.
 - **The token is refused:** create it in Music Assistant, not in Home Assistant, and as an administrator.
 - **The set does not appear:** check that the source reads the folder in which Boardtape published it, then choose **Send test notification**.
