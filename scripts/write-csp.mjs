@@ -27,7 +27,9 @@ for (const file of readdirSync(dist, { recursive: true })) {
 const policy = [
   "default-src 'none'",
   // 'wasm-unsafe-eval' lets Pagefind, the search, run its WebAssembly. It does not allow eval().
-  `script-src 'self' 'wasm-unsafe-eval' ${[...hashes].sort().join(" ")}`,
+  // The beacon is Cloudflare Web Analytics, which Cloudflare adds to each page.
+  // It reports to /cdn-cgi/rum on this site, so connect-src needs only 'self'.
+  `script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com/beacon.min.js/ ${[...hashes].sort().join(" ")}`,
   // Inline styles: code highlighting and the theme switch set them.
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
