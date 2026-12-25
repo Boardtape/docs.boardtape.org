@@ -19,7 +19,7 @@ You need:
 1. In Home Assistant, open **Settings**, **Apps**, and choose **Install app**. The app store opens.
 2. Find **Music Assistant**, install it, start it, and turn on **Show in sidebar**. If you already have it, check that its version is 2.10 or later.
 3. Go back to the app store. Open the menu at the top right, choose **Repositories**, and add `https://github.com/Boardtape/home-assistant-app`.
-4. Find **Boardtape** in the store and install it. Home Assistant builds the app on your machine, so this takes a minute or two.
+4. Find **Boardtape** in the store and install it. Home Assistant builds the app on your machine, so this takes a few minutes.
 5. Start Boardtape, and turn on **Show in sidebar**.
 
 You now see **Boardtape** and **Music Assistant** in the sidebar.
@@ -60,15 +60,15 @@ FILE "set.m4a" WAVE
 
 Boardtape shows its two rows. Choose your recording in the list, then choose the button that starts with **Attach to**. If Boardtape asks which tracklist to use, choose **Use this tracklist**.
 
-Open your recording from the **Archive**. When its new publish job has succeeded, the page lists two chapters: **Opening** at the start, and **Second track** at 30 seconds.
+Open your recording from the **Archive**. When its new publish job has succeeded, the page lists two chapters: **Opening** at the start, and **Second track** at 30 seconds. The performer is now **Example Performer**, because our tracklist names one.
 
 ## Show the library to Music Assistant
 
 Open **Music Assistant** from the sidebar. If this is its first start, finish its welcome steps.
 
 1. In Music Assistant, open **Settings**, **Music**, and choose **Add a music source**.
-2. Search for `Local files`, and choose **Add**.
-3. Leave **Music** chosen. Under **Folder**, open **Media folder**, then `boardtape`, and choose **Finish**.
+2. Search for `Local files`, and choose **Add**. If you already have such a source, choose **+** instead.
+3. Leave **Music** chosen. Under **Folder**, open **Home Assistant media folder**, then `boardtape`. When `/media/boardtape` is shown below the list, choose **Finish**.
 
 Music Assistant reads the folder. Look at your albums: one of them has the title of your recording. Open it, and you see two tracks, **Opening** and **Second track**.
 
