@@ -37,6 +37,20 @@ for (const file of readdirSync(root, { recursive: true }).sort()) {
   if (type === "reference" && /<Steps\b/.test(prose)) fail("reference has no steps; link to a how-to guide");
 }
 
+// astro.config.ts builds the how-to groups in the rail from these landing pages, so
+// a guide that is in none of their `##` sections would be missing from the rail.
+for (const audience of ["users", "developers"]) {
+  const howTo = join(root, audience, "how-to");
+  const grouped = readFileSync(join(howTo, "index.mdx"), "utf8").split(/^## /m).slice(1).join("");
+  const listed = Array.from(grouped.matchAll(/^- \[.+?\]\(\/(.+?)\/\)/gm), ([, slug]) => slug);
+  for (const file of readdirSync(howTo).sort()) {
+    const name = file.match(/^(.+)\.mdx?$/)?.[1];
+    if (!name || name === "index") continue;
+    const count = listed.filter((slug) => slug === `${audience}/how-to/${name}`).length;
+    if (count !== 1) problems.push(`${join(howTo, file)}: list it once under a "##" heading in index.mdx, not ${count} times`);
+  }
+}
+
 if (problems.length) {
   console.error(problems.join("\n"));
   process.exit(1);
