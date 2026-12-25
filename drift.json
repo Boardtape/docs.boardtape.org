@@ -1,0 +1,19 @@
+{
+  "release": "0.1.0rc2",
+  "olderReleasesNamed": {
+    "0.1.0a2": "the alpha that cannot be upgraded in place",
+    "0.1.0a3": "the alpha that cannot be upgraded in place"
+  },
+  "defaultsInWords": {
+    "work_dir": { "code": "data/work", "docs": "work in data_dir" },
+    "database.url": { "code": null, "docs": "SQLite at <data_dir>/boardtape.db" },
+    "tools.ffmpeg": { "code": "ffmpeg", "docs": "ffmpeg on PATH" },
+    "tools.ffprobe": { "code": "ffprobe", "docs": "ffprobe on PATH" },
+    "web.dist": { "code": null, "docs": "the built-in UI" },
+    "source_youtube.pot_base_url": { "code": "http://127.0.0.1:4416", "docs": "youtube.pot_base_url" }
+  },
+  "notDocumented": {
+    "source_youtube.cookies_notice_acknowledged": "set by accepting the cookies notice, not a field",
+    "storage_local.root": "documented as the library's Folder"
+  }
+}

@@ -13,6 +13,7 @@
     "lint": "nimbus-docs lint && node scripts/check-diataxis.mjs",
     "lint:fix": "nimbus-docs lint --fix",
     "check": "nimbus-docs check && node scripts/check-diataxis.mjs",
+    "check:drift": "node scripts/check-drift.mjs",
     "sync:openapi": "node scripts/sync-openapi.mjs",
     "deploy": "wrangler deploy"
   },

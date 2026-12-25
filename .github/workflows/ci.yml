@@ -45,5 +45,34 @@ jobs:
             test -s "dist/$file" || { echo "::error::dist/$file is missing"; exit 1; }
           done
 
+      # Boardtape pins the uv version that its own source needs; the script uses that one.
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+
+      - name: Facts match the Boardtape release
+        run: npm run check:drift
+
       - name: Deployment config
         run: npx wrangler deploy --dry-run
+
+  # What the next release will change. A list in the job's summary; it fails only when it
+  # cannot compare. Not a required check: a change in Boardtape must not block these docs.
+  next-release:
+    name: Compare with Boardtape's main branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+
+      - run: npm run check:drift -- main

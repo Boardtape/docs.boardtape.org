@@ -21,6 +21,7 @@ Open <http://localhost:4321>. Search works only in a production build.
 | `npm run check` | Checks structure, writing rules, links, types and Diátaxis placement. Build first, because it reads the built pages. |
 | `npm run lint` | Only the writing rules, links and Diátaxis placement |
 | `npm run typecheck` | Checks the Astro components |
+| `npm run check:drift` | Compares the facts on the reference pages with Boardtape's source. Needs [uv](https://docs.astral.sh/uv/) and the network. |
 | `npm run preview:cf` | Serves `dist/` through Wrangler, with the real headers and 404 page |
 
 CI runs the build and all checks on each pull request and on `main`.
@@ -43,8 +44,26 @@ Pages are MDX files in `src/content/docs/`. [Write a docs page](src/content/docs
 The docs describe what exists in [Boardtape/boardtape](https://github.com/Boardtape/boardtape), and its latest release.
 
 - **A pull request there changes what a user or developer sees:** open one here too, and merge it when the change is released.
-- **A release comes out:** read its changelog, then update the version in the install commands. `grep -rn "0\.1\.0rc" src/content` finds them.
+- **A release comes out:** read its changelog, set `release` in `drift.json`, and run `npm run check:drift`. It lists every page to update.
 - **The HTTP API changes:** run `npm run sync:openapi`, and commit `openapi/`. It exports `origin/main` of `../boardtape` to a temporary folder and generates the schema there. It needs [uv](https://docs.astral.sh/uv/), and leaves your checkout as it is.
+
+### The drift check
+
+`npm run check:drift` downloads the source of the release that `drift.json` names, reads the facts from the code, and fails if the docs differ. CI runs it on each pull request. `npm run check:drift -- main` compares with Boardtape's `main` branch instead, and only lists the differences: they are the work for the next release. CI shows that list in the summary of the job *Compare with Boardtape's main branch*.
+
+| It compares | On |
+|---|---|
+| Settings, their defaults and environment variables | Configuration, and every page that names a `BOARDTAPE__` variable |
+| Source and player settings: names, defaults, and which are required | Library, source and player settings |
+| Commands, arguments and options | Command line |
+| Error codes of jobs | Error codes |
+| Compose variables and their example values | Compose variables |
+| The version of Boardtape, and links to files in its repository | Every page |
+| The HTTP API reference, and whether a newer release is out | Only with `main` |
+
+It cannot tell whether a step still works, a label in the UI has changed, or an explanation is still right. Follow the tutorials and the Home Assistant guides before each release.
+
+`drift.json` also holds the exceptions: defaults that a page gives in words, settings that are left out on purpose, and older releases that a page may name. Add one only when the page is right, and never to make the check pass.
 
 ## Deployment
 
