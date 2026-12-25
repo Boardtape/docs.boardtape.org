@@ -15,7 +15,7 @@ const hashes = new Set();
 for (const file of readdirSync(dist, { recursive: true })) {
   if (!file.endsWith(".html")) continue;
   const html = readFileSync(join(dist, file), "utf8");
-  for (const [, attrs, body] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
+  for (const [, attrs, body] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\b[^>]*>/gi)) {
     if (/\ssrc\s*=/.test(attrs) || !body) continue;
     // Data blocks (JSON-LD and the like) never run, so CSP does not cover them.
     const type = attrs.match(/\stype\s*=\s*["']?([^"'\s>]+)/)?.[1];
