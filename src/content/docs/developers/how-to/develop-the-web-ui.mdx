@@ -1,0 +1,43 @@
+---
+title: Develop the web UI
+description: Run the React UI with hot reload against a local Boardtape server.
+diataxis: how-to
+sidebar:
+  order: 1
+---
+
+You need a clone with `uv sync` done, Node 22 or later, and the pnpm version that `web/package.json` names in `packageManager`. corepack installs that version: run `corepack enable`. Node 25 and later do not include corepack, so run `npm i -g corepack` first.
+
+1. Start the server:
+
+   ```bash
+   uv run boardtape serve
+   ```
+
+2. In a second terminal, start the dev server. It sends requests for `/api` to `127.0.0.1:8000`:
+
+   ```bash
+   pnpm --dir web install
+   pnpm --dir web dev
+   ```
+
+3. Open the address that Vite prints, normally `http://localhost:5173`. Changes in `web/src` show at once.
+
+## Try the job screens without a download
+
+1. Start the server with `BOARDTAPE__DEVELOPMENT__FAKE_JOBS=true` as well.
+2. [Make an API key](/developers/how-to/call-the-api/#make-an-api-key), and queue a job that does nothing:
+
+   ```bash
+   curl -s -X POST -H "Authorization: Bearer $BOARDTAPE_KEY" -H "Content-Type: application/json" \
+     -d '{}' "$BOARDTAPE_URL/development/fake-jobs"
+   ```
+
+## Serve the built UI from the server
+
+```bash
+pnpm --dir web build
+BOARDTAPE__WEB__DIST=web/dist uv run boardtape serve
+```
+
+Without a build, the server shows a placeholder page and the API still works.

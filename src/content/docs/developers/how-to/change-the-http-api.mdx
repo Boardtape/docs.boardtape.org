@@ -1,0 +1,35 @@
+---
+title: Change the HTTP API
+description: Change a route or model, regenerate the UI's client and handle a breaking change.
+diataxis: how-to
+sidebar:
+  order: 4
+---
+
+The routes are in `packages/server/src/boardtape/api/v1/`.
+
+1. Change the route or its models.
+
+2. Regenerate the types that the web UI uses, and commit `web/src/api/schema.d.ts` with your change:
+
+   ```bash
+   pnpm --dir web generate:api
+   ```
+
+   This runs `uv` itself, so the `uv` on your `PATH` must be 0.13.12. CI fails if the committed file differs.
+
+3. See the schema itself:
+
+   ```bash
+   uv run python scripts/openapi_schema.py /tmp/openapi.json
+   ```
+
+4. Add a line under *Unreleased* in `CHANGELOG.md`.
+
+## Make a breaking change on purpose
+
+CI compares the schema with the base branch and fails on a change that can break a client. To allow one, add a line for it to `.github/api-breaking-changes.txt`, as that file describes, and list it in `CHANGELOG.md`.
+
+## Update these docs
+
+After the change is on `main`, run `npm run sync:openapi` in the docs repository. That refreshes the [HTTP API reference](/developers/reference/api/).

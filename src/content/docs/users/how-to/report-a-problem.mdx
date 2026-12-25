@@ -1,0 +1,22 @@
+---
+title: Report a problem
+description: Collect what a bug report needs, remove what is private and send it to the right place.
+diataxis: how-to
+sidebar:
+  order: 20
+---
+
+Report problems with Boardtape and with its Home Assistant app in the same place. For a security problem, [report it privately](https://github.com/Boardtape/boardtape/security/advisories/new) instead.
+
+1. Copy the diagnostics: open **Settings**, **Diagnostics**, and choose **Copy as text**. If the web pages do not open, run [`boardtape doctor`](/users/reference/command-line/) instead. Home Assistant has no command line for it, so copy the app's log.
+2. If a job failed, open it in **Activity**, and note its code and message.
+3. Copy the lines of the [server's log](/users/how-to/fix-a-startup-problem/) from around the time of the problem.
+4. Remove what is private. Boardtape removes the secrets that it knows, but not host names, addresses, file paths or titles. Never post cookies, keys or `secrets.key`.
+5. Open a [bug report](https://github.com/Boardtape/boardtape/issues/new?template=bug.yml), and say:
+   - what you did, what you expected, and what happened;
+   - how you installed Boardtape, and on which kind of machine;
+   - for Home Assistant, that you use the app, and the versions of the app, of Home Assistant and of Music Assistant. The form has no choice for the app, so write it in the description.
+
+Do not attach recordings.
+
+If a page of this documentation is wrong, say so in an [issue here](https://github.com/Boardtape/docs.boardtape.org/issues).

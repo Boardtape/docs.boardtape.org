@@ -1,0 +1,32 @@
+---
+title: Find out why a job failed
+description: Read a failed job's error, fix its cause and collect a report for a bug.
+diataxis: how-to
+sidebar:
+  order: 17
+---
+
+1. Open the job in **Activity**. If a performance says *Needs attention*, its page links to the job.
+2. Read **Why it failed**: the message, the hint and the code. The hint usually says what to do.
+3. Look the code up in [Error codes](/users/reference/error-codes/).
+4. Fix the cause, then choose **Retry**. Boardtape retries temporary problems by itself.
+
+## If downloads fail
+
+- **Every download fails:** YouTube may have changed. Choose **Update yt-dlp now** in **Settings**, **Sources**.
+- **YouTube asks for a sign-in:** check in **Settings**, **Sources** that the PO-token sidecar answers. A recording with an age limit needs [cookies](/users/how-to/use-youtube-cookies/).
+- **There is not enough space:** a download needs room in the work directory, and a published set needs room in the library.
+
+## If a job runs out of memory
+
+`ffmpeg` needs more memory for a longer recording: about 45 MiB for one hour, 130 MiB for five and 240 MiB for ten, on top of the server. Raise the container's memory limit, then retry.
+
+## In Home Assistant
+
+- **To see free space:** open Home Assistant's **Settings**, **System**, **Storage**. The work directory cannot be moved.
+- **To change a file by hand:** reach `/media` and `/share` with the Samba share app.
+- **To stop a stuck yt-dlp process:** restart Boardtape from the app's **Info** tab.
+
+## If you cannot fix it
+
+[Report the problem](/users/how-to/report-a-problem/), with the job's code.

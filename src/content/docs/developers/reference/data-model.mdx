@@ -1,0 +1,91 @@
+---
+title: Data model
+description: Boardtape's database tables, their purpose, their relations and the states of performances and jobs.
+diataxis: reference
+sidebar:
+  order: 3
+---
+
+The models are in [`db/models.py`](https://github.com/Boardtape/boardtape/blob/main/packages/server/src/boardtape/db/models.py). The database is SQLite or PostgreSQL. The schema is at revision `0001`.
+
+## Relations
+
+```text
+library ── performance ─┬─ recording ───── source plugin instance
+   │                    ├─ tracklists ──── one active
+   │                    └─ publication ─┬─ publication_files
+   │                                    └─ deliveries ── player plugin instance
+   ├─ storage plugin instance
+   ├─ player_targets ── player plugin instances
+   ├─ subscriptions ── schedule
+   └─ schedule (file check)
+```
+
+A performance also refers to the subscription that added it, if one did.
+
+## The archive
+
+| Table | One row is |
+|---|---|
+| `libraries` | A library: name, storage instance, path layout and genre. |
+| `performances` | One recorded event, and what the Archive lists: title, performer, date, state and artwork. |
+| `recordings` | The audio of a performance: the source item it came from, its duration and its working copy. |
+| `tracklists` | One provider's tracklist for a performance. At most one is active. |
+| `publications` | The published result of a performance. One for each performance. |
+| `publication_files` | One published file: its path in the library, content hash, size and status. |
+| `deliveries` | One player's notification of one change, with its result. |
+| `subscriptions` | A playlist or channel, with its filter and position. |
+
+## Work
+
+| Table | One row is |
+|---|---|
+| `jobs` | A unit of background work: kind, status, attempts, lease, progress and error. |
+| `job_logs` | One line of a job's log, with secrets removed. |
+| `schedules` | A recurring run: a subscription's check or a library's file check. |
+
+## Plugins
+
+| Table | One row is |
+|---|---|
+| `plugin_instances` | One configured use of a plugin, with its settings and last health check. |
+| `secrets` | One secret field of an instance, encrypted. |
+| `player_targets` | A player that a library notifies. |
+
+## Accounts
+
+| Table | One row is |
+|---|---|
+| `users` | A person, with a password or linked to a Home Assistant user. |
+| `sessions` | A sign-in. Only the token's hash is stored. |
+| `api_keys` | An API key. Only its hash is stored. |
+| `audit_log` | One audited action: actor, action, target and time. |
+| `library_members`, `invitations` | Not used in 0.1. Always empty. |
+
+## States of a performance
+
+| State | Meaning |
+|---|---|
+| `queued` | Added. Its download has not started. |
+| `downloading` | The source is being downloaded. |
+| `processing` | Being read, planned, rendered or published. |
+| `published` | Its files are in the library. |
+| `needs_attention` | A step failed for good, or was cancelled. |
+| `deleted` | In the trash. |
+
+## States of a job
+
+| State | Meaning |
+|---|---|
+| `queued` | Waiting for a worker, for its start time or for another job. |
+| `running` | Leased by the worker. |
+| `cancelling` | Asked to stop. |
+| `succeeded`, `failed`, `cancelled` | Finished. |
+
+## Rules for stored values
+
+| Value | Stored as |
+|---|---|
+| Times | UTC. Read back as aware datetimes. |
+| Durations and offsets | Whole milliseconds. |
+| An absent value | Null, never an empty string. |

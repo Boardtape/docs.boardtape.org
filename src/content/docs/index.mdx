@@ -1,0 +1,33 @@
+---
+title: Boardtape documentation
+description: How to install, use, understand and develop Boardtape, the open-source, self-hosted archive for live performances.
+diataxis: landing
+tableOfContents: false
+sidebar:
+  label: Home
+---
+
+Boardtape archives live performances: DJ sets, concerts, festival streams and radio sessions. It downloads a recording, gives it chapters from a tracklist, and publishes a tagged file, a CUE sheet and a cover to a library folder that your media server reads.
+
+<Aside type="caution" title="Release candidate">
+These pages describe `0.1.0rc2`, which is for testing and not yet for real use. Any 0.x release may change the database, the configuration, the HTTP API or the plugin SDK. You can [help to test it](/users/how-to/test-a-release-candidate/).
+</Aside>
+
+## Use Boardtape
+
+<CardGrid>
+  <Card title="Start in Home Assistant" href="/users/tutorials/home-assistant-music-assistant/">Tutorial. Install the app, archive a set and play it in Music Assistant.</Card>
+  <Card title="Start with Docker" href="/users/tutorials/first-live-set/">Tutorial. Install Boardtape with Compose, add a recording and see it published.</Card>
+  <Card title="Install and run it" href="/users/how-to/">How-to guides. Docker, Home Assistant, media servers, tracklists, backups.</Card>
+  <Card title="Look something up" href="/users/reference/">Reference. Settings, commands, layouts, CUE sheets, error codes.</Card>
+  <Card title="Understand it" href="/users/explanation/">Explanation. Why live recordings need an archive of their own.</Card>
+</CardGrid>
+
+## Develop Boardtape
+
+<CardGrid>
+  <Card title="Make your first change" href="/developers/tutorials/first-change/">Tutorial. Set up the source, change a command and test it.</Card>
+  <Card title="Get a task done" href="/developers/how-to/">How-to guides. Checks, migrations, the API, these docs.</Card>
+  <Card title="Look something up" href="/developers/reference/">Reference. HTTP API, data model, plugin SDK, repository.</Card>
+  <Card title="Understand the design" href="/developers/explanation/">Explanation. Architecture, jobs and plugins.</Card>
+</CardGrid>

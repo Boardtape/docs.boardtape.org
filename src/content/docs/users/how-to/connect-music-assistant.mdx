@@ -1,0 +1,43 @@
+---
+title: Connect Music Assistant
+description: Play archived sets in Music Assistant, with one track per tracklist entry, and rescan when Boardtape publishes.
+diataxis: how-to
+sidebar:
+  order: 12
+---
+
+You need Music Assistant 2.10 or later, and an administrator account in it.
+
+1. **Add the library folder to Music Assistant.** Open its **Settings**, **Music**, and choose **Add a music source**. Search for `Local files`, and choose **Add**. Choose **Music**, open the library folder in the list, and choose **Finish**. The folder depends on where Music Assistant runs:
+   - **in Home Assistant**, open **Media folder**, then `boardtape`;
+   - **on another machine**, share the library folder over the network. Add the share in Music Assistant under **Settings**, **System**, **Storage**, **Add network share**, and pick it. Read-only is enough;
+   - **with Docker**, mount the library folder, or the network share, in Music Assistant's container.
+
+   A set with a tracklist then appears as an album, with one track for each entry. Choose **Audiobooks** instead of **Music** if you want one item with a chapter list.
+
+2. **Create a token** in Music Assistant's own interface, as an administrator: **Settings**, **Profile**, **Security**, **Long-lived access tokens**, **Create new token**. Give it a name, such as `Boardtape`, and copy it. A Home Assistant token does not work.
+
+3. **Create the player.** In Boardtape, open **Settings**, **Players**, and choose **Music Assistant** under **Add a player**. Enter its address, normally on port 8095, and the token. Tick the libraries that it serves, and choose **Create**. Inside Home Assistant, Boardtape fills in the address itself.
+
+4. **Choose the library source** that you added in step 1, and save. Boardtape lists the sources once the player is created.
+
+5. **Choose Send test notification.** It rescans the source and says so.
+
+When a recording is published, Music Assistant now shows it within about half a minute. Boardtape waits 15 seconds first, so that several changes give one rescan.
+
+## In Music Assistant 2.10
+
+Version 2.10 has other names in step 1. Add a *Filesystem (local disk)* music provider and type the path, or a *Filesystem (remote share)* provider for a network share. Leave the content type at *Music*.
+
+## If the player does not work
+
+- **Boardtape did not find the address:** start Music Assistant and open the page again, or enter the address that you use to open Music Assistant.
+- **The token is refused:** create it in Music Assistant, not in Home Assistant, and as an administrator.
+- **The set does not appear:** check that the source reads the folder in which Boardtape published it, then choose **Send test notification**.
+- **The set appears as one track:** it has no tracklist yet. [Attach one](/users/how-to/attach-a-tracklist/).
+- **The album still shows old titles:** Music Assistant 2.11 keeps an album's track list for up to 15 minutes. Open the album's menu, and choose **Refresh item**.
+
+## Keep it working
+
+- Music Assistant's tokens expire after a year. The player's health check warns you 30 days before.
+- Correct titles in Boardtape. Music Assistant drops its own edits when the file changes.

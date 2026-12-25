@@ -1,0 +1,37 @@
+---
+title: Reach Boardtape from another machine
+description: Open Boardtape on your network by address or by name, and put a reverse proxy in front of it.
+diataxis: how-to
+sidebar:
+  order: 5
+---
+
+By default Boardtape answers only on the machine it runs on. Keep it on a network you trust.
+
+## Listen on the network
+
+- **Docker Compose:** set `BT_BIND=0.0.0.0` in `.env`, then run `docker compose --profile youtube up -d`.
+- **Docker alone:** publish the port with `-p 8000:8000`.
+- **PyPI:** set `server.host: 0.0.0.0` in `config.yaml`, then restart.
+
+You can now open Boardtape by IP address, such as `http://192.168.1.20:8000`.
+
+## Use a name
+
+Boardtape refuses a host name that it does not know, with status 400. Tell it the name:
+
+- **Docker Compose:** set `BT_BASE_URL=http://nas.local:8000` in `.env`. For more names, set `BT_ALLOWED_HOSTS=["nas.local", "boardtape.lan"]`.
+- **Everything else:** set [`server.base_url` or `server.allowed_hosts`](/users/reference/configuration/#server).
+
+Apply the change with `docker compose --profile youtube up -d`, or restart Boardtape.
+
+## Put a reverse proxy in front
+
+Do this before you make Boardtape reachable from outside your network.
+
+1. Give the proxy a TLS certificate, and forward requests to Boardtape's port.
+2. Forward the original `Host` header. nginx rewrites it, so add `proxy_set_header Host $host;`.
+3. Set `server.base_url` to the public `https` address.
+4. Set `server.forwarded_allow_ips` to the proxy's address only. Without it, sign-in throttling counts all clients as one.
+
+With Docker Compose, step 3 is `BT_BASE_URL` in `.env`, and step 4 goes in `data/config.yaml`.

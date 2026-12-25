@@ -1,0 +1,65 @@
+---
+title: Library, source and player settings
+description: The fields of libraries, subscriptions, the YouTube source, and the Music Assistant and webhook players.
+diataxis: reference
+sidebar:
+  order: 2
+---
+
+These settings are stored in the database. They are edited in **Settings**, or through the [HTTP API](/developers/reference/api/). Secret fields are encrypted, and are never shown again after they are saved.
+
+## Library
+
+| Field | Default | Rules |
+|---|---|---|
+| Name | none | Required. At most 255 characters, and different from the other libraries. |
+| Folder | none | Required. An absolute path, as the server sees it. Cannot be changed later. |
+| Layout | performer, date and title | A template. [Library layout](/users/reference/library-layout/) has the default and the rules. |
+| Genre | `DJ Set` | At most 255 characters. Applies to what is published from then on. |
+| Players it tells | none | The players that are notified when files change. |
+| Check files on a schedule | off | Hourly, every six hours, daily or a cron expression, in the browser's time zone. |
+
+## Subscription
+
+| Field | Values | Rules |
+|---|---|---|
+| Schedule | hourly, every six hours, daily, or a cron expression | Five fields: minute, hour, day of month, month, day of week. Read in the browser's time zone. |
+| How far back to go | new items only, the most recent items, or everything | At most 5,000 items. |
+| Title filter | none, include or exclude | Text of at most 200 characters, looked for anywhere in the title. Letter case does not matter. |
+
+A library can subscribe to a playlist or channel once.
+
+## YouTube source
+
+| Field | Key | Default | Meaning |
+|---|---|---|---|
+| PO-token sidecar address | `pot_base_url` | `youtube.pot_base_url` | Address of the sidecar for this source. |
+| Cookies | `cookies` | not set | Secret. The contents of a `cookies.txt` file in the Netscape format. The notice must be accepted first. |
+| Proxy address | `proxy` | not set | An `http`, `https` or `socks5` proxy for yt-dlp. |
+| Proxy user name | `proxy_username` | not set | Needs a proxy address. |
+| Proxy password | `proxy_password` | not set | Secret. Needs a proxy address. Also sent to the sidecar. |
+| Verbose log | `verbose` | off | Writes yt-dlp's debug log. It names each media URL. |
+| Extra yt-dlp options | `extra_args` | none | One option or value on each line. Options that run programs, use files elsewhere or contact other hosts are refused. |
+
+## Music Assistant player
+
+| Field | Key | Default | Meaning |
+|---|---|---|---|
+| Address | `url` | none | Required. Music Assistant's address, normally on port 8095. |
+| Token | `token` | none | Required. Secret. A long-lived token of a Music Assistant administrator. |
+| Library source | `library_source` | not set | The source that is rescanned. Nothing is rescanned until one is chosen. |
+| Time limit in seconds | `timeout_seconds` | `10` | More than 0, at most 60. |
+
+## Webhook player
+
+| Field | Key | Default | Meaning |
+|---|---|---|---|
+| Mode | `mode` | `signed_json` | `signed_json`, or `template` for a request of your own design. |
+| Address | `url` | none | Required. An `http` or `https` URL without a fragment. |
+| Method | `method` | `POST` | Template mode only. `GET`, `POST`, `PUT` or `PATCH`. |
+| Headers | `headers` | none | Template mode only. At most 20, each value at most 4,096 characters. Not `Host`, `Content-Length`, `Transfer-Encoding` or `Connection`. |
+| Body | `body` | none | Template mode only. At most 64 KiB. Sent as `application/json` unless a `Content-Type` header says otherwise. |
+| Secret | `secret` | not set | Secret. In signed JSON mode it is required and has at least 16 characters. |
+| Time limit in seconds | `timeout_seconds` | `10` | More than 0, at most 60. |
+
+The variables of template mode are in [Webhook payload](/developers/reference/webhook-payload/#template-mode).

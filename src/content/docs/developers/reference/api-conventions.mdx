@@ -1,0 +1,95 @@
+---
+title: API conventions
+description: Authentication, paging, errors, request limits and live events of Boardtape's HTTP API.
+diataxis: reference
+sidebar:
+  order: 2
+---
+
+The endpoints are in the [HTTP API reference](/developers/reference/api/). It is generated from the `main` branch, so it can be ahead of the latest release. An installation serves its own schema at `/api/v1/openapi.json`.
+
+The base path is `/api/v1`. Request and response bodies are JSON, with these exceptions: artwork is uploaded as `multipart/form-data`, artwork and preview thumbnails are returned as images, and `/events` is a `text/event-stream`.
+
+## Authentication
+
+| Method | How |
+|---|---|
+| API key | `Authorization: Bearer bt_…` |
+| Session | The cookie that `POST /auth/sign-in` sets |
+
+A key acts as the user who made it, but gets 403 with `auth.session_required` when it signs out, changes the password, ends sessions or manages keys. Without a valid key or session, a request gets status 401. Until an administrator exists, every API route but health, setup and the schema gets 503. This does not apply in the Home Assistant app. After five failed sign-ins in 15 minutes, sign-in gets 429 with `Retry-After`. API keys do not work through Home Assistant's Ingress.
+
+## Host names
+
+A request whose `Host` is not an IP address, `localhost`, or a name from [`server.base_url` or `server.allowed_hosts`](/users/reference/configuration/#server) gets 400 with `request.host_not_allowed`.
+
+## Paging
+
+Short lists, such as plugins and a performance's tracklists, are returned whole. Longer ones are paged:
+
+| Name | In | Meaning |
+|---|---|---|
+| `limit` | query | Items to return, from 1 to 200. The default is 50. |
+| `cursor` | query | The `next_cursor` of the page before. Opaque, and valid only for the same sort. |
+| `items` | response | The page. |
+| `next_cursor` | response | `null` on the last page. |
+
+## Errors
+
+Every error has the same body, except those for the header and connection limits below, which the web server answers in plain text:
+
+```json
+{
+  "code": "request.invalid",
+  "message": "The request is not valid.",
+  "hint": "Correct the fields listed and send it again.",
+  "retryable": false,
+  "fields": [
+    { "location": "body", "field": "name", "message": "Field required", "code": "missing" }
+  ]
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `code` | A stable identifier. |
+| `message`, `hint` | Text for a person. The wording can change. |
+| `retryable` | Whether the same request may succeed later. |
+| `fields` | The fields that a validation error is about. |
+
+## Cross-site protection
+
+| A write (`POST`, `PUT`, `PATCH`, `DELETE`) with | Gets |
+|---|---|
+| an `Origin` that is not Boardtape's own or in `cors.allowed_origins` | 403 |
+| a `Sec-Fetch-Site` other than `same-origin` or `none`, unless its `Origin` is in `cors.allowed_origins` | 403 |
+| a `text/plain` or `application/x-www-form-urlencoded` body | 415 |
+
+Clients that send neither header pass the first two checks.
+
+## Limits
+
+| Limit | Value | Status when exceeded |
+|---|---|---|
+| Request body | 1 MiB | 413 |
+| Tracklist upload and its preview | 3 MiB | 413 |
+| Artwork upload | 10 MiB | 413 |
+| Request headers | About 64 KiB | 400 |
+| Time to send the headers | 15 seconds | connection closed |
+| Concurrent connections | 200 | 503 |
+
+## Live events
+
+`GET /events` is a stream of server-sent events:
+
+| Event | Meaning |
+|---|---|
+| `ready` | Sent first. Changes from now on are not missed, so fetch the job list after it. |
+| `job` | A job's state after a change. |
+| `reconnect` | Sent last. Open a new stream and fetch the job list again. `reason` is `expired`, `signed_out`, `lagged` or `closed`. |
+
+A stream ends after at most 4 minutes. Events have no id, and nothing is replayed.
+
+## Stability
+
+Until 1.0, any release may break the API. The [changelog](https://github.com/Boardtape/boardtape/blob/main/CHANGELOG.md) lists each such change.

@@ -1,0 +1,45 @@
+---
+title: Organise a library
+description: Change how a library names its files, correct a performance's details, delete and restore, and move a library to another disk.
+diataxis: how-to
+sidebar:
+  order: 11
+---
+
+## Change the folder and file names
+
+1. Open **Settings**, **Libraries**, and edit the library's layout. The form shows an example of the result. The fields are in [Library layout](/users/reference/library-layout/).
+2. Save it. New files use the new layout.
+3. To move the files that are already there, choose **Move files to new layout**.
+
+## Correct a performance
+
+Open the performance from the **Archive**, choose **Edit the details**, and change its title, performer or date. You can replace its artwork on the same page. Boardtape publishes it again under its new name.
+
+## Delete and restore
+
+Delete a performance on its page. Its files go to the library's trash for 30 days, and until then you can restore it: in the **Archive**, tick **Deleted** under **State**, open the performance, and choose **Restore**. After that, Boardtape removes the files and its copy of the source audio.
+
+## Check the files
+
+Choose **Check files** on the library in **Settings**, **Libraries**. Boardtape compares the files with what it published, and marks what is missing or changed.
+
+## Use an existing library folder with a new installation
+
+Boardtape refuses a folder that belongs to another installation. To start again with an empty database and keep the published files:
+
+1. Make sure that no other Boardtape uses the folder.
+2. Stop Boardtape, and delete the file `.boardtape-library` in the folder.
+3. Start Boardtape, and create the library with that folder.
+
+The files stay where they are, but the Archive does not list them.
+
+## Move a library to another disk
+
+A library keeps the folder path that the server sees, so move the folder and keep the path.
+
+1. Stop Boardtape.
+2. Move the whole folder, with its hidden `.boardtape-library` file and `.boardtape-trash` folder.
+3. Point the mount at the new place: `BT_LIBRARY` in `.env` with Compose, or the `-v` option with `docker run`. Without containers, mount the new disk at the old path.
+4. Start Boardtape so that it uses the new mount: `docker compose --profile youtube up -d` with Compose, or a new container with `docker run`. `docker start` keeps the old mount.
+5. Choose **Check files** on the library.

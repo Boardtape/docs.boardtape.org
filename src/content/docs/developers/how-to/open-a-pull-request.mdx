@@ -1,0 +1,39 @@
+---
+title: Open a pull request
+description: Take a change to Boardtape from an idea to a pull request that passes CI.
+diataxis: how-to
+sidebar:
+  order: 5
+---
+
+1. Find out what your change needs before you write it:
+
+   | Change | Needs first |
+   |---|---|
+   | A bug fix, a refactor, a dependency update or a documentation fix | Nothing |
+   | A small improvement that an accepted requirement covers | The id of the requirement |
+   | New behaviour that no accepted requirement covers | An [issue](https://github.com/Boardtape/boardtape/issues). It starts with a brief, not with code. |
+
+   [How Boardtape plans work](https://github.com/Boardtape/boardtape/blob/main/docs/process.md) has the other cases.
+
+2. Work on a branch, and add tests. Use invented names in test data, never real artists, titles or video ids. Tests must not contact YouTube or 1001tracklists.
+
+3. Give each new file a licence header: `Apache-2.0` in `packages/sdk`, and `AGPL-3.0-or-later` everywhere else.
+
+4. If users, operators or plugin authors will notice the change, add a line under *Unreleased* in `CHANGELOG.md`.
+
+5. [Run the checks](/developers/how-to/run-the-checks/).
+
+6. Commit with a [Conventional Commits](https://www.conventionalcommits.org/) title, and sign off every commit:
+
+   ```bash
+   git commit -s -m "fix(jobs): release the lease on cancel"
+   ```
+
+   The sign-off certifies the [Developer Certificate of Origin](https://developercertificate.org/). CI refuses a commit without one.
+
+7. Push the branch, open the pull request, and fill in its template. Say which checks you ran, and which you did not.
+
+8. If the change affects what a user or developer sees, open a pull request in [docs.boardtape.org](https://github.com/Boardtape/docs.boardtape.org) too.
+
+A branch that is only behind `main` needs no update. Update it when it conflicts.

@@ -1,0 +1,116 @@
+---
+title: Archive your first live set
+description: Install Boardtape with Docker Compose, add one recording, give it chapters and play the published file.
+diataxis: tutorial
+sidebar:
+  order: 1
+---
+
+In this tutorial we install Boardtape on your own computer, archive one live set, and give it chapters. At the end you have a tagged audio file, a CUE sheet and a cover in a folder, ready to play.
+
+You need:
+
+- a Linux computer with Docker and Docker Compose v2;
+- a terminal, and a browser on the same computer;
+- the address of a YouTube recording that you have the right to keep. A short one makes this quicker.
+
+## Start Boardtape
+
+Make a folder and fetch the two deployment files of the release:
+
+```bash
+mkdir boardtape && cd boardtape
+curl -fsSLO https://raw.githubusercontent.com/Boardtape/boardtape/v0.1.0rc2/deploy/compose/compose.yaml
+curl -fsSLO https://raw.githubusercontent.com/Boardtape/boardtape/v0.1.0rc2/deploy/compose/.env.example
+cp .env.example .env
+```
+
+Create the folders for Boardtape's data and for your library. Boardtape runs as user 1000, so give the folders to that user:
+
+```bash
+mkdir -p data library
+sudo chown 1000:1000 data library
+```
+
+Now start it:
+
+```bash
+docker compose --profile youtube up -d
+```
+
+Docker downloads two images and starts them. Look at the log:
+
+```bash
+docker compose logs boardtape
+```
+
+Notice the line that starts with `Boardtape setup token:`. It looks like this, with a token of your own:
+
+```text
+Boardtape setup token: <your token>
+```
+
+Copy the token. We need it once, in the next step.
+
+## Create your account
+
+Open `http://localhost:8000/setup` in your browser. Enter the setup token, a username, and a password of at least 12 characters.
+
+Boardtape signs you in and offers to create the first library. A library is the folder that finished recordings go to. Give it the name `Live sets`, keep the folder `/library`, and choose **Create the library**.
+
+`/library` is the name of your `library` folder inside the container.
+
+## Add a recording
+
+1. Open the **Ingest** screen.
+2. Paste the address of your recording, and choose **Preview**. Boardtape shows the recording's title, uploader, duration and thumbnail.
+3. Choose **Add to Live sets**.
+
+Open **Activity**. You see the jobs run one after another: the download, then the steps that read, tag and publish the recording. Wait until they have all succeeded.
+
+## Look at what you made
+
+Open **Archive**, and choose your recording. Its page shows its details, its artwork and its files.
+
+Now look at the same files on disk:
+
+```bash
+find library -type f
+```
+
+You see an `.m4a` file, with a `.jpg` cover beside it, in a folder named after the performer, the date and the title. If the recording came with chapters, there is a `.cue` file too. The hidden `.boardtape-library` file marks the folder as this library's. Open the `.m4a` file in your audio player. It has a title, a performer and a cover.
+
+## Give it chapters
+
+A tracklist gives a recording its chapters. We write a small one by hand, so that you can see how it works. Save this as `first.cue`:
+
+```text
+PERFORMER "Example Performer"
+TITLE "My first tracklist"
+FILE "set.m4a" WAVE
+  TRACK 01 AUDIO
+    PERFORMER "Example Artist"
+    TITLE "Opening"
+    INDEX 01 00:00:00
+  TRACK 02 AUDIO
+    PERFORMER "Example Artist"
+    TITLE "Second track"
+    INDEX 01 00:30:00
+```
+
+1. On the **Ingest** screen, drop `first.cue` under **Attach a tracklist**. Boardtape shows its two rows.
+2. Choose your recording in the list, then choose the button that starts with **Attach to**. If the recording already has more than two chapters, Boardtape asks which tracklist to use. Choose **Use this tracklist**.
+3. Open your recording from the **Archive** again. A new publish job runs, and the page now lists two chapters: one at the start and one at 30 seconds.
+
+List the files again with `find library -type f`, and open the `.cue` file beside the recording. Boardtape has written your two tracks into it, and the same chapters are inside the `.m4a` file.
+
+## What you have done
+
+You have installed Boardtape, archived a recording and given it chapters. The original download is still in Boardtape's work folder, which is why the second publish needed no second download.
+
+From here:
+
+- replace the example chapters with real ones: [Attach a tracklist](/users/how-to/attach-a-tracklist/). If they do not appear, [make the new tracklist active](/users/how-to/attach-a-tracklist/#if-the-new-tracklist-is-not-used);
+- archive new recordings by themselves: [Subscribe to a playlist or channel](/users/how-to/subscribe/);
+- play your sets on your speakers: [Connect Music Assistant](/users/how-to/connect-music-assistant/);
+- read [why live recordings are different](/users/explanation/why-live-recordings-are-different/).

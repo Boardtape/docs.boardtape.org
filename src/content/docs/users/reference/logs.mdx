@@ -1,0 +1,46 @@
+---
+title: Server log
+description: The format, fields and streams of the log that boardtape serve writes.
+diataxis: reference
+sidebar:
+  order: 9
+---
+
+`boardtape serve` writes one line for each event to standard output: its own, each web request, the jobs' and the plugins'. [`log.format`](/users/reference/configuration/#other-settings) chooses the form.
+
+## Text
+
+The time in UTC, the level, the logger, the job's id for a job's event, and the message:
+
+```text
+2026-01-02T03:04:05.678Z INFO boardtape.jobs.job.7 job=7: Fake job 7, run 1: step 1 of 1.
+```
+
+A traceback follows its message on the same line. Line breaks and control characters are written as escapes, such as `\n`.
+
+## JSON
+
+```json
+{"time": "2026-01-02T03:04:05.678Z", "level": "INFO", "logger": "boardtape.jobs.job.7", "job_id": 7, "message": "Fake job 7, run 1: step 1 of 1."}
+```
+
+| Field | Present | Value |
+|---|---|---|
+| `time` | always | UTC, with milliseconds |
+| `level` | always | `DEBUG`, `INFO`, `WARNING`, `ERROR` or `CRITICAL` |
+| `logger` | always | The part of Boardtape that wrote the line |
+| `message` | always | The text |
+| `job_id` | for a job's event | The job's id |
+| `exception`, `stack` | when there is one | A traceback or a stack |
+
+## Failed jobs
+
+Each failed attempt writes one line from the logger `boardtape.jobs.failure`, with the job's id, its kind, the [error code](/users/reference/error-codes/) and the message. The level is `WARNING` when the attempt will be retried, and `ERROR` when the job has failed for good.
+
+## Streams and secrets
+
+| Item | Behaviour |
+|---|---|
+| Standard error | Text for a person, such as the setup token or an error that stops the server. It is plain text in either format. |
+| Secrets | Passwords, keys, tokens and the secrets that Boardtape knows are replaced with `[redacted]`. |
+| Other commands | Not affected by `log.format`. |

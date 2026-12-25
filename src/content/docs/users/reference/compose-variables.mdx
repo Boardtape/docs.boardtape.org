@@ -1,0 +1,34 @@
+---
+title: Compose variables
+description: The variables that Boardtape's Docker Compose file reads from .env, with their defaults.
+diataxis: reference
+sidebar:
+  order: 3
+---
+
+Compose reads these from `.env`, beside `compose.yaml`. The server never sees a `BT_*` name, and a `BOARDTAPE__*` variable in `.env` does not reach the container.
+
+| Variable | Value in `.env.example` | Meaning |
+|---|---|---|
+| `BT_VERSION` | `0.1.0rc2` | Image tag. Without it Compose asks for `latest`, which does not exist until the first stable release. |
+| `BT_BIND` | `127.0.0.1` | Host address the port is published on. |
+| `BT_PORT` | `8000` | Host port. |
+| `BT_BASE_URL` | empty | Sets `server.base_url`. |
+| `BT_ALLOWED_HOSTS` | `[]` | Sets `server.allowed_hosts`, as a JSON list. |
+| `BT_DATA` | `./data` | Host folder mounted at `/data`. |
+| `BT_LIBRARY` | `./library` | Host folder mounted at `/library`. |
+| `BT_IMPORT` | `./import` | Host folder mounted read-only at `/import`. |
+| `PUID`, `PGID` | `1000` | User and group that the container runs as. |
+| `TZ` | `UTC` | Time zone. |
+| `BGUTIL_IMAGE_TAG` | a tag and digest | Version of the PO-token sidecar. |
+
+The Compose file also sets `server.allowed_hosts`, `imports.roots` (`/import`) and `youtube.pot_base_url` (`http://pot:4416`) in the container's environment. These override `config.yaml`, so host names go in `BT_ALLOWED_HOSTS`.
+
+## Services
+
+| Service | Profile | Purpose |
+|---|---|---|
+| `boardtape` | always | The server, on port 8000 in the container. |
+| `pot` | `youtube` | The PO-token sidecar. Publishes no port. |
+
+Both run with a read-only root filesystem, no capabilities and `no-new-privileges`.

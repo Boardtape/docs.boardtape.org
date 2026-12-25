@@ -1,0 +1,50 @@
+---
+title: Notify Jellyfin, Plex or Navidrome
+description: Use the webhook player to refresh a media server whenever Boardtape publishes a recording.
+diataxis: how-to
+sidebar:
+  order: 13
+---
+
+First add Boardtape's library folder to your media server as a music library. Then make Boardtape ask for a refresh:
+
+1. Open **Settings**, **Players**, and choose **Webhook** under **Add a player**.
+2. Set **Mode** to `template`, and fill in the other fields for your server, as below. The limits of each field are in [Webhook player](/users/reference/app-settings/#webhook-player). Put the key, token or password in **Secret** only. `${secret}` stands for it in the other fields.
+3. Tick the libraries that the player serves, and save.
+4. Choose **Send test notification**.
+
+## Jellyfin
+
+Create an API key in *Dashboard*, *API Keys*.
+
+| Field | Value |
+|---|---|
+| Method | `POST` |
+| Address | `http://192.168.1.20:8096/Library/Refresh` |
+| Headers | `Authorization: MediaBrowser Token="${secret}"` |
+| Secret | the API key |
+
+## Plex
+
+Find the number of the library section in `/library/sections` on your Plex server.
+
+| Field | Value |
+|---|---|
+| Method | `GET` |
+| Address | `http://192.168.1.20:32400/library/sections/3/refresh` |
+| Headers | `X-Plex-Token: ${secret}` |
+| Secret | your Plex token |
+
+## Navidrome
+
+| Field | Value |
+|---|---|
+| Method | `GET` |
+| Address | `http://192.168.1.20:4533/rest/startScan?u=admin&p=${secret}&v=1.16.1&c=boardtape&f=json` |
+| Secret | the administrator's password |
+
+Navidrome answers with status 200 even when the password is wrong, so check in Navidrome that a scan started.
+
+## A receiver of your own
+
+Leave **Mode** at `signed_json`, set a secret of at least 16 characters, and give the receiver the same one. [Webhook payload](/developers/reference/webhook-payload/) describes the request and its signature.

@@ -1,0 +1,69 @@
+---
+title: Run the checks
+description: Run Boardtape's tests, linters and type checks locally before you open a pull request.
+diataxis: how-to
+sidebar:
+  order: 2
+---
+
+Run these from the root of the repository. uv must be 0.13.12. With another version installed, write `uvx --from 'uv==0.13.12' uv` in place of `uv`.
+
+## Python
+
+```bash
+uv lock --check
+uv sync --all-extras
+uv run pytest -n auto --dist worksteal
+uv run ruff check && uv run ruff format --check
+uv run pyright
+uv run reuse lint
+```
+
+The media tests need `ffmpeg` and `ffprobe`, and are skipped without them. pyright needs `node`.
+
+## Web UI and bookmarklet
+
+```bash
+pnpm --dir web install
+pnpm --dir web typecheck && pnpm --dir web lint && pnpm --dir web test && pnpm --dir web build
+node --test 'clients/bookmarklet/test/*.test.mjs'
+```
+
+## Browser tests
+
+Build the web UI first. The tests need `ffmpeg` and `ffprobe`.
+
+```bash
+pnpm --dir e2e install && pnpm --dir e2e install-browser
+pnpm --dir e2e typecheck && pnpm --dir e2e test
+```
+
+On Linux, Firefox and WebKit also need system libraries. This installs them, and asks for `sudo`:
+
+```bash
+pnpm --dir e2e exec playwright install-deps firefox webkit
+```
+
+## Workflows and pinned versions
+
+```bash
+uv run zizmor --offline --min-severity medium .github
+uv run python scripts/check_pins.py
+```
+
+## PostgreSQL
+
+The PostgreSQL tests are skipped unless a variable names a database that they may change:
+
+```bash
+docker run -d --name boardtape-pg -p 127.0.0.1:5432:5432 \
+  -e POSTGRES_USER=boardtape -e POSTGRES_PASSWORD=boardtape -e POSTGRES_DB=boardtape postgres:17
+BOARDTAPE_TEST_DATABASE_URL=postgresql+psycopg://boardtape:boardtape@127.0.0.1:5432/boardtape uv run pytest
+```
+
+## Fix common failures
+
+- **`uv lock --check` fails:** you edited a `pyproject.toml`. Run `uv lock`, and commit `uv.lock`.
+- **The sign-off check fails:** run `git rebase --signoff origin/main`, and push the branch again.
+- **`reuse lint` fails:** give the new file an SPDX header. Files in `packages/sdk` use `Apache-2.0`, all others `AGPL-3.0-or-later`. List a file that cannot hold a comment in `REUSE.toml`.
+- **A CUE golden file differs:** if the format changed on purpose, run `UPDATE_GOLDEN=1 uv run pytest packages/server/tests/test_render.py`, and explain the change in the pull request.

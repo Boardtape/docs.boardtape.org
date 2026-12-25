@@ -1,0 +1,39 @@
+---
+title: Why live recordings are different
+description: Why a live set does not fit a music library made for studio albums, and how Boardtape models it instead.
+diataxis: explanation
+sidebar:
+  order: 1
+---
+
+Music software is built around the studio album. An album has a label, a release date and a fixed list of tracks, each in a file of its own. Large public databases know it, so a player can recognise it and fill in the rest. A live recording has almost none of that.
+
+## One file, many pieces of music
+
+A two-hour set is one continuous piece of audio. One track fades into the next, so there is often no clean place to cut. Split the file, and you break the performance. Leave it whole, and your player shows a single two-hour track.
+
+Boardtape keeps the file whole and describes what is inside it. The tracklist becomes chapters within the audio file, and a CUE sheet beside it. A player that reads either one can show what is playing and jump to it, and the audio stays as it was performed.
+
+## Two kinds of performer
+
+On an album, the artist of the album and the artist of its tracks are usually the same. In a DJ set, one person performs music by many others. If you tag the file with the track artists, the set disappears under dozens of names. If you tag it only with the DJ, the tracks lose theirs.
+
+So Boardtape has two levels. The *performance* has a performer, a title and a date. Each entry of its *tracklist* has an artist and a title of its own.
+
+## Tracklists are written by listeners
+
+Nobody publishes an official tracklist for most sets. People listen, recognise and write down what they hear. That makes tracklists incomplete and approximate: a track may be unknown, two may play at once, and a time may be missing or wrong.
+
+A tool for albums would treat this as an error. Boardtape expects it. Tracks that play together become one chapter. A row that cannot be placed is not thrown away: it stays in the CUE sheet, marked as skipped, with the reason. And since a better tracklist may turn up in a year, Boardtape keeps the source audio, so that it can publish the set again without another download.
+
+## The recording can disappear
+
+A studio album stays on sale. A festival stream may be public for a week. For much live music, the only copy is the one that somebody kept.
+
+That is why Boardtape is an archive first. The published files are ordinary audio files in ordinary folders. They need no Boardtape to play, and they stay yours if you stop using it. What you may keep is your responsibility: Boardtape is for recordings that you have the right to archive.
+
+## Further reading
+
+- [How a recording becomes a published set](/users/explanation/how-publishing-works/)
+- [CUE sheets](/users/reference/cue-sheets/), for the exact format
+- [Attach a tracklist](/users/how-to/attach-a-tracklist/), for the steps

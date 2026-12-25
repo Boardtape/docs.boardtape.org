@@ -1,0 +1,38 @@
+---
+title: Test a release candidate
+description: Try a Boardtape pre-release safely, go through its main features and report what does not work.
+diataxis: how-to
+sidebar:
+  order: 19
+---
+
+Use this guide to help find problems before a release. You do not need to try everything: one part, tested well, helps.
+
+## Prepare
+
+1. Install Boardtape where a mistake does no harm: [in Home Assistant](/users/how-to/install-home-assistant/) or [with Docker Compose](/users/how-to/install-docker-compose/). In a Home Assistant that you rely on, take a full backup first.
+2. Give Boardtape a library folder of its own. Do not point it at your only copy of anything.
+3. Use recordings that you have the right to keep.
+
+## Try the main path
+
+Follow the tutorial for your installation, and note every step that is unclear or does not match what you see:
+
+- [Play your first live set in Home Assistant](/users/tutorials/home-assistant-music-assistant/)
+- [Archive your first live set](/users/tutorials/first-live-set/) with Docker Compose
+
+## Try what you would use
+
+- [Subscribe](/users/how-to/subscribe/) to a small playlist, and add new items only.
+- [Attach a tracklist](/users/how-to/attach-a-tracklist/) with the bookmarklet.
+- [Import a file](/users/how-to/import-files/) that you already have.
+- Change a title and the artwork, and see the change arrive in your media server.
+- Delete a performance, and [restore it](/users/how-to/organise-a-library/#delete-and-restore).
+- [Take a backup, and restore it](/users/how-to/back-up-and-restore/).
+- Leave it running for a few days, and look at **Activity** and **Settings**, **Diagnostics**.
+
+These need real devices and people, so they help most: a Raspberry Pi or another arm64 machine, a phone, Safari or Firefox, and a screen reader.
+
+## Tell us
+
+[Report each problem](/users/how-to/report-a-problem/) by itself. A step in the documentation that confused you is a problem too.

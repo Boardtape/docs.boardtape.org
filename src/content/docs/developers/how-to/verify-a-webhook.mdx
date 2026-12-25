@@ -1,0 +1,50 @@
+---
+title: Verify a webhook
+description: Check the signature of a Boardtape webhook delivery and refuse replays.
+diataxis: how-to
+sidebar:
+  order: 7
+---
+
+Boardtape signs each delivery of the webhook player in its signed JSON mode. Verify it before you trust it. The headers and fields are in [Webhook payload](/developers/reference/webhook-payload/).
+
+1. Make a secret of at least 16 characters, for example with `openssl rand -hex 32`. Give it to the webhook player and to your receiver.
+
+2. Keep the request body as raw bytes. Parsing it and writing it out again changes the signature.
+
+3. Check the signature, then the age, then the delivery id:
+
+   ```python title="receiver.py"
+   import hashlib
+   import hmac
+   import json
+   import time
+
+   MAX_AGE = 300  # seconds
+   seen: dict[str, float] = {}
+
+
+   def verify(headers, body: bytes, secret: str) -> dict:
+       now = time.time()
+       timestamp = headers["Boardtape-Timestamp"]
+       signed = timestamp.encode() + b"." + body
+       digest = hmac.new(secret.encode(), signed, hashlib.sha256).hexdigest()
+       if not hmac.compare_digest(f"v1={digest}", headers["Boardtape-Signature"]):
+           raise ValueError("bad signature")
+       if abs(now - int(timestamp)) > MAX_AGE:
+           raise ValueError("too old")
+
+       for old in [key for key, sent in seen.items() if now - sent > MAX_AGE]:
+           del seen[old]
+       delivery = headers["Boardtape-Delivery"]
+       if delivery in seen:
+           raise ValueError("already received")
+       seen[delivery] = int(timestamp)
+       return json.loads(body)
+   ```
+
+4. Answer with any `2xx` status within the player's time limit, which is 10 seconds by default. Do slow work afterwards.
+
+5. In Boardtape, choose **Send test notification** on the player. Your receiver gets a delivery with the type `test` and no changes.
+
+If your receiver runs as several processes, keep the delivery ids in a store that they share.

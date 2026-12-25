@@ -1,0 +1,40 @@
+---
+title: Install from PyPI
+description: Run Boardtape on a machine without containers, with uv or pipx.
+diataxis: how-to
+sidebar:
+  order: 3
+---
+
+Use this guide to run Boardtape without containers. You need:
+
+- Python 3.12 or later;
+- `ffmpeg` and `ffprobe` on `PATH`;
+- [Deno](https://deno.com/) on `PATH`, which yt-dlp uses for YouTube. Without it, fewer formats are found, or none.
+
+## Install and start
+
+1. Install the release by its version, because installers skip pre-releases otherwise:
+
+   ```bash
+   uv tool install boardtape==0.1.0rc2
+   ```
+
+   With pipx, use `pipx install boardtape==0.1.0rc2`.
+
+2. Start it from a folder of its own. Boardtape reads `config.yaml` there and keeps its data in `data`:
+
+   ```bash
+   mkdir boardtape-home && cd boardtape-home
+   boardtape serve
+   ```
+
+3. Copy the setup token that it prints, open `http://localhost:8000/setup`, and create the administrator. For the library, give the full path of an existing folder that your user can write.
+
+## Keep it running
+
+Run `boardtape serve` as a service, for example with a systemd unit. Always start it in the same folder, or set `BOARDTAPE_CONFIG` and `BOARDTAPE__DATA_DIR`.
+
+## Use PostgreSQL
+
+Install `"boardtape[postgres]==0.1.0rc2"`, set [`database.url`](/users/reference/configuration/#database), and run `boardtape migrate` before `boardtape serve`.

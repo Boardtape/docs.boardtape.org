@@ -1,0 +1,33 @@
+---
+title: Import files you already have
+description: Bring .m4a files that yt-dlp downloaded into a Boardtape library.
+diataxis: how-to
+sidebar:
+  order: 10
+---
+
+Boardtape imports `.m4a` files that are named as yt-dlp names them: `Title [id].m4a`. It reads the originals and never changes them.
+
+1. Put the files in an import folder:
+   - **Docker Compose:** `import` beside `compose.yaml`, or the folder that `BT_IMPORT` names. If Docker created the folder, you need `sudo` to write to it;
+   - **Docker alone:** a folder that you mount with `-v`, and list in [`imports.roots`](/users/reference/configuration/#other-settings) by its path in the container;
+   - **PyPI:** a folder that you list in `imports.roots`;
+   - **Home Assistant:** the `share` folder.
+
+2. If you want Boardtape to fill in the performers, sort the files into one folder for each performer. Boardtape scans the folder that you choose and one level below it, and takes a subfolder's name as the performer.
+
+3. On the **Ingest** screen, choose **Find the import roots**. Enter a folder inside the import root, or leave the field empty for the root itself. Then choose **Scan**. Boardtape lists what it would import, and what it would skip and why.
+
+4. Choose the **Import … files** button. Follow them in **Activity**.
+
+Boardtape cannot download an imported set again, so [keep a backup](/users/how-to/back-up-and-restore/) of the originals.
+
+## From a terminal
+
+Home Assistant has no command line for this. Elsewhere, see first what would happen, here with Docker Compose:
+
+```bash
+docker compose exec boardtape boardtape import-dir /import --library "Live sets" --dry-run
+```
+
+Then run it without `--dry-run`. Without containers, use `boardtape import-dir <folder>` with the same options.

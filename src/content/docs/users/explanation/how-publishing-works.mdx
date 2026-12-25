@@ -1,0 +1,40 @@
+---
+title: How a recording becomes a published set
+description: Why Boardtape separates downloading from publishing, and why it never overwrites a file you changed.
+diataxis: explanation
+sidebar:
+  order: 2
+---
+
+When you add a recording, you see several jobs in Activity where you might expect one. The reason is that the parts of the work fail in different ways and change at different times.
+
+## A chain of small jobs
+
+Downloading depends on a service that Boardtape does not control. Reading the audio, planning its chapters and writing the files depend only on your own machine. If all of this were one job, a full disk at the end would throw away an hour of downloading.
+
+Each step is therefore a job of its own, which starts when the one before it has succeeded. A failed step can be retried alone. The jobs are stored in the database, so a restart does not lose them.
+
+## Two copies of the audio
+
+Boardtape keeps the audio as it was downloaded, in its work directory, and publishes a second copy with chapters, tags and a cover. This costs disk space. In return, a new tracklist or a corrected title is only a new publication: nothing is downloaded, and the source may have gone by then anyway.
+
+It also means that the published file is a result, not an original. This is why you correct a title in Boardtape and not in the library: the next publication is made from what Boardtape knows.
+
+## Files appear complete, or not at all
+
+A media server may scan the library at any moment. If it met a half-written file, it would remember a broken recording. Boardtape writes a file under a hidden temporary name in the same folder, and renames it only when it is complete. A file whose content has not changed is not written again, so a rescan has nothing to do.
+
+## The library is shared
+
+Other programs, and you, can change the library too. Boardtape remembers what it published. If a file at one of its paths is no longer what it wrote, it stops and asks, because the change may be one that you care about.
+
+The same caution explains the hidden `.boardtape-library` file. When a network share is not mounted, its folder still exists, but is empty. Without a marker to look for, Boardtape could fill the wrong disk with recordings.
+
+## Telling the media server
+
+A playlist import can publish many recordings in a minute. A notification for each would start as many rescans. Boardtape waits a few seconds and sends one notification for all of them. If a player cannot be reached, the publication still stands: the files are what matters, and the notification can be retried.
+
+## Further reading
+
+- [Storage layout](/users/reference/storage-layout/)
+- [Architecture](/developers/explanation/architecture/), for the same design seen from the code

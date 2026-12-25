@@ -1,0 +1,44 @@
+---
+title: Library layout
+description: The template that decides the folder and file name of each published recording.
+diataxis: reference
+sidebar:
+  order: 6
+---
+
+A layout is a relative path with fields in braces. It is a setting of each library. The default is:
+
+```text
+{performer}/{date} {title}/{performer} - {title}.m4a
+```
+
+## Fields
+
+| Field | Value | When it is not known |
+|---|---|---|
+| `{performer}` | The performer | `Unknown Artist` |
+| `{title}` | The title | `Untitled` |
+| `{date}` | The date performed, `YYYY-MM-DD` | `Undated` |
+| `{source_id}` | The item's id at its source | `Unknown Source` |
+
+## Rules for a template
+
+- It ends in `.m4a`, with a name before it, and has at least one field.
+- It has at most seven folders and 1024 characters.
+- A field takes no format, so `{date:%Y}` is refused.
+- It is not an absolute path, and has no empty, `.` or `..` folder.
+- Its own text has none of `\ : * ? " < > |`, no name that ends in a dot or a space, no Windows device name such as `CON`, and no name that starts with `.boardtape-`.
+
+## Rules for the result
+
+- Characters that Windows and SMB refuse are replaced, in each value too. A leading dot becomes `_`, and dots and spaces at the end of a name are removed.
+- A `/` in a title does not make a folder.
+- Each name is cut to 255 bytes of UTF-8, or less when the whole path would pass 1,024 bytes.
+- Two paths that differ only in letter case count as one path.
+- Two performances cannot share a path. The second one fails with `publish.path_taken`.
+
+## Example
+
+| Performer | Date | Title | Path |
+|---|---|---|---|
+| Example Performer | 2026-03-01 | Harbour Session | `Example Performer/2026-03-01 Harbour Session/Example Performer - Harbour Session.m4a` |

@@ -1,0 +1,67 @@
+---
+title: CUE sheets
+description: The format of the CUE sheets that Boardtape writes beside each recording, and what it reads from yours.
+diataxis: reference
+sidebar:
+  order: 7
+---
+
+## Example
+
+```text title="Example Performer - Harbour Session.cue"
+REM GENRE "DJ Set"
+REM COMMENT "boardtape 0.1.0rc2"
+REM SOURCE "youtube"
+REM SOURCE_ID "SyntheticA1"
+REM TRACKLIST_URL "https://www.1001tracklists.com/tracklist/synthetic/example.html"
+PERFORMER "Example Performer"
+TITLE "Harbour Session"
+FILE "Example Performer - Harbour Session.m4a" WAVE
+  TRACK 01 AUDIO
+    PERFORMER "Example Artist"
+    TITLE "Opening w/ Another Artist - Layered Track"
+    INDEX 01 00:00:00
+  TRACK 02 AUDIO
+    PERFORMER "Example Artist"
+    TITLE "Second Track"
+    INDEX 01 04:30:00
+    REM SKIPPED "Example Artist - Unplaced Track" (no timestamp)
+```
+
+## Lines that Boardtape writes
+
+| Line | Meaning |
+|---|---|
+| `REM GENRE` | The library's genre. |
+| `REM COMMENT` | The version of Boardtape that wrote the sheet. |
+| `REM SOURCE`, `REM SOURCE_ID` | The source plugin and the item's id. Left out when not known. |
+| `REM TRACKLIST_URL` | The page the tracklist came from. Left out when there is none. |
+| `PERFORMER`, `TITLE` | The performance, then each track. |
+| `FILE … WAVE` | The name of the audio file beside the sheet. |
+| `TRACK nn AUDIO` | One chapter, numbered from 01. |
+| `INDEX 01 mm:ss:ff` | Its start: minutes, seconds and frames, with 75 frames a second. |
+| `REM ORIGINAL_START` | The time in the tracklist, when Boardtape moved the first track to the start. |
+| `REM SKIPPED "…" (reason)` | A tracklist row that gave no chapter, and why. |
+| `REM WHOLE_RECORDING` | Marks a sheet with no usable times: its one track is the whole recording. |
+
+A track without an artist gets the performer `Unknown Artist`, and one without a title gets the title `ID`. A double quote in a name is written as a single quote, because CUE has no escape character.
+
+## How rows become tracks
+
+- Rows with the same start, or marked `w/`, become one track. Their titles are joined with `w/`.
+- The first track always starts at `00:00:00`.
+- A row is skipped if it has no time, a time that cannot be read, a time that is not later than the last track, or a time at or past the end of the audio.
+- A sheet has at most 99 tracks. Later rows are skipped.
+
+## What Boardtape reads
+
+| Property | Limit or rule |
+|---|---|
+| Size | 2 MiB |
+| Tracks | 1,000 |
+| Length of a field | 1,000 characters |
+| Tracks at the same time | 33 |
+| Encoding | UTF-8, UTF-16 with a byte order mark, or else Windows-1252 |
+| Files in one sheet | One. A sheet with more is refused. |
+
+It reads `PERFORMER`, `TITLE`, `ISRC` and `INDEX 01` of each track, and Boardtape's `REM SOURCE`, `SOURCE_ID`, `TRACKLIST_URL` and `ORIGINAL_START`. It reads `REM SKIPPED` rows only from a `REM WHOLE_RECORDING` sheet. A track without a `PERFORMER` takes the sheet's. Other commands, such as `CATALOG`, `FLAGS`, `PREGAP` and `INDEX 00`, are ignored.

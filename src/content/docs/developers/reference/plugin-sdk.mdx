@@ -1,0 +1,127 @@
+---
+title: Plugin SDK
+description: The protocols, entry points, capabilities and contract tests of boardtape-sdk.
+diataxis: reference
+sidebar:
+  order: 4
+---
+
+<Aside type="caution" title="Unstable">
+`boardtape-sdk` is 0.x. Any release may change or remove a part of it without notice. Do not build plugins against it yet.
+</Aside>
+
+The package needs Python 3.12 or later and is licensed under Apache-2.0. Import from `boardtape_sdk`, `boardtape_sdk.testing` or `boardtape_sdk.testing.contracts`. All other modules are private.
+
+## Entry points
+
+| Group | Protocol | Built-in plugins |
+|---|---|---|
+| `boardtape.sources` | `SourcePlugin`, and optionally `SourceResolver` | `youtube` |
+| `boardtape.setlists` | `SetlistImporter`, `SetlistSearcher`, or both | `1001tracklists`, `manual`, `youtube` |
+| `boardtape.storage` | `StorageDriver` | `local` |
+| `boardtape.players` | `PlayerAdapter` | `music_assistant`, `webhook` |
+
+Third-party plugins are installed in `plugins` in the data directory. A plugin that fails to load is listed with its error, and the server starts without it.
+
+## Every plugin
+
+| Member | Kind | Meaning |
+|---|---|---|
+| `id` | class attribute | Matches `[a-z0-9][a-z0-9_-]{0,63}`. |
+| `version` | class attribute | The plugin's version. |
+| `requires_sdk` | class attribute | The SDK versions that it works with. |
+| `capabilities` | class attribute | A `frozenset` of strings. |
+| `config_model` | class attribute | A Pydantic model of the settings. A secret is a top-level `SecretStr` field. |
+| `hosts` | attribute, optional | A `frozenset` of the hosts that it contacts. Without it, the plugin's HTTP client contacts none. |
+| `cls(config, context)` | constructor | Called once for each configured instance. |
+| `health()` | async | Returns a `PluginHealth`. |
+| `aclose()` | async | Called once, when the instance is changed, disabled or shut down. |
+
+## Sources
+
+| Member | Purpose |
+|---|---|
+| `rate_limit` | The `RateLimitPolicy` that the core keeps for the plugin. |
+| `thumbnail_hosts` | Optional. The hosts that the core may fetch thumbnails from. Without it, none are fetched. |
+| `claims(url)` | Returns a `SourceRef` if the address is the plugin's, or `None`. |
+| `discover(ref, ctx, since, cursor)` | Yields the items of a playlist or channel. |
+| `metadata(item, ctx)` | Returns the item's `SourceMetadata`. |
+| `download(item, ctx)` | Returns the `DownloadedMedia`. |
+| `resolve(url)` | `SourceResolver` only. Turns another address into one that a source claims. |
+
+## Setlist providers
+
+| Member | Purpose |
+|---|---|
+| `accepts(payload)` | `SetlistImporter` only. Says whether the provider can read a document. |
+| `import_(payload, ctx)` | `SetlistImporter` only. Returns the tracklists in it, as `SetlistCandidate` objects. |
+| `search(query)` | `SetlistSearcher` only. Finds tracklists for a performance. |
+
+## Storage drivers
+
+| Member | Purpose |
+|---|---|
+| `create_marker()`, `check_marker()` | Write and check the library's marker. |
+| `put`, `get`, `stat`, `move`, `delete` | Work on one object, by its key. |
+| `trash(key, trash_id)`, `restore(trash_id, key)`, `purge(trash_id)` | Soft delete. |
+| `iter_objects(prefix)` | Lists objects. |
+| `local_path(key)`, `presign_get(key, ttl)` | Direct access, or `None`. |
+
+## Players
+
+| Member | Purpose |
+|---|---|
+| `wants()` | Returns the `DeliveryConventions` that the player works with. |
+| `notify(changes, ctx)` | Tells the player what changed, and returns a `NotifyResult`. |
+
+## Capabilities
+
+| Kind | Values |
+|---|---|
+| Source | `item`, `playlist`, `channel`, `feed`, `resolve` |
+| Setlist | `import`, `search`, `timed`, `untimed` |
+| Storage | `local_path`, `atomic_rename`, `presign`, `range_read`. No method uses `range_read` yet. |
+| Player | none |
+
+## Contexts
+
+`PluginContext` goes to the constructor, and lives as long as the instance:
+
+| Member | Purpose |
+|---|---|
+| `instance_id` | An opaque id of the instance. |
+| `log` | A logger. |
+| `http` | The HTTP client. |
+| `secrets` | The instance's secrets: `secrets.get(field_name)`. |
+
+`JobContext` goes to calls that a job makes:
+
+| Member | Purpose |
+|---|---|
+| `job_id`, `log` | The job's id and logger. |
+| `workdir` | A private folder for the job's files. |
+| `progress(fraction, stage=, message=, done=, total=)` | Reports progress. |
+| `emit_warning(code, message, hint=)` | Records a problem that did not stop the job. |
+| `cancelled` | True once the job was asked to stop. The core also cancels the task. |
+
+## Errors
+
+A plugin raises `PluginError(code, message, hint=, retryable=)`, or one of its subclasses, whose code is fixed. `retryable` decides whether the job is tried again. The codes that a user sees are in [Error codes](/users/reference/error-codes/).
+
+The fields of the models, such as `SourceMetadata` and `SetlistCandidate`, are in the [SDK's source](https://github.com/Boardtape/boardtape/blob/main/packages/sdk/src/boardtape_sdk/models.py).
+
+## Outbound requests
+
+`context.http` is the instance's HTTP client. It refuses a host that is not in `hosts`, on the first address and on each redirect, with `HostNotDeclaredError`. Connections that a plugin opens itself are not checked, but must be declared.
+
+## Test helpers
+
+In the `testing` extra. The suites are in `boardtape_sdk.testing.contracts`, and the fakes in `boardtape_sdk.testing`. A plugin's tests subclass the suite for its kind, and override its hooks.
+
+| Suite | Hooks | Fake that passes it |
+|---|---|---|
+| `SourcePluginContract` | `make_source`, `source_urls` | `FakeSource` |
+| `SetlistImporterContract` | `make_provider`, `sample_payloads` | `FakeSetlists` |
+| `SetlistSearcherContract` | `make_provider`, `matching_queries` | `FakeSetlists` |
+| `StorageDriverContract` | `make_driver`, `remove_marker` | `InMemoryStorage` |
+| `PlayerAdapterContract` | `make_player` | `FakePlayer` |

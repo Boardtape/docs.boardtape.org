@@ -1,0 +1,123 @@
+---
+title: Make your first change
+description: Get Boardtape's source running, change the version command test-first and commit the result.
+diataxis: tutorial
+sidebar:
+  order: 1
+---
+
+In this tutorial we get Boardtape running from source and make one small change: `boardtape version` will also print the operating system. We write the test first, see it fail, and make it pass. The change is only for practice, so you keep it on your own computer.
+
+You need Git, a terminal on Linux or macOS, and [uv](https://docs.astral.sh/uv/) 0.13.12. Boardtape accepts exactly that version, so install it by number:
+
+```bash
+curl -LsSf https://astral.sh/uv/0.13.12/install.sh | sh
+```
+
+## Get the source
+
+```bash
+git clone https://github.com/Boardtape/boardtape.git
+cd boardtape
+git switch -c first-change
+uv sync
+```
+
+`uv sync` downloads a suitable Python if you have none, and installs Boardtape and its tools in `.venv`.
+
+Check that it runs:
+
+```bash
+uv run boardtape version
+```
+
+The output looks something like this:
+
+```text
+boardtape 0.1.0rc2
+boardtape-sdk 0.1.0rc2
+python 3.15.2
+```
+
+The numbers can be newer when you do this. A version that ends in `.dev0` is a build between two releases.
+
+## Start the server
+
+```bash
+uv run boardtape serve
+```
+
+Boardtape creates a database in the `data` folder and prints a setup token. Open `http://127.0.0.1:8000/api/v1/system/health` in your browser. You see `"status":"ok"`: this is your own build answering.
+
+Press Ctrl+C to stop it.
+
+## Write a failing test
+
+Open `packages/server/tests/test_cli.py`. Near the top, add an import below `import os`:
+
+```python
+import platform
+```
+
+Find `test_version`, and add one line at its end:
+
+```python
+    assert f"system {platform.system()}" in result.output
+```
+
+Run that test:
+
+```bash
+uv run pytest packages/server/tests/test_cli.py -k test_version
+```
+
+It fails, and that is what we want. Notice the line that begins with `AssertionError`: the test looks for your system's name, and the command does not print it yet.
+
+## Make it pass
+
+Open `packages/server/src/boardtape/cli/version.py`. Add one line at the end of the function:
+
+```python
+    typer.echo(f"system {platform.system()}")
+```
+
+`platform` is already imported there. Run the test again:
+
+```bash
+uv run pytest packages/server/tests/test_cli.py -k test_version
+```
+
+Now it ends with `1 passed`. See the change for yourself:
+
+```bash
+uv run boardtape version
+```
+
+A fourth line names your system, such as `system Linux`.
+
+## Check and commit
+
+Boardtape checks the style of every change:
+
+```bash
+uv run ruff check
+uv run ruff format --check
+```
+
+You see `All checks passed!`, and that the files are already formatted. Commit the change with a sign-off:
+
+```bash
+git commit -a -s -m "feat(cli): print the operating system in version"
+```
+
+The `-s` adds a `Signed-off-by` line, which every Boardtape commit needs.
+
+## What you have done
+
+You have run Boardtape from source, and changed it with a test that proves the change. Every contribution follows the same loop.
+
+From here:
+
+- find your way around with [Repository layout](/developers/reference/repository-layout/);
+- see the whole system in [Architecture](/developers/explanation/architecture/);
+- before a real pull request, [run every check](/developers/how-to/run-the-checks/).

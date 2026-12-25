@@ -1,0 +1,79 @@
+---
+title: Install with Docker Compose
+description: Run Boardtape and its PO-token sidecar on a home server or NAS with Docker Compose.
+diataxis: how-to
+sidebar:
+  order: 1
+---
+
+Use this guide to run Boardtape on a server or NAS that has Docker. You need Docker Compose v2: `docker compose version` prints its version. On Ubuntu, the `docker.io` package does not include it, so install `docker-compose-v2` too.
+
+## Install and start
+
+1. Fetch the deployment files of the release into a folder of their own:
+
+   ```bash
+   mkdir boardtape && cd boardtape
+   curl -fsSLO https://raw.githubusercontent.com/Boardtape/boardtape/v0.1.0rc2/deploy/compose/compose.yaml
+   curl -fsSLO https://raw.githubusercontent.com/Boardtape/boardtape/v0.1.0rc2/deploy/compose/.env.example
+   cp .env.example .env
+   ```
+
+2. If you want PostgreSQL, read [the section below](#use-postgresql-instead-of-sqlite) before you start Boardtape. Nothing moves from SQLite to PostgreSQL later.
+
+3. In `.env`, set `PUID` and `PGID` to the user that should own the files, and `BT_LIBRARY` to the folder for published recordings. Every variable is in [Compose variables](/users/reference/compose-variables/).
+
+4. Create the data and library folders before the first start, owned by that user. If you changed `PUID`, `PGID` or `BT_LIBRARY`, use your values here:
+
+   ```bash
+   mkdir -p data library
+   sudo chown 1000:1000 data library
+   ```
+
+5. If the server has no browser of its own, set `BT_BASE_URL` in `.env` to the address you will use, such as `http://192.168.1.20:8000`, and `BT_BIND=0.0.0.0`. Setup is accepted only on the server itself or at this address.
+
+6. Start Boardtape and the sidecar that supplies PO tokens for YouTube:
+
+   ```bash
+   docker compose --profile youtube up -d
+   ```
+
+## Finish the setup
+
+1. Find the setup token: `docker compose logs boardtape`.
+2. Open the setup address that the log gives, enter the token, and create the administrator.
+3. Create the first library with the folder `/library`.
+
+To create the administrator without a browser, run `docker compose exec boardtape boardtape create-admin <username>` instead.
+
+## Use PostgreSQL instead of SQLite
+
+Do this after you have created the folders, and before the first start.
+
+1. Put the address in `data/config.yaml`. You may need `sudo` to write there. A `BOARDTAPE__*` variable in `.env` does not reach the container.
+
+   ```yaml
+   database:
+     url: postgresql+psycopg://user:password@host/boardtape
+   ```
+
+2. Create the tables, now and after each upgrade:
+
+   ```bash
+   docker compose run --rm boardtape boardtape migrate
+   ```
+
+## Check the installation
+
+```bash
+docker compose exec boardtape boardtape doctor
+```
+
+The report says what is not working and what sets it up.
+
+## If it does not start
+
+- **It names a `uid:gid` to `chown` a folder to:** Docker created the folder as root. Change its owner as the message says.
+- **The pull fails for `:latest`:** there is no `.env` file. Pre-releases have no `latest` tag.
+
+For other problems, see [Fix a start-up problem](/users/how-to/fix-a-startup-problem/).

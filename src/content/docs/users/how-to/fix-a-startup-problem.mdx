@@ -1,0 +1,63 @@
+---
+title: Fix a start-up problem
+description: Get Boardtape running when it stops at start-up, refuses the setup page or answers with an error.
+diataxis: how-to
+sidebar:
+  order: 18
+---
+
+Read the log first. It names the problem in its last lines:
+
+- **Docker Compose:** `docker compose logs boardtape`
+- **Docker alone:** `docker logs boardtape`
+- **PyPI:** the terminal that runs `boardtape serve`
+- **Home Assistant:** the app's **Log** tab
+
+## It names a folder and a `uid:gid`
+
+Boardtape's user cannot write to the folder. With Docker, this happens when Docker created the folder itself, as root. Give the folder to the user that the message names, for example:
+
+```bash
+sudo chown -R 1000:1000 data
+```
+
+## It reports a configuration error
+
+The message names the setting. Look for a misspelt key in `config.yaml`, or a `BOARDTAPE_*` variable with one underscore where [two are needed](/users/reference/configuration/#sources-and-precedence).
+
+## It says to run `boardtape migrate`
+
+PostgreSQL databases are not migrated at start-up. Take a backup, then run:
+
+```bash
+docker compose run --rm boardtape boardtape migrate
+```
+
+## The database is newer than this version
+
+A newer Boardtape has used this database. Install that version again, or [go back with a backup](/users/how-to/upgrade/#go-back-to-an-older-version).
+
+## The database is from an alpha
+
+A database from `0.1.0a2` or `0.1.0a3` cannot be upgraded. Follow [Upgrading from an alpha](https://github.com/Boardtape/boardtape/blob/main/README.md#upgrading-from-an-alpha).
+
+## The setup page refuses you
+
+- **It refuses the token:** the token is from an earlier start, or stopped working after too many wrong tries. Restart Boardtape, and use the new token from the log.
+- **It does not accept setup at this address:** open it on the machine that runs Boardtape, or at the address in `server.base_url`. For a server without a browser, a tunnel also works. Run this on your own computer, then open `http://localhost:8000/setup` there:
+
+  ```bash
+  ssh -L 8000:127.0.0.1:8000 <server>
+  ```
+
+## Every page answers with status 400
+
+Boardtape does not know the host name in the address. [Tell it the name](/users/how-to/reach-from-another-machine/#use-a-name).
+
+## The container is `unhealthy`
+
+The database does not answer, or the job worker or the scheduler is not running. See what is wrong:
+
+```bash
+docker compose exec boardtape boardtape doctor
+```

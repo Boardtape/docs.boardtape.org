@@ -1,0 +1,108 @@
+---
+title: Error codes
+description: The codes a Boardtape job can fail with, their causes and what to do about each one.
+diataxis: reference
+sidebar:
+  order: 8
+---
+
+A failed job shows its code in **Activity**, under **Why it failed**. The codes are stable, so a script can match them. A third-party plugin can add codes that start with its own name.
+
+## Any job
+
+| Code | Cause | What to do |
+|---|---|---|
+| `job.unexpected_error` | An error that Boardtape has no code for. | Retry. If it fails again, report it with the server log. |
+| `job.lease_expired` | The worker stopped during the last allowed attempt. | Retry. Check the log for a crash, and the memory. |
+| `job.interrupted` | The server shut down while the job ran. | Retried automatically. Retry it if its attempts are used up. |
+| `job.workdir_unavailable` | The job could not make its folder in the work directory. | Retried automatically. Check the permissions and free space of `work_dir`. |
+| `job.invalid_result` | A plugin returned something unusable. | Report it to the plugin's authors. |
+| `plugin_instance.unavailable` | The plugin is not installed, failed to load, or has no valid settings. | See **Settings**, **Plugins**. |
+
+## Adding and downloading
+
+| Code | Cause | What to do |
+|---|---|---|
+| `pipeline.source_instance_missing` | The source that the recording came from was deleted. | Add the source again in **Settings**, **Sources**, then add the address again. For a subscription, delete it and subscribe again. |
+| `pipeline.performance_gone` | The performance no longer exists. | Nothing to do. |
+| `ingest.live_or_upcoming`, `youtube.live_or_upcoming` | The recording is live or has not started. | Add it again when it has ended. |
+| `pipeline.not_enough_space` | The library's disk is too full. | Free some space, then retry. |
+| `youtube.not_enough_space` | The work directory's disk is too full. | Free some space, or move `work_dir`, then retry. |
+| `source.unavailable` | The video is removed, private, blocked or for members only. | Nothing that Boardtape can do. |
+| `youtube.sign_in_required` | YouTube asked for a sign-in, or the video has an age limit. | Check that the PO-token sidecar answers. For an age limit, [add cookies](/users/how-to/use-youtube-cookies/). |
+| `plugin.rate_limited` | The service is limiting requests. | Retried automatically. |
+| `youtube.ytdlp_failed` | yt-dlp failed for another reason, given in the message. | Retried automatically. If every download fails, choose *Update yt-dlp now*. |
+| `youtube.ytdlp_missing` | yt-dlp could not be started. | Install Boardtape again. The image includes yt-dlp. |
+| `youtube.process_stuck` | A yt-dlp process did not stop. | Stop it on the host, then retry. |
+| `youtube.no_metadata`, `youtube.no_file` | yt-dlp ended without details or without a file. | Retried automatically. See the job's log. |
+| `youtube.wrong_item`, `youtube.unexpected_file` | yt-dlp returned something other than the request. | Report it with the job's log. |
+| `youtube.invalid_ref` | The address is not a YouTube video, playlist or channel. | Check the address. |
+| `youtube.cookies_invalid` | The saved cookies cannot be used. | Save a new `cookies.txt`, or clear the cookies. |
+| `youtube.cookies_install_failed`, `youtube.info_json_scrub_failed` | Cookies could not be written for the job, or removed after it. | Check the work directory. Delete any file that the message names. |
+| `pipeline.unsafe_media_path` | A path points outside the job's folder. | Report it with the job's log. |
+
+## Making and publishing files
+
+| Code | Cause | What to do |
+|---|---|---|
+| `pipeline.working_copy_missing` | The kept source audio is gone or has changed. | Choose **Download again** on the performance's page, or import the file. |
+| `pipeline.unreadable_audio` | `ffprobe` could not read the file, could not run, or ran out of memory. | Install ffmpeg or add memory, as the message says, then retry. |
+| `pipeline.plan_invalid` | The tracklist cannot be made into chapters. | Correct it in the chapter editor. |
+| `pipeline.render_failed` | `ffmpeg` failed, could not run, or ran out of memory. | Install ffmpeg or add memory, as the message says, then retry. |
+| `library.layout_invalid` | The library's layout is not valid. | Correct it in **Settings**, **Libraries**, then retry. |
+| `pipeline.input_missing` | The result of an earlier step is gone. | Retry the step that the hint names, or republish. |
+| `publish.path_taken` | Another performance uses the same path. | Change the details of one of them, or the layout. |
+| `publish.changed_outside` | A file was changed outside Boardtape, or is not Boardtape's. | Move the file out of the library, then retry. If Boardtape published the file and somebody changed it, you can instead confirm on the performance's page to replace it. |
+
+## The library and its trash
+
+| Code | Cause | What to do |
+|---|---|---|
+| `storage.not_a_library` | The folder is missing or has no marker, as when a share is not mounted. | Mount the share. Retried automatically. |
+| `storage.other_library` | The folder belongs to another Boardtape installation. | Check the folder. If the other installation no longer uses it, remove `.boardtape-library`. |
+| `local.io_error` | A file could not be read or written. | Temporary errors are retried automatically. See the hint: read-only mount, full disk, quota or permissions. |
+| `local.unsafe_path` | A folder in the path is a link. | Replace it with a real folder. |
+| `storage.invalid_key` | A path is not valid in the library. | Report it with the job's log. |
+| `storage.not_found`, `storage.exists`, `storage.conflict`, `storage.hash_mismatch` | A file is not what or where Boardtape expected. | Choose **Check files**, then retry. |
+| `check.storage_unreachable` | *Check files* could not read the library. | Mount the library, then check again. |
+| `trash.busy` | The performance or the library is still in use. | Retried automatically. |
+| `restore.destination_taken` | Another file is now at the path. | Move that file, then retry. |
+
+## Players, imports and tracklists
+
+| Code | Cause | What to do |
+|---|---|---|
+| `player.notify_failed` | A player could not be told. The files are published all the same. | Temporary failures are retried automatically. Choose **Send test notification** to see why. |
+| `import.root_invalid` | The folder is not an import root. | Choose a listed one, or set `imports.roots`. |
+| `import.file_changed` | The file changed after the scan. | Import the folder again. |
+| `import.file_missing` | The file is gone. | Put it back and retry. |
+| `tracklist.no_importer` | No setlist provider can read the file. | Export it again, or use another file. |
+| `tracklist.no_performance` | The performance does not exist, or none matches. | Attach it again, and choose the performance. |
+| `setlist.empty_payload` | No tracklist was found. | Check the file, or use another source. |
+| `setlist.invalid` | The tracklist could not be read, or is too long. | Correct the file. The message says what is wrong. |
+
+## Plugins
+
+| Code | Cause | What to do |
+|---|---|---|
+| `plugin.service_unavailable` | The service did not answer. | Retried automatically. |
+| `plugin.auth_failed` | The service refused the token or password. | Correct it in the plugin's settings. |
+| `plugin.config_invalid` | The settings are not valid. | Correct them in **Settings**, **Plugins**. |
+| `plugin.host_not_declared` | The plugin tried to reach a host that it does not declare. | Check the address in its settings. If it is right, report it to the authors. |
+
+## Warnings
+
+A job can succeed with a warning in its log. These codes do not fail a job.
+
+| Code | Meaning | What to do |
+|---|---|---|
+| `pipeline.cover_skipped` | The cover could not be made. The files were published without it. | Upload artwork on the performance's page. |
+| `pipeline.artwork_gone` | The uploaded artwork is gone or has changed. The thumbnail was used. | Upload the artwork again. |
+| `check.files_not_unchanged` | *Check files* found missing or changed files. | Open the performance to see each file, and republish it. |
+| `tracklist.source_skipped` | The recording's own chapters or description could not be read as a tracklist. | [Attach a tracklist](/users/how-to/attach-a-tracklist/). |
+| `trash.changed_outside` | A file was changed outside Boardtape, so it was not moved to the trash. | Remove it yourself if it should go. |
+| `relayout.changed_outside` | A file was changed or removed outside Boardtape, so the performance's files were not moved. | Open the performance to see its files. |
+| `relayout.destination_taken` | Another file is at the new path. | Move or rename it, then move the library's files again. |
+| `relayout.path_taken` | Another performance uses the new path. | Change one of the two, or the layout, then move the files again. |
+| `relayout.not_published`, `relayout.held` | The performance has a failed or cancelled step. | Retry that step. It uses the new layout. |
+| `relayout.busy` | The performance changed during the move. | Move the library's files again. |

@@ -1,0 +1,77 @@
+---
+title: Command line
+description: The boardtape commands, their arguments, options and exit behaviour.
+diataxis: reference
+sidebar:
+  order: 4
+---
+
+With Docker Compose, put `docker compose exec boardtape` before each command except `serve`, which the container already runs. Add `-T` after `exec` when you pipe a password.
+
+## Exit codes
+
+| Code | Meaning |
+|---|---|
+| 0 | The command succeeded. |
+| 1 | The command failed, and says why. |
+| 2 | The command was used wrongly, or `migrate --down` was refused. |
+| 3 | `serve` could not start, for example because its port is in use. |
+
+`create-admin`, `reset-password` and `import-dir` fail when the database is not at the current revision. They never migrate it.
+
+## `boardtape serve`
+
+Runs the server, the job worker and the scheduler.
+
+| Option | Meaning |
+|---|---|
+| `--host` | Overrides `server.host`. |
+| `--port` | Overrides `server.port`. |
+
+On SQLite it migrates the database at startup, after a backup. On PostgreSQL it refuses to start while the database is behind. Until an administrator exists, it prints a setup token.
+
+## `boardtape migrate [REVISION]`
+
+Creates or upgrades the database.
+
+<Aside type="caution">
+`migrate` makes no backup. Only `serve` does, and only on SQLite.
+</Aside>
+
+| Option | Meaning |
+|---|---|
+| `--check` | Reports whether the models and the migrations differ, and fails if they do. Takes no `REVISION`. |
+| `--down` | Goes back to `REVISION`, which is required, such as `-1`. Refuses a target that would drop every table, with exit code 2. |
+
+## `boardtape doctor`
+
+Prints the diagnostics report. It changes nothing. It exits with 0 when every required check and every integration that is switched on passes, warnings included, and with 1 otherwise. A server that does not answer is reported as *not known*, which is not a failure.
+
+## `boardtape import-dir DIRECTORY`
+
+Queues the import of `Title [id].m4a` files. `DIRECTORY` is an import root or a folder inside one. The jobs run in `boardtape serve`. It exits with 0 when there was nothing to queue, and with 1 if any file could not be queued.
+
+| Option | Meaning |
+|---|---|
+| `--library` | Name or id of the library. Required. |
+| `--dry-run` | Reports what would be imported and skipped, and queues nothing. |
+
+## `boardtape create-admin USERNAME`
+
+Creates the first administrator, and closes setup. Fails if an administrator exists.
+
+| Option | Meaning |
+|---|---|
+| `--password-stdin` | Reads the password from the first line of standard input, instead of asking twice. |
+
+## `boardtape reset-password USERNAME`
+
+Sets a new password, and ends the account's sessions.
+
+| Option | Meaning |
+|---|---|
+| `--password-stdin` | Reads the password from the first line of standard input, instead of asking twice. |
+
+## `boardtape version`
+
+Prints the versions of Boardtape, its SDK and Python.

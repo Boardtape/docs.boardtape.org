@@ -1,0 +1,58 @@
+---
+title: Repository layout
+description: The packages and folders of the Boardtape repository and the modules of its server.
+diataxis: reference
+sidebar:
+  order: 1
+---
+
+[Boardtape/boardtape](https://github.com/Boardtape/boardtape) is a uv workspace with two Python packages, a React UI and a bookmarklet.
+
+| Path | Contents | Licence |
+|---|---|---|
+| `packages/server` | `boardtape`: API, jobs, pipeline, storage, command line and built-in plugins | AGPL-3.0-or-later |
+| `packages/sdk` | `boardtape-sdk`: plugin protocols, models and test helpers | Apache-2.0 |
+| `web/` | The UI: React, TypeScript and Vite | AGPL-3.0-or-later |
+| `clients/bookmarklet` | The 1001tracklists bookmarklet | AGPL-3.0-or-later |
+| `e2e/` | Playwright tests against a real server | AGPL-3.0-or-later |
+| `deploy/` | Dockerfile, Compose files and pinned tool versions | AGPL-3.0-or-later |
+| `docs/` | Requirements, decisions, plans and process | AGPL-3.0-or-later |
+
+## Server modules
+
+In `packages/server/src/boardtape`:
+
+| Module | Responsibility |
+|---|---|
+| `api/` | The FastAPI application, request guards and the v1 routes |
+| `auth/` | Accounts, sessions, API keys, setup, authorisation and the audit log |
+| `builtin/` | The built-in plugins |
+| `chapters/` | Timecodes and the chapter planner |
+| `cli/` | The `boardtape` commands |
+| `config/` | Boot-time settings |
+| `db/` | Models, engine and Alembic migrations |
+| `diagnostics/` | The report of `doctor` and the Settings screen |
+| `jobs/` | The durable queue, the worker, the scheduler and live events |
+| `media/` | `ffprobe` and media helpers |
+| `pipeline/` | The steps from an address to a published set, and what follows it |
+| `plugins/` | Plugin discovery, instances and the outbound host check |
+| `renditions/` | MP4 chapters, CUE sheets, tags and artwork |
+| `secrets/` | Encryption of stored secrets |
+| `storage/` | Atomic file operations |
+
+## Project documents
+
+| Path | Contents |
+|---|---|
+| [`docs/prd/`](https://github.com/Boardtape/boardtape/tree/main/docs/prd) | What the product must do |
+| [`docs/adr/`](https://github.com/Boardtape/boardtape/tree/main/docs/adr) | Technical decisions |
+| [`docs/roadmap.md`](https://github.com/Boardtape/boardtape/blob/main/docs/roadmap.md) | What each phase is for |
+| [`docs/process.md`](https://github.com/Boardtape/boardtape/blob/main/docs/process.md) | How work is planned and approved |
+| [`docs/design/`](https://github.com/Boardtape/boardtape/tree/main/docs/design) | Design notes |
+
+## Related repositories
+
+| Repository | Contents |
+|---|---|
+| [home-assistant-app](https://github.com/Boardtape/home-assistant-app) | The Home Assistant app |
+| [docs.boardtape.org](https://github.com/Boardtape/docs.boardtape.org) | These docs |

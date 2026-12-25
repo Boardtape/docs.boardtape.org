@@ -1,0 +1,42 @@
+---
+title: Why plugins work this way
+description: The reasons behind Boardtape's four plugin kinds, its instances, its host declarations and its trust model.
+diataxis: explanation
+sidebar:
+  order: 2
+---
+
+Boardtape's pipeline knows about performances, tracklists and files. It does not know what YouTube is. What touches the world outside is a plugin, including the parts that ship with Boardtape. The separation is not perfect: a few features, such as updating yt-dlp and finding Music Assistant, are still tied to one built-in plugin.
+
+## Four kinds, because four things change
+
+Where recordings come from, who knows the tracklist, where files are kept and who should hear about them: these change independently. A person may use one source with three players. Each kind has a small protocol of its own, and the core connects them.
+
+The built-in plugins register through the same entry points as any other. This keeps the interface honest. If the YouTube source needed a special door into the core, a third-party source would find that door closed.
+
+## A plugin and its instances
+
+A plugin is code. An instance is one configured use of it, with its own settings, secrets and health. Two Music Assistant servers are two instances of one plugin. This separation lets the core own what all plugins need: it validates settings, encrypts secrets, paces the requests to sources and shows health, so a plugin author does not write any of it again.
+
+## Failure is contained, malice is not
+
+Home users install things that break. A plugin that cannot be loaded is set aside and shown with its error, and the rest of Boardtape starts without it.
+
+That is protection from accidents only. A plugin runs in the server's process and can do whatever the server can. A real sandbox would need separate processes and a protocol between them, which is a high price for a project of this size, and a weak sandbox would be worse than an honest warning.
+
+The host declaration belongs in the same category. A plugin says which hosts it contacts, and its HTTP client refuses all others. A hostile plugin can go round this. A well-meant plugin that is redirected to a host it did not declare cannot reach it, and that is the common danger.
+
+## Contract tests instead of prose
+
+A protocol says which methods exist, but not how they behave when a file is missing. The SDK has a test suite for each kind of plugin, which says it in code. The fakes in the SDK pass the same suites, so the core's own tests run against something that behaves as a real plugin must.
+
+## Why the SDK is not ready yet
+
+A published interface is a promise. So far only the built-in plugins use this one, and they can change together with it. Until plugins from outside have tried it, keeping it unstable is more honest than keeping a promise that nobody has tested.
+
+The SDK has a permissive licence, Apache-2.0, although the server is AGPL. The SDK alone puts no conditions on a plugin. But a plugin runs inside the server, so its licence must be compatible with the AGPL.
+
+## Further reading
+
+- [Plugin SDK](/developers/reference/plugin-sdk/)
+- ADRs on [the SDK's licence](https://github.com/Boardtape/boardtape/blob/main/docs/adr/0014-sdk-licence.md) and [outbound hosts](https://github.com/Boardtape/boardtape/blob/main/docs/adr/0028-plugin-outbound-hosts.md)

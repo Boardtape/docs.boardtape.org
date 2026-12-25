@@ -1,0 +1,50 @@
+---
+title: Call the API from a script
+description: Make an API key, list performances page by page and add a tracklist with curl.
+diataxis: how-to
+sidebar:
+  order: 6
+---
+
+## Make an API key
+
+1. In Boardtape, open **Settings**, **Security**, and make an API key.
+2. Copy it at once. It starts with `bt_`, and Boardtape shows it only once.
+3. Put it, and Boardtape's address, in your shell:
+
+   ```bash
+   export BOARDTAPE_KEY=bt_...
+   export BOARDTAPE_URL=http://127.0.0.1:8000/api/v1
+   ```
+
+A key can do what its account can do, except sign out, change the password, end sessions or manage keys. Revoke a key that you no longer need on the same screen.
+
+In Home Assistant, API clients use [the app's own port](/users/how-to/install-home-assistant/#open-boardtape-outside-home-assistant), and the address ends in `/boardtape/api/v1`.
+
+## List performances
+
+```bash
+curl -s -H "Authorization: Bearer $BOARDTAPE_KEY" "$BOARDTAPE_URL/performances?limit=50"
+```
+
+The answer has `items` and `next_cursor`. For the next page, send `next_cursor` back unchanged as `cursor`. It is `null` on the last page.
+
+## Attach a CUE file
+
+Send the file in base64, with the id of its performance and of its library. This example uses 1 for both:
+
+```bash
+python3 -c 'import base64, json, sys
+print(json.dumps({"content": base64.b64encode(open(sys.argv[1], "rb").read()).decode(),
+                  "filename": sys.argv[1], "performance_id": 1}))' set.cue |
+curl -s -H "Authorization: Bearer $BOARDTAPE_KEY" -H "Content-Type: application/json" \
+  "$BOARDTAPE_URL/libraries/1/ingest/tracklists" -d @-
+```
+
+If the file gives fewer chapters than the performance has now, the answer is status 409 with the code `tracklist.fewer_chapters`, and nothing changes. The [endpoint's reference](/developers/reference/api/ingest-tracklists-submit/) says how to choose.
+
+Otherwise `job.id` in the answer names the job that attaches it. Poll `GET /jobs/{job_id}` until its `status` is `succeeded`, `failed` or `cancelled`.
+
+## Handle errors
+
+Boardtape's errors are JSON with a stable `code`. Match the code, not the message. If `retryable` is `true`, wait and send the request again. [API conventions](/developers/reference/api-conventions/) has the format.

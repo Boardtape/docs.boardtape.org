@@ -1,0 +1,61 @@
+---
+title: Back up and restore
+description: Copy Boardtape's data directory and library, and bring them back after a loss.
+diataxis: how-to
+sidebar:
+  order: 14
+---
+
+Back up two folders: the data directory and the library. What they hold is in [Storage layout](/users/reference/storage-layout/).
+
+<Aside type="caution" title="Keep backups private">
+The data directory includes `secrets.key`. Anyone who has a copy of it can read your stored tokens and cookies.
+</Aside>
+
+## Back up with Docker Compose
+
+```bash
+docker compose stop boardtape
+sudo cp -a data "data-backup-$(date +%F)"
+sudo cp -a library "library-backup-$(date +%F)"
+docker compose start boardtape
+```
+
+Keep a copy of `.env` too.
+
+## Back up the database without stopping
+
+This copies the SQLite database only, to a file that only root can read. It needs the `sqlite3` command. Back up `secrets.key` separately.
+
+```bash
+sudo sh -c 'umask 077; sqlite3 data/boardtape.db ".backup boardtape-$(date +%F).db"'
+```
+
+Do not copy `boardtape.db` by itself while Boardtape runs: recent changes can be in the `-wal` file beside it.
+
+## Back up PostgreSQL
+
+```bash
+pg_dump --format=custom --file="boardtape-$(date +%F).dump" "postgresql://user@host/dbname"
+```
+
+Copy the data directory as well.
+
+## Back up in Home Assistant
+
+Take a Home Assistant backup that includes the Boardtape app, and include **Media** to keep the recordings.
+
+## Restore
+
+1. Stop Boardtape.
+2. Put the data directory back at the same path, and the library if it was lost. If you restore the database file alone, delete any `boardtape.db-wal` and `boardtape.db-shm` beside it.
+3. With Docker, give the restored files to the user that Boardtape runs as, for example with `sudo chown -R 1000:1000 data`.
+4. Start the version that wrote the backup, or a newer one.
+
+On PostgreSQL, restore the database into an empty one before you start Boardtape:
+
+```bash
+pg_restore --dbname="postgresql://user@host/dbname" boardtape-<date>.dump
+```
+
+If the backup has no work directory, as in Home Assistant, the published files still play. Boardtape downloads a recording again when you next change it. A set that you imported, or whose source is gone, cannot be downloaded again: import its file.

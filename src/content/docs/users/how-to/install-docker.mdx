@@ -1,0 +1,49 @@
+---
+title: Install with Docker alone
+description: Run the Boardtape image with docker run, with the same protections as the Compose file.
+diataxis: how-to
+sidebar:
+  order: 2
+---
+
+Use this guide if you run containers without Compose. If you can use Compose, [Install with Docker Compose](/users/how-to/install-docker-compose/) needs fewer steps.
+
+1. Create the two folders, owned by the user the container runs as:
+
+   ```bash
+   mkdir -p data library
+   sudo chown 1000:1000 data library
+   ```
+
+2. Start the container:
+
+   ```bash
+   docker run -d --name boardtape --restart unless-stopped \
+     --user 1000:1000 --read-only --cap-drop ALL --security-opt no-new-privileges:true \
+     --tmpfs /tmp:rw,size=256m,noexec,nosuid,nodev \
+     -p 127.0.0.1:8000:8000 \
+     -v "$PWD/data:/data" -v "$PWD/library:/library" \
+     ghcr.io/boardtape/boardtape:0.1.0rc2
+   ```
+
+3. Read the setup token from `docker logs boardtape`, open `http://localhost:8000/setup`, and create the administrator and a library with the folder `/library`.
+
+Set options with `-e BOARDTAPE__SECTION__KEY=value` or in `data/config.yaml`. The keys are in [Configuration](/users/reference/configuration/).
+
+## Add the PO-token sidecar
+
+Downloads work without the sidecar, but YouTube may refuse some of them. To add it:
+
+1. Read the tag that `BGUTIL_IMAGE_TAG` has in [`deploy/versions.env`](https://github.com/Boardtape/boardtape/blob/v0.1.0rc2/deploy/versions.env).
+2. Run the sidecar on a network that both containers join:
+
+   ```bash
+   docker network create boardtape
+   docker run -d --name pot --network boardtape --restart unless-stopped --init \
+     --read-only --cap-drop ALL --security-opt no-new-privileges:true \
+     --tmpfs /tmp:rw,size=64m,noexec,nosuid,nodev \
+     brainicism/bgutil-ytdlp-pot-provider:<BGUTIL_IMAGE_TAG>
+   ```
+
+3. Remove the Boardtape container, and run it again with two more options: `--network boardtape` and `-e BOARDTAPE__YOUTUBE__POT_BASE_URL=http://pot:4416`.
+4. Check in **Settings**, **Sources** that the sidecar answers.

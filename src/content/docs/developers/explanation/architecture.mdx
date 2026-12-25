@@ -1,0 +1,71 @@
+---
+title: Architecture
+description: How Boardtape's API, jobs, pipeline and plugins fit together, and why it is a single process.
+diataxis: explanation
+sidebar:
+  order: 1
+---
+
+Boardtape grew out of a private prototype: scripts, systemd units and a folder that served as a queue, all tied to one machine. The prototype proved that the idea works. The architecture is mostly an answer to what made it impossible to give to anyone else.
+
+```text
+  Bookmarklet ──▶ Web UI    API clients        Command line
+                    └─────┬─────┘                    │
+                       HTTP API                      │
+                          │                          │
+     Scheduler ──▶ Jobs in the database ◀────────────┘
+                          │
+                          ▼
+                        Worker
+
+  Source plugin ──▶ download ▶ probe ▶ plan ▶ render ▶ publish
+                                        ▲                 │
+                                 Setlist plugins          │
+                                                          │
+  Library ◀── Storage plugin ◀────────────────────────────┤
+                                                          │
+  Player plugins ◀── notify ◀─────────────────────────────┘
+```
+
+## One process
+
+A home server should run one container and need no message broker. So the API, the worker and the scheduler live in one Python process, and SQLite is enough. PostgreSQL is there for those who already run it.
+
+The price is that Boardtape cannot lean on a separate queue to survive a crash. Work must be safe in the database before it starts, which leads to the next decision.
+
+## Jobs in a table
+
+Each piece of work is a row in the `jobs` table. A worker takes a lease on the row, renews it while it works, and writes its result under that lease. If the process dies, the lease runs out and the job can be taken again. Each write checks the lease, so a worker that was presumed dead and comes back cannot spoil the result of another.
+
+A library such as Celery would have done much of this, but it needs a broker, and it would keep the state of a job out of reach. Here the Activity screen, the API and the retry button all read the same row that the worker writes.
+
+## A pipeline of steps
+
+Downloading is slow and depends on others. Planning chapters is quick and depends only on data. The pipeline therefore splits them, and keeps the downloaded audio between them. A change to a tracklist starts again at planning, not at the download.
+
+The planner is a pure function: it takes a tracklist and a duration, and gives chapters and the reasons for skipped rows. That is where the difficult cases of live music are, so it is worth having in a place that needs no files, no network and no database to test.
+
+## A library that others use
+
+The library folder is not Boardtape's private storage. Media servers read it, people edit it, and it is often a network share. Boardtape's rules for it are strict:
+
+- a file appears by an atomic rename, so a reader never sees half of it;
+- a file with unchanged content is not touched, so scanners have nothing to do;
+- a file that somebody else changed is not overwritten without a question;
+- a link inside the library is never followed, so nobody can lead a write out of it.
+
+The rename must happen within one filesystem, and the data, the library and the temporary folder are usually three. This is why a file is first copied to a hidden name beside its destination.
+
+## The API comes first
+
+The web UI has no private way into the server. It uses the same HTTP API as everyone else, through a client generated from the OpenAPI schema. If the UI can do something, a script can too, apart from managing the account's own session, password and keys. It also means that a careless change to the API breaks the UI's build before it breaks a user.
+
+## Authorisation in one place
+
+Version 0.1 has one kind of account, the administrator, so permission checks look unnecessary. They are there all the same: each route asks one function, `authorize()`. Adding a check to every route later is how routes get missed.
+
+## Further reading
+
+- [How a recording becomes a published set](/users/explanation/how-publishing-works/), the user's view of the pipeline
+- [Data model](/developers/reference/data-model/) and [Repository layout](/developers/reference/repository-layout/)
+- ADRs on [the architecture](https://github.com/Boardtape/boardtape/blob/main/docs/adr/0001-architecture.md), [jobs and SQLite](https://github.com/Boardtape/boardtape/blob/main/docs/adr/0002-job-backend-and-sqlite.md) and [library safety](https://github.com/Boardtape/boardtape/blob/main/docs/adr/0020-library-safety.md)

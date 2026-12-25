@@ -1,0 +1,43 @@
+---
+title: Change the database schema
+description: Add an Alembic migration to Boardtape and check it on a scratch database.
+diataxis: how-to
+sidebar:
+  order: 3
+---
+
+The models are in `packages/server/src/boardtape/db/models.py`. Read the [rules for migration revisions](https://github.com/Boardtape/boardtape/blob/main/docs/database.md#rules-for-migration-revisions) first: a revision in any release is frozen.
+
+1. Change the models.
+
+2. Use a scratch database for every command below, and bring it to the current head:
+
+   ```bash
+   export BOARDTAPE__DATABASE__URL=sqlite+aiosqlite:///scratch.db
+   uv run boardtape migrate
+   ```
+
+3. Generate the revision with the next free number. After `0001` comes `0013`: the numbers between them belonged to alpha releases and are never used again.
+
+   ```bash
+   uv run alembic -c packages/server/src/boardtape/db/alembic.ini revision \
+     -m "add widgets" --rev-id 0013 --autogenerate
+   ```
+
+4. Review the new file in `packages/server/src/boardtape/db/alembic/versions/`. It needs a working `downgrade()`, must run on SQLite and PostgreSQL, and must not import Boardtape's models.
+
+5. Apply it, and check for drift:
+
+   ```bash
+   uv run boardtape migrate
+   uv run boardtape migrate --check
+   ```
+
+6. Clean up:
+
+   ```bash
+   unset BOARDTAPE__DATABASE__URL
+   rm scratch.db
+   ```
+
+If `main` gains a revision before yours merges, rebase, and give yours the next number: in the file name, in `revision` and in `down_revision`.

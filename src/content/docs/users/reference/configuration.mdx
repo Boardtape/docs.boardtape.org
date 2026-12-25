@@ -1,0 +1,104 @@
+---
+title: Configuration
+description: Every boot-time setting of Boardtape, with its environment variable and default value.
+diataxis: reference
+sidebar:
+  order: 1
+---
+
+These settings are read when Boardtape starts. Libraries, subscriptions, sources and players are not here: they are stored in the database and edited in **Settings**.
+
+## Sources and precedence
+
+A later source overrides an earlier one:
+
+1. built-in defaults;
+2. `config.yaml` in the working directory (`/data/config.yaml` in the container), or the file that `BOARDTAPE_CONFIG` names;
+3. Docker secrets: files in `/run/secrets`, or in the directory that `BOARDTAPE_SECRETS_DIR` names, called after the variable without its prefix, such as `database__url`;
+4. environment variables.
+
+| Rule | Detail |
+|---|---|
+| Variable name | `BOARDTAPE__SECTION__KEY`. `database.url` is `BOARDTAPE__DATABASE__URL`; `data_dir` is `BOARDTAPE__DATA_DIR`. |
+| Lists | JSON, such as `'["nas.local"]'`. `server.allowed_hosts` and `imports.roots` also take comma-separated text. |
+| Empty variable | Counts as not set. |
+| Unknown key in `config.yaml` | Startup error. |
+| Unknown `BOARDTAPE_*` variable with one underscore | Startup error. |
+| Unknown key in a known section, such as `BOARDTAPE__SERVER__FOO` | Startup error. |
+| Unknown section, such as `BOARDTAPE__FOO` | Ignored, with a warning in the log. |
+| `BOARDTAPE_CONFIG`, `BOARDTAPE_SECRETS_DIR` | The file or directory that they name must exist. |
+| `config.yaml` | A regular UTF-8 file of at most 1 MiB. |
+| Secret file | At most 64 KiB, and not empty. |
+
+The image sets `BOARDTAPE__DATA_DIR=/data`, `BOARDTAPE__SERVER__HOST=0.0.0.0` and `BOARDTAPE__SERVER__PORT=8000`, which override `config.yaml`.
+
+The Compose file sets more variables, which also override `config.yaml`. They are in [Compose variables](/users/reference/compose-variables/).
+
+## Directories
+
+| Key | Default | Meaning |
+|---|---|---|
+| `data_dir` | `data` | Database, secrets key, uploaded artwork, tools and plugins. |
+| `work_dir` | `work` in `data_dir` | Job scratch space and one copy of each performance's source audio. |
+
+## Server
+
+| Key | Default | Meaning |
+|---|---|---|
+| `server.host` | `127.0.0.1` | Address to listen on. |
+| `server.port` | `8000` | Port to listen on. `0` takes any free port. |
+| `server.base_url` | not set | The public URL. Its host is accepted, and with `https` the session cookie is `Secure`. |
+| `server.allowed_hosts` | `[]` | More host names to accept, without scheme or port. |
+| `server.forwarded_allow_ips` | not set | Proxies whose `X-Forwarded-For` and `X-Forwarded-Proto` are believed: comma-separated addresses and networks, or `*`. |
+| `server.api_docs` | `false` | Serves Swagger UI at `/api/docs`. The page loads its scripts from a CDN. |
+| `cors.allowed_origins` | `[]` | Origins trusted to send cross-origin requests, writes included. |
+
+`localhost`, `*.localhost` and IP addresses are always accepted as host names. Any other name gets status 400 with the code `request.host_not_allowed`.
+
+## Database
+
+| Key | Default | Meaning |
+|---|---|---|
+| `database.url` | SQLite at `<data_dir>/boardtape.db` | For PostgreSQL: `postgresql+psycopg://user:password@host/dbname`. |
+| `database.echo` | `false` | Logs each SQL statement, with its values hidden. |
+
+## Other settings
+
+| Key | Default | Meaning |
+|---|---|---|
+| `imports.roots` | `[]` | Absolute paths of the folders that files may be imported from. Empty turns local import off. |
+| `log.format` | `text` | `text`, or `json` for one object per line. |
+| `tools.ffmpeg` | `ffmpeg` on `PATH` | Name or path of `ffmpeg`. |
+| `tools.ffprobe` | `ffprobe` on `PATH` | Name or path of `ffprobe`. |
+| `web.dist` | the built-in UI | Directory to serve the web UI from. |
+| `youtube.pot_base_url` | `http://127.0.0.1:4416` | Address of the PO-token sidecar. |
+
+## Home Assistant
+
+The Home Assistant app sets these. Leave them alone in any other installation.
+
+| Key | Default | Meaning |
+|---|---|---|
+| `home_assistant.enabled` | `false` | App mode: serves Boardtape through Ingress and trusts Home Assistant's sign-in. Cannot be combined with `server.forwarded_allow_ips`. |
+| `home_assistant.port` | not set | A second port, under `/boardtape/`, with Boardtape's own sign-in. Needs `home_assistant.enabled`. Must differ from `server.port`. |
+
+## Development
+
+These are for work on Boardtape itself.
+
+| Key | Default | Meaning |
+|---|---|---|
+| `development.fake_jobs` | `false` | Adds jobs that do nothing, to try the job screens with. |
+| `development.package_index` | not set | The package index that *Update yt-dlp now* uses. |
+
+## Example
+
+```yaml title="config.yaml"
+server:
+  base_url: https://boardtape.example.net
+  forwarded_allow_ips: 10.0.0.2
+database:
+  url: postgresql+psycopg://boardtape:change-me@db/boardtape
+log:
+  format: json
+```

@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Must match the Worker's name in the Cloudflare dashboard, or Workers Builds fails.
+  "name": "docs-boardtape-org",
+  "compatibility_date": "2026-12-17",
+  "observability": {
+    "enabled": true
+  },
+  // The custom domain, docs.boardtape.org, is set in the dashboard (README.md, "Deployment").
+  // Settings for branch and pull request previews; {} means "same as production".
+  "previews": {},
+  // No "main": this is a static site and no Worker code runs.
+  "assets": {
+    "directory": "./dist",
+    // Unknown URLs get dist/404.html with status 404.
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

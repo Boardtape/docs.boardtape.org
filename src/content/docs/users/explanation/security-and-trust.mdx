@@ -1,0 +1,40 @@
+---
+title: What Boardtape trusts
+description: The security model of a self-hosted Boardtape, what it protects against and what it leaves to you.
+diataxis: explanation
+sidebar:
+  order: 3
+---
+
+Boardtape 0.1 is made for a home network. It protects itself there, but it is not hardened to stand alone on the internet.
+
+## Why a home server still needs defences
+
+A server on a private network is not out of reach. Your browser is on that network too, and it opens pages from anywhere. A hostile page can try to use it as a bridge, by sending requests to addresses at home or by pointing its own name at one of them.
+
+This is why Boardtape refuses host names that it does not know, and refuses writes that a browser says come from another site. The host name check surprises people the first time they open Boardtape by a name. It cannot be turned off, because the attack looks exactly like that.
+
+## The first minutes
+
+A new installation has no account, so somebody has to be first. The setup token makes sure that it is you: it appears only in the server's log, which a stranger on your network cannot read. For the same reason, setup works only on the machine itself, or at the address in `server.base_url`. The Home Assistant app has no setup token, because Home Assistant already knows who you are.
+
+## Secrets
+
+Cookies, tokens and passwords for other services are encrypted in the database. The key is a separate file, so a copy of the database alone does not reveal them. A copy of the whole data directory has both, and is as sensitive as the secrets themselves.
+
+## Plugins are not contained
+
+A plugin runs inside the server, with all its rights. Boardtape gives each plugin an HTTP client that refuses undeclared hosts, which catches a plugin that was misled by a redirect. It does not see connections that a plugin opens itself, as yt-dlp does, and it does not stop a plugin that was written to do harm. Installing a plugin means trusting its author.
+
+## Inside Home Assistant
+
+Home Assistant shows its apps on its own address, and to a browser one address is one site. Boardtape there cannot tell its own pages from those of another app, so it is as trusted as every other app you have installed, and they are as trusted as it.
+
+## Contact with the outside
+
+Boardtape sends no telemetry. It contacts the sources that you add, the players that you configure, the PO-token sidecar and any proxy that you set, and the Python package index when you choose to update yt-dlp. Inside Home Assistant, it looks for Music Assistant on the same machine when you add a player. It never contacts 1001tracklists: your own browser reads that page.
+
+## Further reading
+
+- [Security policy](https://github.com/Boardtape/boardtape/blob/main/SECURITY.md), with the full list of controls and how to report a problem
+- [Reach Boardtape from another machine](/users/how-to/reach-from-another-machine/)

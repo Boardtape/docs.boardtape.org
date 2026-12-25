@@ -1,0 +1,23 @@
+---
+title: Write a plugin
+description: A stub for the guide to adding a source, setlist, storage or player plugin once the SDK is ready for it.
+diataxis: how-to
+status: wip
+sidebar:
+  order: 8
+  badge:
+    text: WIP
+    variant: warning
+---
+
+<WorkInProgress>
+Do not build plugins against `boardtape-sdk` yet. It is unstable at 0.x: any release may change or remove a part of it without notice. This page becomes a full guide when the SDK is ready for plugins from outside the repository.
+</WorkInProgress>
+
+What exists today, for people who want to look around or work on the built-in plugins:
+
+- [Plugin SDK](/developers/reference/plugin-sdk/) lists the protocols, entry points and test suites.
+- [Why plugins work this way](/developers/explanation/plugins/) gives the reasons.
+- The built-in plugins are in [`packages/server/src/boardtape/builtin`](https://github.com/Boardtape/boardtape/tree/main/packages/server/src/boardtape/builtin). They use the same entry points that a third-party plugin uses.
+
+To suggest an integration, open an [issue](https://github.com/Boardtape/boardtape/issues). Many media servers need no plugin: the webhook player can [send the request that they expect](/users/how-to/notify-a-media-server/).

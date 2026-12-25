@@ -1,0 +1,98 @@
+---
+title: Play your first live set in Home Assistant
+description: Install Boardtape in Home Assistant, archive one live set, give it chapters and play it track by track in Music Assistant.
+diataxis: tutorial
+sidebar:
+  order: 2
+---
+
+In this tutorial we install the Boardtape app in Home Assistant, archive one live set, and play it in Music Assistant. At the end the set is an album there, with one track for each entry of its tracklist.
+
+You need:
+
+- Home Assistant 2026.12.0 or later with its app store, and an administrator account;
+- the address of a YouTube recording that you have the right to keep. A short one makes this quicker;
+- something that Music Assistant can play on, such as a speaker or your browser.
+
+## Install the two apps
+
+1. In Home Assistant, open **Settings**, **Apps**, and choose **Install app**. The app store opens.
+2. Find **Music Assistant**, install it, start it, and turn on **Show in sidebar**. If you already have it, check that its version is 2.10 or later.
+3. Go back to the app store. Open the menu at the top right, choose **Repositories**, and add `https://github.com/Boardtape/home-assistant-app`.
+4. Find **Boardtape** in the store and install it. Home Assistant builds the app on your machine, so this takes a minute or two.
+5. Start Boardtape, and turn on **Show in sidebar**.
+
+You now see **Boardtape** and **Music Assistant** in the sidebar.
+
+## Create a library
+
+Open **Boardtape** from the sidebar. Home Assistant signs you in, and you see an empty **Archive**.
+
+A library is the folder that finished recordings go to. Open **Settings**, **Libraries** in Boardtape, and choose **Create the first library**. Name it `Live sets`, keep the folder `/media/boardtape`, and choose **Create the library**.
+
+## Add a recording
+
+1. Open the **Ingest** screen.
+2. Paste the address of your recording, and choose **Preview**. Boardtape shows its title, uploader, duration and thumbnail.
+3. Choose **Add to Live sets**.
+
+Open **Activity**. The jobs run one after another. When they have all succeeded, your recording is in the **Archive**.
+
+## Give it chapters
+
+A tracklist gives a recording its chapters. We write a small one by hand, so that you can see how it works.
+
+On the **Ingest** screen, paste this under **Or paste the tracklist**, and choose **Read the pasted tracklist**:
+
+```text
+PERFORMER "Example Performer"
+TITLE "My first tracklist"
+FILE "set.m4a" WAVE
+  TRACK 01 AUDIO
+    PERFORMER "Example Artist"
+    TITLE "Opening"
+    INDEX 01 00:00:00
+  TRACK 02 AUDIO
+    PERFORMER "Example Artist"
+    TITLE "Second track"
+    INDEX 01 00:30:00
+```
+
+Boardtape shows its two rows. Choose your recording in the list, then choose the button that starts with **Attach to**. If Boardtape asks which tracklist to use, choose **Use this tracklist**.
+
+Open your recording from the **Archive**. When its new publish job has succeeded, the page lists two chapters: **Opening** at the start, and **Second track** at 30 seconds.
+
+## Show the library to Music Assistant
+
+Open **Music Assistant** from the sidebar. If this is its first start, finish its welcome steps.
+
+1. In Music Assistant, open **Settings**, **Music**, and choose **Add a music source**.
+2. Search for `Local files`, and choose **Add**.
+3. Leave **Music** chosen. Under **Folder**, open **Media folder**, then `boardtape`, and choose **Finish**.
+
+Music Assistant reads the folder. Look at your albums: one of them has the title of your recording. Open it, and you see two tracks, **Opening** and **Second track**.
+
+Play **Second track**. The recording starts at 30 seconds.
+
+## Tell Music Assistant about new recordings
+
+So far Music Assistant reads the folder when it chooses to. We now let Boardtape tell it.
+
+1. In Music Assistant, open **Settings**, **Profile**, **Security**. Under **Long-lived access tokens**, choose **Create new token**. Name it `Boardtape`, choose **Create**, and copy the token.
+2. In Boardtape, open **Settings**, **Players**, and choose **Music Assistant**. Boardtape has found it, and has filled in its address.
+3. Paste the token, leave **Live sets** ticked, and choose **Create**.
+4. On the page that opens, choose the library source that you added, and save.
+5. Choose **Send test notification**. Boardtape says that Music Assistant is rescanning your source.
+
+Now see it work. On Boardtape's **Ingest** screen, paste the tracklist again, but with `A better title` in place of `Second track`, and attach it to the same recording. Wait a minute, and open the album in Music Assistant again. Open the album's menu at the top right, and choose **Refresh item**. The track has its new title.
+
+## What you have done
+
+You have a live set in your media folder, which you can play and skip through like an album. Every set that you add from now on appears in Music Assistant by itself.
+
+From here:
+
+- replace the example chapters with real ones: [Attach a tracklist](/users/how-to/attach-a-tracklist/). If they do not appear, [make the new tracklist active](/users/how-to/attach-a-tracklist/#if-the-new-tracklist-is-not-used);
+- archive new recordings by themselves: [Subscribe to a playlist or channel](/users/how-to/subscribe/);
+- [take a backup](/users/how-to/back-up-and-restore/#back-up-in-home-assistant) before you rely on it;
+- something went wrong? [Report a problem](/users/how-to/report-a-problem/).

@@ -1,0 +1,49 @@
+---
+title: Attach a tracklist
+description: Give a recording chapters from 1001tracklists or a CUE file, and correct them in the chapter editor.
+diataxis: how-to
+sidebar:
+  order: 9
+---
+
+Boardtape uses a YouTube recording's own chapters, or the timestamps in its description, without your help. Use this guide to attach a better tracklist.
+
+## From 1001tracklists
+
+Boardtape never contacts 1001tracklists. A bookmark in your browser reads the page that you have open.
+
+Make the bookmarklet once:
+
+1. Open **Settings**, **Bookmarklet**. Enter the address at which this browser reaches Boardtape, and choose **Make bookmarklet**.
+2. Drag **Send to Boardtape** to your bookmarks bar.
+
+Then, for each tracklist:
+
+1. In Home Assistant, sign in to Home Assistant in this browser first. Its sign-in page would lose the tracklist.
+2. Open the tracklist on 1001tracklists.com, and click **Send to Boardtape**.
+3. In the Ingest screen that opens, check the rows under **Attach a tracklist**.
+4. Choose the performance, or enter the address of its recording, then choose the button that starts with **Attach to**. If the recording is not in the library yet, attaching the tracklist adds it.
+
+If the tracklist does not arrive, the browser may have blocked the new tab. The bookmarklet has also downloaded a `.json` file: drop that on the Ingest screen.
+
+## From a CUE file
+
+Drop the file on the **Ingest** screen, or paste its text and choose **Read the pasted tracklist**. Then choose the performance and attach it. The file can be at most 2 MiB. [CUE sheets](/users/reference/cue-sheets/) lists what Boardtape reads from it.
+
+## If the new tracklist is not used
+
+- **Boardtape asks:** the new tracklist gives fewer chapters than the performance has now. Choose which of the two to use.
+- **Boardtape does not ask, and the chapters stay the same:** you have already chosen or edited a tracklist for this performance, and Boardtape keeps your choice. Open the performance, and choose **Make active** beside the new one under **Tracklists**.
+
+## Correct the chapters
+
+1. Open the performance from the **Archive**.
+2. Choose **Edit the chapters**, change the rows, and choose **Save the edit**.
+
+<Aside type="warning" title="Do not use the editor on an imported CUE file">
+In 0.1.0rc2, the editor misreads the times of a tracklist that came from a CUE file. It takes `00:30:00`, which is 30 seconds in a CUE file, as 30 minutes. If you save, even after changing only a title, the chapters move. Correct the CUE file and attach it again instead.
+
+If you have already saved, open the performance, and choose **Make active** beside the imported tracklist under **Tracklists**.
+</Aside>
+
+Boardtape publishes the recording again by itself. Correct titles here and not in your media server, which loses its own edits when the file changes.

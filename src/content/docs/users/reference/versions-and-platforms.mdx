@@ -1,0 +1,46 @@
+---
+title: Versions and platforms
+description: What Boardtape runs on, which services it works with, and what its version numbers and image tags mean.
+diataxis: reference
+sidebar:
+  order: 10
+---
+
+## Platforms
+
+| Item | Supported |
+|---|---|
+| Container image | `ghcr.io/boardtape/boardtape`, for amd64 and arm64 |
+| Python, without containers | 3.12 or later |
+| Database | SQLite, or PostgreSQL. CI tests PostgreSQL 17. |
+| Home Assistant | 2026.12.0 or later. The app is experimental. |
+| Browsers | CI tests the engines of Chrome, Firefox and Safari |
+
+## Services and formats
+
+| Item | Supported |
+|---|---|
+| Sources | YouTube recordings, playlists and channels. Local `.m4a` files. |
+| Tracklists | A YouTube recording's chapters or description, 1001tracklists through the bookmarklet, CUE files |
+| Published files | `.m4a`, `.cue` and `.jpg` |
+| Players | Music Assistant 2.10 or later (tested with 2.10.16 and 2.11.2), and any server that a webhook can reach |
+
+## Version numbers
+
+| Form | Meaning |
+|---|---|
+| `0.x` | Any release may change the database, the configuration, the HTTP API or the plugin SDK. |
+| `aN` | Alpha: incomplete. |
+| `bN` | Beta: has every feature of its version, and is still being tested. |
+| `rcN` | Release candidate. |
+| `.devN` | A build of the source between two releases. |
+
+The packages `boardtape` and `boardtape-sdk`, the Git tag and the image have the same number. Installers skip pre-releases unless one is asked for by its version. Only the latest pre-release and `main` get security fixes.
+
+## Image tags
+
+| Tag | Points at |
+|---|---|
+| `<version>` | That release. |
+| `latest` | The newest build of the highest stable release. Does not exist until `0.1.0`. |
+| `<version>-ytdlp<YYYYMMDD>` | A weekly rebuild of the highest stable release with a newer yt-dlp. |

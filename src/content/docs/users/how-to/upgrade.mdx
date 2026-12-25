@@ -1,0 +1,43 @@
+---
+title: Upgrade
+description: Move Boardtape to a newer release safely, and go back if you need to.
+diataxis: how-to
+sidebar:
+  order: 15
+---
+
+1. Read the [changelog](https://github.com/Boardtape/boardtape/blob/main/CHANGELOG.md) for every version between yours and the new one.
+2. [Take a backup](/users/how-to/back-up-and-restore/).
+3. Replace Boardtape, as below for your installation.
+
+An update from `0.1.0a2` or `0.1.0a3` keeps no data. Follow [Upgrading from an alpha](https://github.com/Boardtape/boardtape/blob/main/README.md#upgrading-from-an-alpha) instead.
+
+## Docker Compose
+
+1. Fetch `compose.yaml` and `.env.example` from the new release, with the two `curl` commands in [Install with Docker Compose](/users/how-to/install-docker-compose/#install-and-start) and the new version in their addresses.
+2. Copy each changed line of `.env.example` to your `.env`. Include `BT_VERSION` and `BGUTIL_IMAGE_TAG`.
+3. Pull the images: `docker compose --profile youtube pull`.
+4. On PostgreSQL only, migrate the database: `docker compose run --rm boardtape boardtape migrate`.
+5. Start it: `docker compose --profile youtube up -d`.
+
+## Docker alone
+
+Pull the new tag, remove the container, and run it again with the new tag.
+
+On PostgreSQL, migrate the database before you start the server: run the new image once with the same volumes, network and settings, and with `boardtape migrate` at the end of the command.
+
+## PyPI
+
+Run `uv tool install boardtape==<version>`, or `pipx install --force boardtape==<version>`. On PostgreSQL, name the extra again, as in `"boardtape[postgres]==<version>"`, and run `boardtape migrate`. Then start `boardtape serve` again.
+
+## Home Assistant
+
+Update the app when Home Assistant offers it, and accept the backup that it proposes.
+
+## Go back to an older version
+
+An older version refuses a newer database, so restore the backup:
+
+1. Stop Boardtape.
+2. Restore the database from your backup. On SQLite you can use the newest `boardtape.db.backup-*` in the data directory, which Boardtape wrote before it migrated: put it in place as `boardtape.db`, delete any `-wal` and `-shm` files beside it, and [give the file to Boardtape's user](/users/how-to/back-up-and-restore/#restore).
+3. Start the older version.

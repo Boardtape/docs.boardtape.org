@@ -1,0 +1,74 @@
+---
+title: Webhook payload
+description: The headers, JSON body, signature and retry rules of Boardtape's webhook player.
+diataxis: reference
+sidebar:
+  order: 5
+---
+
+In its signed JSON mode, the webhook player sends one `POST` for each batch of changes. Changes are collected for 15 seconds.
+
+## Headers
+
+| Header | Value |
+|---|---|
+| `Content-Type` | `application/json` |
+| `Boardtape-Delivery` | The delivery's id. New for each attempt, retries included. |
+| `Boardtape-Timestamp` | Unix time in seconds. |
+| `Boardtape-Signature` | `v1=` and the hexadecimal HMAC-SHA256 of the timestamp, a `.` and the raw body, with the player's secret as the key. |
+
+## Body
+
+```json
+{
+  "id": "4f1c0c5e9f0b4d5f8a53f0a1b2c3d4e5",
+  "type": "publications.changed",
+  "timestamp": 1797700000,
+  "changes": [
+    {
+      "event": "publication.created",
+      "publication_id": "12",
+      "storage_id": "1",
+      "paths": {
+        "audio": "Example Performer/2026-03-01 Harbour Session/Example Performer - Harbour Session.m4a",
+        "cue": "Example Performer/2026-03-01 Harbour Session/Example Performer - Harbour Session.cue"
+      },
+      "previous_paths": {}
+    }
+  ]
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `id` | The same as `Boardtape-Delivery`. |
+| `type` | `publications.changed`, or `test` for a test notification, which has no changes. |
+| `timestamp` | The same as `Boardtape-Timestamp`. |
+| `changes[].event` | `publication.created`, `publication.updated`, `publication.moved` or `publication.deleted`. |
+| `changes[].publication_id` | The publication's id. |
+| `changes[].storage_id` | The id of the storage instance that holds the library. |
+| `changes[].paths` | Paths in the library now: `audio`, and `cue` and `cover` if there are any. Empty after a deletion. |
+| `changes[].previous_paths` | Paths that are no longer used: after a move, after a deletion, or when an update drops a file. |
+
+Restoring a performance from the trash sends `publication.created`.
+
+## Response
+
+| Answer | Result |
+|---|---|
+| Any `2xx` | Delivered. |
+| Timeout, failed connection, 408, 425, 429 or any `5xx` | May be retried, after `Retry-After` if it is sent. |
+| Any other status, redirects included | Failed. Not retried. |
+
+The time limit is 10 seconds by default, and at most 60. A notification is tried at most five times. The wait starts at about 30 seconds and doubles, up to 30 minutes. A `Retry-After` counts up to one hour.
+
+## Template mode
+
+The request is the one that you design, and is not signed. These variables work in the address's path and query, in headers and in the body. `$$` is a literal `$`. Values are percent-encoded in the address.
+
+| Variable | Value |
+|---|---|
+| `${secret}` | The player's secret. |
+| `${count}` | The number of changes. 0 for a test. |
+| `${delivery_id}`, `${timestamp}` | As in the headers above. |
+| `${payload}` | The JSON body above. |

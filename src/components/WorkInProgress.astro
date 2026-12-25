@@ -1,0 +1,11 @@
+---
+/**
+ * The notice at the top of a stub: a page for something Boardtape does not ship or
+ * support yet. Goes with `status: wip` in the frontmatter (scripts/check-diataxis.mjs).
+ *
+ *   <WorkInProgress>The SDK may change in any release.</WorkInProgress>
+ */
+import { Aside } from "./ui/aside";
+---
+
+<Aside type="caution" title="Work in progress"><slot /></Aside>

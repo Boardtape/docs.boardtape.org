@@ -1,0 +1,61 @@
+---
+title: Storage layout
+description: What Boardtape keeps in the data directory, the work directory and a library folder.
+diataxis: reference
+sidebar:
+  order: 5
+---
+
+## Data directory
+
+`data_dir`: `/data` in the container, `./data` from PyPI.
+
+| Path | Contents |
+|---|---|
+| `boardtape.db`, `-wal`, `-shm` | The SQLite database. Not present with PostgreSQL. |
+| `boardtape.db.backup-<UTC time>` | Copies taken before a migration. The three newest are kept. |
+| `secrets.key` | Encrypts the secrets in the database. Without it they cannot be read. |
+| `config.yaml` | Configuration, in the container. |
+| `artwork/` | Covers that you uploaded. |
+| `tools/` | yt-dlp, after *Update yt-dlp now*. |
+| `plugins/` | Third-party plugins. |
+| `work/` | The work directory, unless `work_dir` is set. |
+
+## Work directory
+
+| Contents | Kept until |
+|---|---|
+| Scratch files of running jobs | The job ends. |
+| Finished files that wait to be published | They are published. |
+| One copy of each performance's source audio and its thumbnail, as downloaded | The performance is purged, 30 days after it was deleted. |
+
+There is no size limit.
+
+## Library folder
+
+`/library` in the container, `/media/boardtape` in Home Assistant.
+
+| Path | Contents |
+|---|---|
+| `<layout>.m4a` | The recording, with chapters, tags and a cover embedded. |
+| `<layout>.cue` | The CUE sheet, when the performance has a tracklist. |
+| `<layout>.jpg` | The cover, a square JPEG, when there is artwork. |
+| `.boardtape-library` | The marker that names the installation the folder belongs to. Boardtape does not write to a folder without it. |
+| `.boardtape-trash/` | Files of deleted performances, for 30 days. |
+| `.<name>.….boardtape-tmp` | A file that is being written. It is renamed when it is complete. |
+
+`<layout>` is the path that the [library layout](/users/reference/library-layout/) gives.
+
+## Tags
+
+Written to the `.m4a` file as MP4 tags. The download's own tags are not kept. Each chapter is named `Artist - Title`, or by its title alone when no artist is known.
+
+| Tag | Value |
+|---|---|
+| Artist, album artist | The performer |
+| Title, album | The performance's title |
+| Date | The date it was performed |
+| Genre | The library's genre, `DJ Set` by default |
+| `SOURCE`, `SOURCE_ID` | The source plugin and the item's id there |
+| `TRACKLIST_URL` | The page the tracklist came from, if any |
+| Cover | The artwork, if any |

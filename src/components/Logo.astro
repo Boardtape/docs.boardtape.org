@@ -1,0 +1,8 @@
+---
+/* The brand lockup: ink on light, white on dark. Decorative: the link around it
+   carries the site's name. CSS shows one of the two files (globals.css). */
+interface Props { class?: string }
+const { class: cls = "h-5 w-auto" } = Astro.props;
+---
+<img src="/assets/brand/boardtape-lockup-ink.svg" alt="" width="143" height="20" class:list={[cls, "dark:hidden"]} />
+<img src="/assets/brand/boardtape-lockup-white.svg" alt="" width="143" height="20" class:list={[cls, "hidden dark:block"]} />

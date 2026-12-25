@@ -1,0 +1,64 @@
+---
+title: Write a docs page
+description: The docs authoring guide. Choose one Diátaxis quadrant, write the page to its rules and check it.
+diataxis: how-to
+sidebar:
+  order: 9
+---
+
+These docs follow [Diátaxis](https://diataxis.fr/). Each page serves one need of one audience, and that decides its folder.
+
+## Choose the quadrant
+
+Ask what the reader is doing when they open the page:
+
+| The reader | Quadrant | Folder | The page is |
+|---|---|---|---|
+| is learning, and wants to be led | Tutorial | `tutorials/` | a lesson with one path and a sure result |
+| is working, and has a goal | How-to guide | `how-to/` | the steps to that goal |
+| is working, and needs a fact | Reference | `reference/` | a dry, complete description |
+| is studying, and asks why | Explanation | `explanation/` | a discussion with reasons and context |
+
+If two rows fit, you have two pages. Write both, and link them.
+
+## Write to the quadrant's rules
+
+- **Tutorial:** say "we". Give exact commands, and say what the reader sees after each one. Offer no choices, and explain only what the next step needs.
+- **How-to guide:** name the goal in the title, starting with a verb. Assume competence. Put a condition before its step. Link to reference for the options.
+- **Reference:** follow the structure of the thing described. State facts, types, defaults and limits. Give no advice and no steps.
+- **Explanation:** give reasons, alternatives and consequences. It should make sense away from the keyboard. Give no steps.
+
+## Add the page
+
+1. Create `src/content/docs/<users|developers>/<quadrant>/<name>.mdx`:
+
+   ```yaml
+   ---
+   title: Back up and restore
+   description: One sentence that says what the reader gets.
+   diataxis: how-to
+   sidebar:
+     order: 12
+   ---
+   ```
+
+2. Link it from the `index.mdx` of its folder.
+
+3. Check each fact against the [Boardtape repository](https://github.com/Boardtape/boardtape), and run each command. Describe only what exists.
+
+4. If the feature does not exist or is not supported yet, write a stub: set `status: wip`, add a sidebar badge, and start with `<WorkInProgress>`.
+
+5. Run the checks:
+
+   ```bash
+   npm run build && npm run check && npm run typecheck
+   ```
+
+6. Look at the page in light and in dark mode with `npm run dev`.
+
+## Keep the language plain
+
+- Write **Boardtape** as one word, and never in the plural. Use British spelling and no emojis.
+- Use one name for one thing: performance, recording, tracklist, library, player.
+- Call it the *Home Assistant app*.
+- Use invented names in examples, never real artists, titles or video ids.

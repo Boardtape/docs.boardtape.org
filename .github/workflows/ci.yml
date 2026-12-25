@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  docs:
+    name: Build and check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # "Last updated" comes from the Git history
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      # Before the checks: the link checker reads the built pages.
+      - run: npm run build
+
+      - name: Lint, links, structure, types and Diataxis
+        run: npm run check
+
+      - name: Astro components
+        run: npm run typecheck
+
+      - name: Build outputs
+        run: |
+          for file in index.html 404.html llms.txt llms-full.txt index.md _headers sitemap-index.xml pagefind/pagefind.js; do
+            test -s "dist/$file" || { echo "::error::dist/$file is missing"; exit 1; }
+          done
+
+      - name: Deployment config
+        run: npx wrangler deploy --dry-run

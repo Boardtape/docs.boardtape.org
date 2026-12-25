@@ -1,0 +1,17 @@
+# Response headers for Cloudflare Workers Static Assets.
+# The build adds the Content-Security-Policy to the /* block (scripts/write-csp.mjs),
+# because it holds the hash of each inline script, and Nimbus adds rules for its agent files.
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Fingerprinted by the build.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Not fingerprinted: a changed font must get a new file name.
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

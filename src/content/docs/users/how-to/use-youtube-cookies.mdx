@@ -1,0 +1,22 @@
+---
+title: Use YouTube cookies
+description: Give Boardtape the cookies of a YouTube account, for recordings that ask for a sign-in.
+diataxis: how-to
+sidebar:
+  order: 7
+---
+
+Most downloads need no cookies. Use this guide when a recording that you may archive has an age limit, or when YouTube still asks for a sign-in although the PO-token sidecar answers.
+
+<Aside type="caution" title="Cookies act as your account">
+Whoever has these cookies can use the account. Do not use them to get past paywalls, regional limits or other access controls.
+</Aside>
+
+1. Sign in to YouTube in a browser, and export its cookies with a browser extension that writes a `cookies.txt` file in the Netscape format.
+2. In Boardtape, open **Settings**, **Sources**.
+3. Under **Cookies**, read the notice and tick that you accept it.
+4. Choose your file at **Cookies file**, and save.
+5. Delete the `cookies.txt` file. Boardtape has its own encrypted copy, and never shows it again.
+6. Open the failed job in **Activity**, and choose **Retry**.
+
+If a job ends with `youtube.cookies_invalid`, export the cookies again and save the new file.
