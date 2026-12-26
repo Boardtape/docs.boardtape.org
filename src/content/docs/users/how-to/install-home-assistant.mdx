@@ -6,7 +6,7 @@ sidebar:
   order: 4
 ---
 
-Use this guide to run Boardtape inside Home Assistant. You need Home Assistant 2026.12.0 or later, on Home Assistant OS or a supervised installation, on a 64-bit machine. It needs about 200 MiB of memory, and [more while it processes a long recording](/users/how-to/find-out-why-a-job-failed/#if-a-job-runs-out-of-memory). The app is experimental. (Home Assistant called its apps add-ons until 2026.)
+Use this guide to run Boardtape inside Home Assistant. You need Home Assistant 2026.12.0 or later, on Home Assistant OS, on a 64-bit machine. It needs about 200 MiB of memory, and [more while it processes a long recording](/users/how-to/find-out-why-a-job-failed/#if-a-job-runs-out-of-memory). The app is experimental. (Home Assistant called its apps add-ons until 2026.)
 
 If Boardtape is new to you, start with the tutorial [Play your first live set in Home Assistant](/users/tutorials/home-assistant-music-assistant/).
 
@@ -29,10 +29,11 @@ To play your sets, go on with [Connect Music Assistant](/users/how-to/connect-mu
 The app can listen on a port of its own, for a browser that is not signed in to Home Assistant and for API clients.
 
 1. In Boardtape, set a username and password in **Settings**, **Security**.
-2. On the app's **Configuration** tab, turn on **Boardtape's own port**, and choose a port under **Network**.
-3. To use a name instead of an IP address, add it to **Host names for the own port**, for example `homeassistant.local`.
-4. Save, and restart the app.
-5. Open the port with `/boardtape/` after it, for example `http://192.168.1.20:8099/boardtape/`.
+2. On the app's **Configuration** tab, turn on **Boardtape's own port**, and save.
+3. Under **Network** on the same tab, turn on **Show disabled ports**. Home Assistant hides a port that has no number yet, so without the switch there is no field to fill in. Enter a port for **Boardtape's own port**, for example `8099`, and save.
+4. To use a name instead of an IP address, add it to **Host names for the own port**. Write the name alone, for example `homeassistant.local`, with no port and no `http://`. Save.
+5. Restart the app.
+6. Open the port with `/boardtape/` after it, for example `http://192.168.1.20:8099/boardtape/`.
 
 ## Allow room for the recordings
 
