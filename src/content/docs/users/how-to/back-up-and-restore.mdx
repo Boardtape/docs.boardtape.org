@@ -43,7 +43,9 @@ Copy the data directory as well.
 
 ## Back up in Home Assistant
 
-Take a Home Assistant backup that includes the Boardtape app, and include **Media** to keep the recordings.
+Take a Home Assistant backup that includes the Boardtape app, and include **Media**, which holds the library. Boardtape needs both to publish again after a restore.
+
+Home Assistant stops Boardtape while it takes the backup. Each backup of the app also holds the app's image, which adds about 180 MB.
 
 ## Restore
 
@@ -59,3 +61,10 @@ pg_restore --dbname="postgresql://user@host/dbname" boardtape-<date>.dump
 ```
 
 If the backup has no work directory, as in Home Assistant, the published files still play. Boardtape downloads a recording again when you next change it. A set that you imported, or whose source is gone, cannot be downloaded again: import its file.
+
+## If you restored the app without Media
+
+On a new or wiped machine, the sets are then listed, but the library's folder is gone, and so is the hidden file `.boardtape-library` that marks it. Boardtape writes nothing there, and a job that tries ends with [`storage.not_a_library`](/users/reference/error-codes/#the-library-and-its-trash).
+
+- **A backup has your media folder:** restore **Media** from it.
+- **No backup has it:** the restored sets cannot be published again in this version. In **Settings**, **Libraries**, create a new library with another name in the same folder, `/media/boardtape`, and add your recordings again. The folder then belongs to the new library, and the old one stays unusable.
