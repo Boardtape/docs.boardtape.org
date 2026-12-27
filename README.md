@@ -26,6 +26,8 @@ Open <http://localhost:4321>. Search works only in a production build.
 
 CI runs the build and all checks on each pull request and on `main`.
 
+[Renovate](https://docs.renovatebot.com/) proposes dependency updates each Monday, as `renovate.json` sets out: npm packages once a release is three days old, a refreshed `package-lock.json`, and the commits that the workflow's actions are pinned to. A new Node.js major in `.nvmrc` waits for approval on the Dependency Dashboard issue. It needs the **Renovate** app to have access to `Boardtape/docs.boardtape.org` on GitHub; without that, nothing is proposed.
+
 `overrides` in `package.json` holds two workarounds. Remove each when it is no longer needed:
 
 - `css-select`, `css-what` and `domutils`: patched versions, because `svgo` still asks for vulnerable ones. Remove them when `svgo` asks for `css-select` 7 and `css-what` 8.1 or later.
