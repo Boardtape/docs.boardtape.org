@@ -24,7 +24,7 @@ const nimbusConfig = defineNimbusConfig({
   site: "https://docs.boardtape.org",
   title: "Boardtape Docs",
   description:
-    "User and developer documentation for Boardtape, the open-source, self-hosted archive for live performances.",
+    "User and developer documentation for Boardtape, the open-source, self-hosted archiver for live performances.",
   locale: "en",
   github: "https://github.com/Boardtape/boardtape",
   editPattern: "https://github.com/Boardtape/docs.boardtape.org/edit/main/{path}",

@@ -1,6 +1,6 @@
 # docs.boardtape.org
 
-The documentation of [Boardtape](https://github.com/Boardtape/boardtape), an open-source, self-hosted archive for live performances. Published at <https://docs.boardtape.org>.
+The documentation of [Boardtape](https://github.com/Boardtape/boardtape), an open-source, self-hosted archiver for live performances. Published at <https://docs.boardtape.org>.
 
 It is a static site: [Nimbus](https://nimbus-docs.com) on Astro, served by Cloudflare Workers Static Assets.
 
