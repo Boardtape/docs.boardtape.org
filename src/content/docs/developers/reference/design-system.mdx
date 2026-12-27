@@ -1,0 +1,317 @@
+---
+title: Design system
+description: The colours, type, spacing, shapes and shared components of Boardtape's web UI, and their values inside Home Assistant.
+diataxis: reference
+sidebar:
+  order: 6
+---
+
+The web UI in `web/` has two looks: Boardtape's own, called standalone here, and Home Assistant's, when Home Assistant shows the UI through Ingress. Both set the same CSS custom properties, the `--bt-*` tokens. Components and screens take their colours, fonts and shapes only from these tokens.
+
+The design rules are in [`DESIGN.md`](https://github.com/Boardtape/boardtape/blob/main/DESIGN.md). The decisions behind them are [ADR-0025](https://github.com/Boardtape/boardtape/blob/main/docs/adr/0025-design-system.md) for the standalone look and [ADR-0026](https://github.com/Boardtape/boardtape/blob/main/docs/adr/0026-following-home-assistant-design.md) for Home Assistant's.
+
+## Files
+
+| Path in `web/src` | Contents |
+|---|---|
+| `theme/brand/site-tokens.css` | A copy of boardtape.org's tokens, pinned to one commit. Not edited in this repository. |
+| `theme/tokens.css` | The `--bt-*` tokens, light and dark |
+| `theme/home-assistant.css` | The same tokens with Home Assistant's values |
+| `theme/home-assistant/variables.json` | The Home Assistant theme variables that the UI reads, and the Home Assistant frontend release that they are checked against |
+| `theme/theme.tsx` | The choice of light, dark or Home Assistant's theme |
+| `styles.css` | The shell and the shared components |
+| `components/` | The shared React components |
+
+## Themes
+
+Two attributes on `<html>` select the theme:
+
+| Attribute | Value | Effect |
+|---|---|---|
+| `data-theme` | absent | The system's light or dark scheme |
+| | `light`, `dark` | That scheme |
+| `data-host` | absent | The standalone look |
+| | `home-assistant` | Home Assistant's look |
+
+In the standalone look the user chooses System, Light or Dark. The browser keeps the choice in `localStorage` as `boardtape.theme`. Inside Home Assistant there is no choice: the UI follows Home Assistant's theme.
+
+## Colours
+
+The numbers are the lightness, chroma and hue of an `oklch()` colour, for the standalone look. Inside Home Assistant each colour comes from the user's Home Assistant theme, and the standalone value is the fallback.
+
+### Surfaces and rules
+
+| Token | Light | Dark | Used for |
+|---|---|---|---|
+| `--bt-canvas` | `0.905 0.018 115` | `0.160 0.015 125` | The page |
+| `--bt-sheet` | `0.945 0.012 114` | `0.205 0.016 125` | Sheets, tables, fields, buttons, dialogs |
+| `--bt-panel` | `0.840 0.024 118` | `0.115 0.012 125` | Table heads, wells |
+| `--bt-selected` | `0.845 0.045 256` | `0.320 0.090 262` | A selected row or option. No component uses it at present. |
+| `--bt-rule` | `0.695 0.022 118` | `0.420 0.016 125` | Dividers inside a sheet, unlit meter segments |
+| `--bt-rule-strong` | `0.190 0.020 125` | `0.920 0.014 115` | The edges of fields and buttons, the line below the masthead |
+| `--bt-frame` | `--bt-rule-strong` | the same | The frame of a sheet, table or dialog. Inside Home Assistant, `--bt-rule`. |
+| `--bt-backdrop` | `0.115 0.012 125 / 0.6` | the same | Behind a dialog. Inside Home Assistant, black at 32%. |
+
+### Text
+
+| Token | Light | Dark | Used for |
+|---|---|---|---|
+| `--bt-ink` | `0.190 0.020 125` | `0.920 0.014 115` | Text |
+| `--bt-ink-2` | `0.390 0.020 125` | `0.820 0.015 118` | Secondary text, table heads |
+| `--bt-muted` | `0.450 0.018 125` | `0.710 0.016 118` | Hints, captions, empty states |
+| `--bt-field-muted` | `--bt-muted` | the same | Placeholders |
+
+### Accent
+
+Cobalt is the only accent. It marks what acts, what is selected or in focus, where the user is, and progress.
+
+| Token | Light | Dark | Used for |
+|---|---|---|---|
+| `--bt-accent` | `0.455 0.195 262` | `0.720 0.155 258` | Marks and rules |
+| `--bt-accent-hover` | `0.395 0.185 262` | `0.800 0.120 258` | The accent, on hover |
+| `--bt-accent-text` | `--bt-accent` | the same | Coloured text on the page |
+| `--bt-accent-fill` | `--bt-accent` | the same | A background under text |
+| `--bt-accent-fill-hover` | `--bt-accent-hover` | the same | The same, on hover |
+| `--bt-on-accent` | `0.975 0.006 115` | `0.160 0.015 125` | Text on the accent |
+| `--bt-focus` | `--bt-accent` | the same | The focus outline |
+
+### Status
+
+A status colour always stands beside a word.
+
+| Token | Light | Dark | Used for |
+|---|---|---|---|
+| `--bt-ok` | `0.440 0.125 148` | `0.770 0.145 148` | Success marks |
+| `--bt-warn` | `0.560 0.140 70` | `0.800 0.140 80` | Warning marks and frames, not text |
+| `--bt-fail` | `0.500 0.180 28` | `0.700 0.170 28` | Failure marks, frames and text |
+| `--bt-fail-hover` | `0.440 0.170 28` | `0.760 0.140 28` | The failure colour, on hover |
+| `--bt-fail-fill` | `--bt-fail` | the same | A destructive button |
+| `--bt-fail-fill-hover` | `--bt-fail-hover` | the same | The same, on hover |
+| `--bt-on-fail` | `0.975 0.006 115` | `0.160 0.015 125` | Text on the failure colour |
+
+### Button colours
+
+The colours of a button that is neither primary nor destructive:
+
+| Token | Standalone | Inside Home Assistant |
+|---|---|---|
+| `--bt-button-bg` | `--bt-sheet` | `transparent` |
+| `--bt-button-border` | `--bt-rule-strong` | Home Assistant's quiet neutral border |
+| `--bt-button-hover-bg` | `--bt-ink` | Home Assistant's quiet neutral hover fill |
+| `--bt-button-hover-ink` | `--bt-sheet` | Home Assistant's quiet neutral text |
+
+## Contrast
+
+The minimum is 4.5:1 for text, and 3:1 for marks and the edges of controls (WCAG 2.2 AA). The standalone ratios:
+
+| Colour | Background | Light | Dark |
+|---|---|---|---|
+| `--bt-ink` | canvas | 13.92 | 15.34 |
+| | sheet | 15.71 | 14.14 |
+| | panel | 11.33 | 16.12 |
+| | selected | 11.48 | 10.15 |
+| `--bt-ink-2` | canvas | 7.22 | 11.14 |
+| | sheet | 8.14 | 10.27 |
+| | panel | 5.87 | 11.70 |
+| `--bt-muted` | canvas | 5.59 | 7.56 |
+| | sheet | 6.31 | 6.97 |
+| | panel | 4.55 | 7.94 |
+| `--bt-accent` | canvas | 5.77 | 7.69 |
+| | sheet | 6.51 | 7.09 |
+| `--bt-fail` | canvas | 4.98 | 6.74 |
+| | sheet | 5.62 | 6.21 |
+| `--bt-ok` | canvas | 5.55 | 9.87 |
+| | sheet | 6.26 | 9.10 |
+| `--bt-warn` | canvas | 3.61 | 10.23 |
+| | sheet | 4.08 | 9.43 |
+| `--bt-on-accent` | accent | 7.10 | 7.69 |
+| | accent, on hover | 9.18 | 10.21 |
+| `--bt-on-fail` | fail | 6.13 | 6.74 |
+| | fail, on hover | 7.90 | 8.53 |
+| `--bt-rule` | canvas | 2.05 | 2.30 |
+
+`--bt-rule` is decorative and meets neither minimum.
+
+Inside Home Assistant, a theme colour that falls short keeps its hue and chroma, and its lightness moves as far as the minimum needs.
+
+## Type
+
+Overused Grotesk (variable, 300 to 900) sets text and controls. Commit Mono (400 and 700) sets figures and labels. Inside Home Assistant both are Roboto (400, 500 and 700). Boardtape serves all three itself.
+
+The values inside Home Assistant are the fallbacks. Where the user's theme sets a value of its own, that value applies.
+
+| Token | Standalone | Inside Home Assistant | Used for |
+|---|---|---|---|
+| `--bt-font-sans` | Overused Grotesk | Roboto | Text and controls |
+| `--bt-font-mono` | Commit Mono | Home Assistant's code font | Code |
+| `--bt-figures-font` | `--bt-font-mono` | `--bt-font-sans` | Durations, timecodes, counts |
+| `--bt-label-font` | `--bt-font-mono` | `--bt-font-sans` | Table heads, fact labels, status words |
+| `--bt-label-transform` | `uppercase` | `none` | The same labels |
+| `--bt-label-weight` | 700 | 500 | The same labels |
+| `--bt-text-xs` | 0.75rem | 12px | Labels |
+| `--bt-text-sm` | 0.875rem | 12px | Hints, captions |
+| `--bt-text-md` | 1rem | 14px | Body text, fields, buttons |
+| `--bt-text-lg` | 1.125rem | 16px | `h3` |
+| `--bt-text-xl` | 1.375rem | 20px | `h2` |
+| `--bt-text-2xl` | 1.75rem | 24px | The page title, one `h1` for each screen |
+| `--bt-weight-strong` | 700 | 500 | `h3`, buttons, field labels |
+| `--bt-weight-title` | 800 | 700 | `h1`, `h2` |
+| `--bt-leading` | 1.5 | 1.6 | Line height of text |
+| `--bt-leading-tight` | 1.2 | 1.2 | Line height of headings and badges |
+| `--bt-tracking-title` | -0.02em | `normal` | Letter spacing of `h1` and `h2` |
+| `--bt-tracking-stamp` | 0.07em | `normal` | Letter spacing of labels |
+| `--bt-text-box` | 1.36em | 1em | The height of a line's own box, from which a link's target is padded |
+
+## Space and size
+
+The values inside Home Assistant are the fallbacks. Where the user's theme sets a value of its own, that value applies.
+
+| Token | Standalone | Inside Home Assistant | Used for |
+|---|---|---|---|
+| `--bt-space-1` | 0.25rem | 4px | Spacing step |
+| `--bt-space-2` | 0.5rem | 8px | Spacing step |
+| `--bt-space-3` | 1rem | 16px | Spacing step |
+| `--bt-space-4` | 1.5rem | 24px | Spacing step |
+| `--bt-space-5` | 3rem | 32px | Spacing step |
+| `--bt-content-width` | 72rem | 1280px | The widest the content gets |
+| `--bt-target` | 2.75rem | 2.75rem | The least width and height of a pointer target: 44px |
+| `--bt-tab-height` | `--bt-target` | 56px | The screen links |
+| `--bt-field-height` | `--bt-target` | 56px | Fields |
+| `--bt-field-padding` | `--bt-space-2` | `--bt-space-3` | The sides of a field |
+| `--bt-field-text-min` | 0, or 16px on a touch screen | the same | The least text size in a field |
+| `--bt-cell-text` | `--bt-text-sm` | `--bt-text-md` | Text in a table cell |
+| `--bt-cell-align` | `top` | `middle` | Vertical alignment in a table |
+| `--bt-cell-inline` | `--bt-space-2` | `--bt-space-3`, or `--bt-space-2` from nine columns | The sides of a table cell |
+| `--bt-cell-block` | Fills a one-line row to 44px | Fills a one-line row to 52px | Above and below a table cell |
+| `--bt-head-block` | `--bt-space-2` | Fills a one-line head to 56px | Above and below a table head |
+
+Every screen works from 360px wide. Only logs and preformatted text scroll sideways.
+
+## Shape
+
+There are no shadows and no gradients. Depth is the step in tone from canvas to sheet or panel.
+
+| Token | Standalone | Inside Home Assistant | Used for |
+|---|---|---|---|
+| `--bt-radius` | 0 | 12px | Sheets, tables, notices |
+| `--bt-radius-control` | 0 | 8px | Controls |
+| `--bt-radius-button` | 0 | 9999px | Buttons, status badges |
+| `--bt-radius-dialog` | 0 | 24px | Dialogs |
+| `--bt-field-radius` | `--bt-radius-control` | 4px, top corners only | Fields |
+| `--bt-rule-width` | 1px | 1px | Dividers |
+| `--bt-rule-strong-width` | 2px | 1px | Frames |
+| `--bt-control-border` | 2px | 1px | Buttons |
+| `--bt-field-border-width` | 1px | 1px, bottom only | Fields |
+| `--bt-field-invalid-width` | 2px | 2px, bottom only | Fields with an error |
+| `--bt-field-bg` | `--bt-sheet` | Home Assistant's form background | Fields |
+| `--bt-mark-size` | 0.625rem | 0.625rem | Status marks |
+| `--bt-mark-border` | 2px | 1px | Status marks |
+| `--bt-meter-segment` | 0.3125rem | not shown | The width of a meter segment |
+| `--bt-meter-gap` | 2px | not shown | The gap between segments |
+| `--bt-meter-height` | 0.75rem | not shown | The height of the meter |
+
+## Motion
+
+| Token | Value | With reduced motion |
+|---|---|---|
+| `--bt-duration` | 150ms | 0ms |
+| `--bt-ease` | `cubic-bezier(0.16, 1, 0.3, 1)` | the same |
+
+## Components
+
+The React components are in `web/src/components`. The classes are in `web/src/styles.css`.
+
+### Buttons
+
+| Markup | Look | Used for |
+|---|---|---|
+| `<button>` | Sheet with a strong border. Ink and sheet swap on hover. | Any action |
+| `<button className="primary">` | Solid accent | The one action that a form or page is for |
+| `<button className="danger">` | Solid failure colour | A destructive action |
+
+A disabled button has an opacity of 0.55. The focus outline of every control is 2px wide and 2px away from it.
+
+### Fields
+
+`FormField` is a labelled `<input>`. `Field` puts the same label, hint and error around another control, such as a `<select>` or `<textarea>`.
+
+| Prop | Type | Contents |
+|---|---|---|
+| `label` | `string` | The label |
+| `hint` | `ReactNode`, optional | Muted text, tied to the control as its description |
+| `error` | `string`, optional | The message, in the failure colour after a square mark. It also marks the control as invalid. |
+
+`ErrorSummary` takes a `title` and content, and stands in a frame in the failure colour. A screen reader announces it when it appears.
+
+### Status badge
+
+`StatusBadge` is a mark and a word. `tone` sets the mark:
+
+| `tone` | Mark, standalone | Used for |
+|---|---|---|
+| `neutral` (default) | A hollow square | Waiting, off, not known |
+| `active` | A square in the accent | Running |
+| `success` | A green square | Done |
+| `warning` | An amber square, turned 45 degrees | Needs a look |
+| `failure` | A red square. The badge has a red frame and red text. | Failed |
+
+Inside Home Assistant the marks are round, except those of `warning` and `failure`.
+
+### Data table
+
+`DataTable` is a `<table>` in a frame. Where its container is 40rem wide or less, each row becomes a card with the column name beside each value.
+
+| Prop | Type | Contents |
+|---|---|---|
+| `caption` | `ReactNode` | The table's caption |
+| `columns` | `Column[]` | `key`, `header`, `cell(row)` and, for figures, `numeric`. A numeric column is in the figures font and aligned to the end. |
+| `rows` | `T[]` | The rows |
+| `rowKey` | function | The React key of a row |
+| `empty` | `ReactNode` | What stands in place of the rows when there are none |
+
+### Confirm dialog
+
+`ConfirmDialog` is a modal `<dialog>`. Every destructive action opens one. The destructive button is last, the focus starts on the cancel button, and Escape cancels.
+
+| Prop | Type | Contents |
+|---|---|---|
+| `open` | `boolean` | Whether the dialog is open |
+| `title` | `string` | The heading |
+| `children` | `ReactNode` | What the action does |
+| `files` | `ReactNode` | What happens to files. Required, also when nothing happens to them. |
+| `confirmLabel` | `string` | The destructive button |
+| `cancelLabel` | `string` | The other button. The default is "Cancel". |
+| `busy` | `boolean` | Disables both buttons while the action runs |
+| `onConfirm`, `onCancel` | functions | The two answers |
+
+### Progress meter
+
+`ProgressMeter` takes a `fraction` from 0 to 1 and draws 16 segments. Any progress lights one segment, and only 1 lights all 16. It is hidden from assistive technology, and the percentage stands beside it in words. Inside Home Assistant it is a continuous bar.
+
+### Time
+
+`Time` shows a moment in the browser's time zone and names the zone on hover and on focus. `value` is an ISO 8601 string, milliseconds since the epoch, or `null`, which shows "Not yet". `timeOnly` leaves out the date.
+
+### Classes
+
+| Class | Effect |
+|---|---|
+| `page` | A screen's column, with its headings and spacing |
+| `page-title` | The screen's `h1` |
+| `page-lead` | Secondary text below the title |
+| `sheet` | A framed region on the sheet colour |
+| `stamp` | A label in the label font |
+| `tc` | Figures in the figures font, with tabular numerals |
+| `link-list` | A list of links in which each line is a pointer target high |
+| `form`, `form-actions` | A form's fields, and its row of buttons |
+| `empty` | Muted text for an empty state |
+| `visually-hidden` | Text for screen readers only |
+
+## Checks
+
+| Check in CI | Fails when |
+|---|---|
+| `scripts/sync_brand.py` | The copy of boardtape.org's tokens and fonts differs from the pinned commit |
+| `scripts/check_home_assistant_theme.py` | A Home Assistant variable that the UI reads is not in the pinned Home Assistant frontend release |
+
+The Content Security Policy blocks `<style>` elements, `style` attributes in HTML, and any font, image or stylesheet from another origin. It does not block React's `style` prop.

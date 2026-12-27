@@ -65,21 +65,21 @@
 	--nb-accent: oklch(0.84 0.024 118); /* Recessed LCD Panel */
 	--nb-accent-foreground: var(--nb-foreground);
 
-	--nb-primary: oklch(0.455 0.195 262); /* Broadcast Cobalt */
+	--nb-primary: oklch(0.47 0.19 262); /* Broadcast Cobalt: #154FC3, as in the logos */
 	--nb-primary-foreground: oklch(0.975 0.006 115); /* Cobalt Ink */
 	--nb-primary-hover: oklch(0.395 0.185 262); /* Pressed Cobalt */
 
 	/* The One Cobalt Rule: "this acts, or this is where you are". */
-	--nb-brand: oklch(0.455 0.195 262);
+	--nb-brand: oklch(0.47 0.19 262);
 	--nb-brand-wash: oklch(0.845 0.045 256); /* Cobalt Cue Highlight */
 
 	--nb-border: oklch(0.695 0.022 118); /* Hairline Rule */
 	--nb-border-strong: oklch(0.19 0.02 125);
 	--nb-selected: oklch(0.845 0.045 256);
 	--nb-code-tint: oklch(0.905 0.018 115);
-	--nb-ring: oklch(0.455 0.195 262);
+	--nb-ring: oklch(0.47 0.19 262);
 
-	--nb-info: oklch(0.455 0.195 262);
+	--nb-info: oklch(0.47 0.19 262);
 	--nb-info-foreground: oklch(0.395 0.185 262);
 	--nb-info-muted: oklch(0.905 0.018 115);
 
@@ -685,7 +685,8 @@ pre.astro-code .highlighted-word {
 	/* You are here: the one place the sidebar uses the brand. */
 	:is(.nb-sidebar-link, :is([data-nb-sidebar], [data-nb-api-nav], [data-nb-nav-results]) li > a)[aria-current="page"] {
 		background-color: var(--nb-brand-wash);
-		color: var(--nb-brand);
+		/* Not --nb-brand, which is 4.44:1 on the wash in light mode. */
+		color: var(--nb-primary-hover);
 	}
 	:is(.nb-sidebar-link, :is([data-nb-sidebar], [data-nb-api-nav], [data-nb-nav-results]) li > a):focus-visible,
 	:is(.nb-sidebar-row, :is([data-nb-sidebar], [data-nb-api-nav]) details > summary):focus-visible {

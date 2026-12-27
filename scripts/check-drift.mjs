@@ -36,6 +36,7 @@ try {
   checkCommands(facts);
   checkCodes(facts);
   checkCompose(facts);
+  checkDesignTokens(facts);
   checkSourceLinks(source);
   if (onMain) checkMain(facts);
 } finally {
@@ -230,6 +231,84 @@ function checkCompose({ compose }) {
       check(plain(row[column]) === value, file, `\`${variable}\` is ${value}; the page says "${plain(row[column])}"`);
     }
   }
+}
+
+/** The design tokens, their values in each theme, and the contrast ratios that follow from them. */
+function checkDesignTokens({ design_tokens: themes }) {
+  const file = "developers/reference/design-system.mdx";
+  const all = rows(file);
+  const documented = all.filter((row) => row.Token);
+  compareNames(file, "the token", Object.keys(themes.standalone), documented.map((row) => plain(row.Token)));
+  const columns = {
+    Standalone: "standalone",
+    Value: "standalone",
+    Light: "light",
+    Dark: "dark",
+    "Inside Home Assistant": "home_assistant",
+    "With reduced motion": "reduced_motion",
+  };
+  // The page leaves out oklch(), the unit of zero and all but the first font of a list.
+  const short = (value) =>
+    value
+      .replace(/^oklch\(([\d./ ]+)\)$/, "$1")
+      .replace(/^0px$/, "0")
+      .replace(/^"?([\w -]+)"?,[^()]*$/, "$1");
+  for (const row of documented) {
+    const token = plain(row.Token);
+    if (!themes.standalone[token]) continue;
+    let before = null;
+    for (const [column, theme] of Object.entries(columns)) {
+      if (!Object.hasOwn(row, column)) continue;
+      const [value, filledIn] = themes[theme][token];
+      const docs = plain(row[column]);
+      const words = expected.tokensInWords[token]?.[column];
+      const same =
+        words ? value === words.code && docs === words.docs
+        : docs === "the same" ? value === before
+        : [short(value), short(filledIn)].includes(docs);
+      check(same, file, `\`${token}\` is ${short(value)} (${column}); the page says "${docs}"`);
+      before = value;
+    }
+    const [still, moving] = [themes.reduced_motion[token][0], themes.standalone[token][0]];
+    if (still !== moving && !Object.hasOwn(row, "With reduced motion")) {
+      check(false, file, `\`${token}\` is ${still} with reduced motion, which the page does not say`);
+    }
+  }
+
+  let colour = "";
+  for (const row of all.filter((row) => Object.hasOwn(row, "Background"))) {
+    colour = plain(row.Colour) || colour;
+    const background = `--bt-${row.Background.replace(", on hover", "-hover")}`;
+    for (const [column, theme] of [["Light", "light"], ["Dark", "dark"]]) {
+      const pair = [colour, background].map((token) => themes[theme][token]?.[1]);
+      const ratio = pair.every(Boolean) ? contrast(...pair).toFixed(2) : "unknown";
+      const where = `the contrast of \`${colour}\` on \`${background}\` (${column})`;
+      check(row[column] === ratio, file, `${where} is ${ratio}; the page says ${row[column]}`);
+    }
+  }
+}
+
+/** The WCAG 2 contrast ratio of two opaque oklch() colours. */
+function contrast(...colours) {
+  const [dark, light] = colours.map(luminance).sort((a, b) => a - b);
+  return (light + 0.05) / (dark + 0.05);
+}
+
+function luminance(colour) {
+  const [, ...numbers] = colour.match(/^oklch\(([\d.]+) ([\d.]+) ([\d.]+)\)$/) ?? [];
+  if (!numbers.length) throw new Error(`Cannot read the colour "${colour}".`);
+  const [lightness, chroma, hue] = numbers.map(Number);
+  const a = chroma * Math.cos((hue * Math.PI) / 180);
+  const b = chroma * Math.sin((hue * Math.PI) / 180);
+  const l = (lightness + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const m = (lightness - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const s = (lightness - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  const [red, green, blue] = [
+    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
+  ].map((channel) => Math.min(1, Math.max(0, channel)));
+  return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
 }
 
 /** Every link to a file in Boardtape's repository leads to a file, on the version it names. */
