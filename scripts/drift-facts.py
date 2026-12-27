@@ -90,6 +90,88 @@ def compose():
     return dict(line.split("=", 1) for line in lines if re.match(r"[A-Z_0-9]+=", line))
 
 
+def declarations(path):
+    """Each custom property that a stylesheet sets: the rule it is in, its name and its value."""
+    text = re.sub(r"/\*.*?\*/", "", (ROOT / path).read_text(encoding="utf-8"), flags=re.DOTALL)
+    rules, found = [], []
+    for part, end in re.findall(r"([^{};]*)([{};])", text):
+        part = " ".join(part.split())
+        if end == "{":
+            rules.append(part)
+            continue
+        if part.startswith("--"):
+            name, value = part.split(":", 1)
+            found.append((" ".join(rules), name, value.strip()))
+        if end == "}":
+            rules.pop()
+    return found
+
+
+def expand(value, known, keep=()):
+    """The value with each var() replaced: by its name if it is in keep, else by what it holds.
+
+    A variable that only Home Assistant sets is replaced by its fallback.
+    """
+    while (start := value.find("var(")) >= 0:
+        end, depth = start + 4, 1
+        while depth:
+            depth += {"(": 1, ")": -1}.get(value[end], 0)
+            end += 1
+        name, _, fallback = value[start + 4 : end - 1].partition(",")
+        if name in keep:
+            inner = name
+        elif name in known:
+            inner = known[name]
+        else:
+            assert fallback, f"{name} is not set"
+            inner = fallback.strip()
+        value = value[:start] + inner + value[end:]
+    return value
+
+
+def design_tokens():
+    """The value of each --bt-* token by theme: as written, and with other tokens filled in.
+
+    A value that changes under a further condition has it at the end: "0px [condition] 16px".
+    """
+    theme = "web/src/theme"
+    home, reduced = ':root[data-host="home-assistant"]', "@media (prefers-reduced-motion: reduce) :root"
+    own = declarations(f"{theme}/brand/site-tokens.css") + declarations(f"{theme}/tokens.css")
+    inside = declarations(f"{theme}/home-assistant.css")
+    base = {name: value for rule, name, value in own if rule == ":root"}
+    names = [n for n in base if n.startswith("--bt-") and not n.endswith(("-light", "-dark"))]
+    assert names, "no design tokens found"
+
+    def values(known, more=(), side=None):
+        found = {}
+        for name in names:
+            both = []
+            for keep in (names, ()):
+                value = expand(known[name], known, keep)
+                if side is not None and (pair := re.fullmatch(r"light-dark\((.*\)), (.*\))\)", value)):
+                    value = pair[side + 1]
+                for rule, changed, other in more:
+                    if changed == name:
+                        value += f" [{rule.removeprefix(home).strip()}] {expand(other, known, keep)}"
+                both.append(value)
+            found[name] = both
+        return found
+
+    changes = [d for d in own if d[0] not in (":root", reduced)]
+    return {
+        "standalone": values(base, changes),
+        "light": values(base, changes, 0),
+        "dark": values(base, changes, 1),
+        "home_assistant": values(
+            base | {name: value for rule, name, value in inside if rule == home},
+            changes + [d for d in inside if d[0] != home],
+        ),
+        "reduced_motion": values(
+            base | {name: value for rule, name, value in own if rule == reduced}, changes
+        ),
+    }
+
+
 def openapi():
     with tempfile.TemporaryDirectory() as folder:
         out = Path(folder) / "openapi.json"
@@ -112,6 +194,7 @@ facts = {
     "job_codes": job_codes(),
     "code_literals": code_literals(),
     "compose": compose(),
+    "design_tokens": design_tokens(),
     "openapi": openapi(),
 }
 Path(sys.argv[1]).write_text(json.dumps(facts), encoding="utf-8")

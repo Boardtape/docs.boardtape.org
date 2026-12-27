@@ -13,6 +13,54 @@
     "web.dist": { "code": null, "docs": "the built-in UI" },
     "source_youtube.pot_base_url": { "code": "http://127.0.0.1:4416", "docs": "youtube.pot_base_url" }
   },
+  "tokensInWords": {
+    "--bt-button-border": {
+      "Inside Home Assistant": { "code": "light-dark(oklch(from --bt-rule min(l, 0.6) c h), oklch(from --bt-rule max(l, 0.56) c h))", "docs": "Home Assistant's quiet neutral border" }
+    },
+    "--bt-button-hover-bg": {
+      "Inside Home Assistant": { "code": "--bt-panel", "docs": "Home Assistant's quiet neutral hover fill" }
+    },
+    "--bt-button-hover-ink": {
+      "Inside Home Assistant": { "code": "light-dark(oklch(from --bt-ink min(l, 0.4) c h), oklch(from --bt-ink max(l, 0.7) c h)) [:not([data-theme])] --bt-ink", "docs": "Home Assistant's quiet neutral text" }
+    },
+    "--bt-font-mono": {
+      "Inside Home Assistant": { "code": "ui-monospace, monospace", "docs": "Home Assistant's code font" }
+    },
+    "--bt-field-text-min": {
+      "Standalone": { "code": "0px [@media (pointer: coarse) :root] 16px", "docs": "0, or 16px on a touch screen" }
+    },
+    "--bt-cell-inline": {
+      "Inside Home Assistant": { "code": "--bt-space-3 [.data-table table:has(thead th:nth-child(9))] --bt-space-2", "docs": "--bt-space-3, or --bt-space-2 from nine columns" }
+    },
+    "--bt-cell-block": {
+      "Standalone": { "code": "calc((--bt-target - 1lh) / 2)", "docs": "Fills a one-line row to 44px" },
+      "Inside Home Assistant": { "code": "calc((52px - 1lh) / 2)", "docs": "Fills a one-line row to 52px" }
+    },
+    "--bt-head-block": {
+      "Inside Home Assistant": { "code": "calc((56px - 1lh) / 2)", "docs": "Fills a one-line head to 56px" }
+    },
+    "--bt-field-radius": {
+      "Inside Home Assistant": { "code": "4px 4px 0 0", "docs": "4px, top corners only" }
+    },
+    "--bt-field-border-width": {
+      "Inside Home Assistant": { "code": "0 0 1px", "docs": "1px, bottom only" }
+    },
+    "--bt-field-invalid-width": {
+      "Inside Home Assistant": { "code": "0 0 2px", "docs": "2px, bottom only" }
+    },
+    "--bt-field-bg": {
+      "Inside Home Assistant": { "code": "--bt-panel", "docs": "Home Assistant's form background" }
+    },
+    "--bt-meter-segment": {
+      "Inside Home Assistant": { "code": "0.3125rem", "docs": "not shown" }
+    },
+    "--bt-meter-gap": {
+      "Inside Home Assistant": { "code": "2px", "docs": "not shown" }
+    },
+    "--bt-meter-height": {
+      "Inside Home Assistant": { "code": "0.75rem", "docs": "not shown" }
+    }
+  },
   "notDocumented": {
     "source_youtube.cookies_notice_acknowledged": "set by accepting the cookies notice, not a field",
     "storage_local.root": "documented as the library's Folder"

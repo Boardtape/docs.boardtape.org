@@ -63,12 +63,13 @@ The docs describe what exists in [Boardtape/boardtape](https://github.com/Boardt
 | Commands, arguments and options | Command line |
 | Error codes of jobs | Error codes |
 | Compose variables and their example values | Compose variables |
+| Design tokens: names, values in each theme, and contrast ratios | Design system |
 | The version of Boardtape, and links to files in its repository | Every page |
 | The HTTP API reference, and whether a newer release is out | Only with `main` |
 
-It cannot tell whether a step still works, a label in the UI has changed, or an explanation is still right. Follow the tutorials and the Home Assistant guides before each release.
+It cannot tell whether a step still works, a label in the UI has changed, or an explanation is still right. On the design system page it reads the token and contrast tables only, not the components, their props or the *Used for* column. Follow the tutorials and the Home Assistant guides before each release.
 
-`drift.json` also holds the exceptions: defaults that a page gives in words, settings that are left out on purpose, and older releases that a page may name. Add one only when the page is right, and never to make the check pass.
+`drift.json` also holds the exceptions: defaults and design tokens that a page gives in words, settings that are left out on purpose, and older releases that a page may name. Add one only when the page is right, and never to make the check pass.
 
 ## Deployment
 
