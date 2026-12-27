@@ -29,6 +29,8 @@ These settings are stored in the database. They are edited in **Settings**, or t
 
 A library can subscribe to a playlist or channel once.
 
+A check reads a playlist whole, up to 5,000 items, and the first 100 items of each tab of a channel, or 5,000 the first time. It asks YouTube about once for every 100 items of a playlist, and about 11 times for a channel with three tabs. It misses more than 100 new items in one tab of a channel between two checks, and new items at the bottom of a playlist of more than 5,000.
+
 ## YouTube source
 
 | Field | Key | Default | Meaning |

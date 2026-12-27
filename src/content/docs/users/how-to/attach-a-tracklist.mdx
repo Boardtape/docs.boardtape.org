@@ -48,10 +48,8 @@ When the tracklist that is in use names a performer, the performance takes it, a
      ![The chapter editor with five rows: each has a timecode, an artist and a title to edit, the chapter it becomes, and the buttons Up, Down and Delete. Below them is the button Add a row.](../../../../assets/screenshots/chapter-editor.png)
    </Screenshot>
 
-<Aside type="warning" title="Do not use the editor on an imported CUE file">
-In 0.1.0rc2, the editor misreads the times of a tracklist that came from a CUE file. It takes `00:30:00`, which is 30 seconds in a CUE file, as 30 minutes. If you save, even after changing only a title, the chapters move. Correct the CUE file and attach it again instead.
-
-If you have already saved, open the performance, and choose **Make active** beside the imported tracklist under **Tracklists**.
+<Aside type="note" title="If you edited an imported CUE file in 0.1.0rc2">
+`0.1.0rc2` misread the times of a tracklist that came from a CUE file, and an edit saved with it moved the chapters. That edit keeps the times it was saved with. Open the performance, choose **Make active** beside the imported tracklist under **Tracklists**, and edit that one.
 </Aside>
 
 Boardtape publishes the recording again by itself. Correct titles here and not in your media server, which loses its own edits when the file changes.

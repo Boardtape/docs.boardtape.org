@@ -17,10 +17,10 @@ Use this guide to run Boardtape without containers. You need:
 1. Install the release by its version, because installers skip pre-releases otherwise:
 
    ```bash
-   uv tool install boardtape==0.1.0rc2
+   uv tool install boardtape==0.1.0rc3
    ```
 
-   With pipx, use `pipx install boardtape==0.1.0rc2`.
+   With pipx, use `pipx install boardtape==0.1.0rc3`.
 
 2. Start it from a folder of its own. Boardtape reads `config.yaml` there and keeps its data in `data`:
 
@@ -37,4 +37,4 @@ Run `boardtape serve` as a service, for example with a systemd unit. Always star
 
 ## Use PostgreSQL
 
-Install `"boardtape[postgres]==0.1.0rc2"`, set [`database.url`](/users/reference/configuration/#database), and run `boardtape migrate` before `boardtape serve`.
+Install `"boardtape[postgres]==0.1.0rc3"`, set [`database.url`](/users/reference/configuration/#database), and run `boardtape migrate` before `boardtape serve`.
