@@ -1,0 +1,43 @@
+name: Documentation problem
+description: A page of docs.boardtape.org is wrong, out of date, unclear, broken or missing.
+labels: [documentation, triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This form is for the documentation itself. If Boardtape or its Home Assistant app does not work, open a [bug report in Boardtape/boardtape](https://github.com/Boardtape/boardtape/issues/new?template=bug.yml) instead.
+
+        Please **remove** cookies, API keys, host names and private URLs from anything you paste.
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The address of the page, or the page where you expected to find what is missing.
+      placeholder: https://docs.boardtape.org/users/how-to/upgrade/
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem is it?
+      options:
+        - It says something that is wrong
+        - It is out of date
+        - It is unclear or hard to follow
+        - Something is missing
+        - A link, an image or the page itself is broken
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is the problem, and what should the page say?
+      description: Quote the sentence or the step if you can. If you know what is right, say so, and where you saw it.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Boardtape version
+      description: Only if the page does not match what your Boardtape does. In Boardtape, open Settings, Diagnostics; the version is under Versions. The user pages describe the latest release.
