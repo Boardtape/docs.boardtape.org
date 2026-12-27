@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Boardtape HTTP API",
-    "version": "0.1.0rc2",
+    "version": "0.1.0rc3",
     "description": "Every endpoint of `/api/v1`, generated from Boardtape's source on the `main` branch, which can be ahead of the latest release. For authentication, paging, errors and limits, see [API conventions](/developers/reference/api-conventions/)."
   },
   "paths": {
@@ -336,6 +336,41 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/FirstPassword"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/reset-password": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Reset Password",
+        "description": "Reset your own lost password through Home Assistant, without the current one (HA-10).\n\nHome Assistant's sign-in is the authority (ADR-0032): a Boardtape session\nand an API key are each refused with ``403 auth.home_assistant_required``.\nAUTH-2's rule applies. Every session of yours ends, since they are all on\nHA-10's own port; your API keys keep working. A user with no password sets\na first one instead (``409 auth.no_password``).",
+        "operationId": "auth_reset_password",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResetPassword"
               }
             }
           },
@@ -8665,6 +8700,21 @@
         ],
         "title": "Republished",
         "description": "What a republish queued (ARC-4, REC-3)."
+      },
+      "ResetPassword": {
+        "properties": {
+          "new_password": {
+            "type": "string",
+            "title": "New Password",
+            "description": "Checked against the password rule; the form confirms it before sending."
+          }
+        },
+        "type": "object",
+        "required": [
+          "new_password"
+        ],
+        "title": "ResetPassword",
+        "description": "The reset form, inside Home Assistant."
       },
       "RunCounts": {
         "properties": {

@@ -15,13 +15,20 @@ A subscription checks a YouTube playlist or channel on a schedule, and adds each
    - if you like, words that a title must or must not contain.
 3. Choose **Subscribe**.
 
-New recordings appear in **Activity**, then in the **Archive**.
+New recordings appear in **Activity**, then in the **Archive**. A subscription remembers every item that it has seen, and adds an item only once, wherever the playlist or channel lists it. [What a check reads](/users/reference/app-settings/#subscription) has the limits.
 
 ## Change or stop a subscription
 
 Open **Settings**, **Subscriptions**. You can run a subscription now, pause it, resume it or delete it. Deleting one keeps the recordings that it added.
 
 If a subscription says *Needs attention*, its last three checks failed. Follow its link to the check in **Activity**, and see [Find out why a job failed](/users/how-to/find-out-why-a-job-failed/).
+
+## After an upgrade from 0.1.0rc2
+
+The first check after the upgrade takes what the playlist or channel lists now as seen. A recording that the older version missed is not added by itself.
+
+1. Open the playlist or channel, and compare it with the **Archive**. Look first at a playlist that is not newest first, and at a channel that you subscribed to by its address without a tab.
+2. Paste the address of each missing recording on the **Ingest** screen, and add it.
 
 ## Add a whole playlist once
 
