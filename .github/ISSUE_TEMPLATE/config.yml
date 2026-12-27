@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Problem with Boardtape or its Home Assistant app
+    url: https://github.com/Boardtape/boardtape/issues/new/choose
+    about: Bugs and feature requests for Boardtape and its Home Assistant app belong in Boardtape/boardtape, not here.
+  - name: Ideas and questions
+    url: https://github.com/Boardtape/boardtape/discussions
+    about: Ask a question or suggest an idea in Boardtape's Discussions.
+  - name: Security vulnerability
+    url: https://github.com/Boardtape/boardtape/security/advisories/new
+    about: Report security issues privately, for any Boardtape repository, and never in a public issue.
