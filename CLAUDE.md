@@ -65,7 +65,7 @@ Internal links are absolute and end in a slash: `/users/how-to/upgrade/`.
 
 - Describe only what exists in [Boardtape/boardtape](https://github.com/Boardtape/boardtape). Never invent a feature, flag, variable, endpoint, UI label or error code.
 - Read `origin/main` (`git -C ../boardtape fetch`, then `git show origin/main:<path>`), not a local checkout, which may be old. The sibling repositories `../boardtape`, `../home-assistant-app` and `../boardtape.org` are **read-only** from here.
-- Where to look: `README.md` (install, settings, players), `docs/troubleshooting.md` (error codes), `docs/database.md`, `SECURITY.md`, `CONTRIBUTING.md`, `packages/server/src/boardtape/config/` (settings), `cli/`, `db/models.py`, `packages/sdk`, `CHANGELOG.md`. The code wins over prose.
+- Where to look: `docs/troubleshooting.md` (error codes), `docs/database.md`, `SECURITY.md`, `CONTRIBUTING.md`, `deploy/compose/` (the Compose install), `packages/server/src/boardtape/config/` (settings), `packages/server/src/boardtape/builtin/` (sources and players), `cli/`, `db/models.py`, `packages/sdk`, `CHANGELOG.md`. The code wins over prose.
 - Run each command and tutorial that you write or change.
 - User pages describe the latest release. When a release comes out, read its changelog, set `release` in `drift.json`, run `npm run check:drift` and update what it lists.
 - `npm run check:drift` compares the reference pages with the release's code. Fix the page, not `drift.json`: an exception there is only for a page that is right. README.md says what the check cannot see.

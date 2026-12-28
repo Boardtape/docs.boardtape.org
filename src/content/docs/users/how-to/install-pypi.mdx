@@ -35,6 +35,23 @@ Use this guide to run Boardtape without containers. You need:
 
 Run `boardtape serve` as a service, for example with a systemd unit. Always start it in the same folder, or set `BOARDTAPE_CONFIG` and `BOARDTAPE__DATA_DIR`.
 
+## Add the PO-token sidecar
+
+Downloads work without the sidecar, but YouTube may refuse some of them. To add it with Docker:
+
+1. Read the tag that `BGUTIL_IMAGE_TAG` has in [`deploy/versions.env`](https://github.com/Boardtape/boardtape/blob/v0.1.0rc4/deploy/versions.env).
+2. Run the sidecar on the same computer. Boardtape looks for it at this address, so there is nothing to set:
+
+   ```bash
+   docker run -d --name pot --restart unless-stopped \
+     -p 127.0.0.1:4416:4416 \
+     brainicism/bgutil-ytdlp-pot-provider:<BGUTIL_IMAGE_TAG>
+   ```
+
+3. Check in **Settings**, **Sources** that the sidecar answers.
+
+To run it without Docker, see [the sidecar's own project](https://github.com/Brainicism/bgutil-ytdlp-pot-provider).
+
 ## Use PostgreSQL
 
 Install `"boardtape[postgres]==0.1.0rc4"`, set [`database.url`](/users/reference/configuration/#database), and run `boardtape migrate` before `boardtape serve`.

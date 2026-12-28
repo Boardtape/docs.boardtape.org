@@ -22,6 +22,8 @@ A new installation has no account, so somebody has to be first. The setup token 
 
 Cookies, tokens and passwords for other services are encrypted in the database. The key is a separate file, so a copy of the database alone does not reveal them. A copy of the whole data directory has both, and is as sensitive as the secrets themselves.
 
+A proxy's password is the exception that travels. The PO-token sidecar has to use the same proxy as the download, so Boardtape sends it the proxy's address, user name and password. That is harmless while the sidecar runs beside Boardtape. A sidecar on another machine receives them over the network, so it belongs behind `https` or on a network you trust.
+
 ## Plugins are not contained
 
 A plugin runs inside the server, with all its rights. Boardtape gives each plugin an HTTP client that refuses undeclared hosts, which catches a plugin that was misled by a redirect. It does not see connections that a plugin opens itself, as yt-dlp does, and it does not stop a plugin that was written to do harm. Installing a plugin means trusting its author.

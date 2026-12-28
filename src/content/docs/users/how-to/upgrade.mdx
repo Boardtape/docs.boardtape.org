@@ -10,7 +10,7 @@ sidebar:
 2. [Take a backup](/users/how-to/back-up-and-restore/).
 3. Replace Boardtape, as below for your installation.
 
-An update from `0.1.0a2` or `0.1.0a3` keeps no data. Follow [Upgrading from an alpha](https://github.com/Boardtape/boardtape/blob/main/README.md#upgrading-from-an-alpha) instead.
+An update from `0.1.0a2` or `0.1.0a3` keeps no data. Follow [Upgrade from an alpha](#upgrade-from-an-alpha) instead.
 
 ## Docker Compose
 
@@ -33,6 +33,17 @@ Run `uv tool install boardtape==<version>`, or `pipx install --force boardtape==
 ## Home Assistant
 
 Update the app when Home Assistant offers it, and accept the backup that it proposes.
+
+## Upgrade from an alpha
+
+**From `0.1.0a1`,** upgrade as above: its database is kept. With Compose, first rename the variables in your `.env`, because Compose ignores the old names and uses its defaults instead. `BOARDTAPE_VERSION` is now `BT_VERSION`, `BOARDTAPE_BIND` is `BT_BIND`, and so on. All the names are in [Compose variables](/users/reference/compose-variables/).
+
+**From `0.1.0a2`, `0.1.0a3` or a development build before `0.1.0b1`,** start again. Boardtape refuses these databases and changes nothing in them.
+
+1. Stop Boardtape and keep a backup: the old data directory, or a `pg_dump` of a PostgreSQL database. In Home Assistant, make a Home Assistant backup that includes the app. Only the alpha that wrote a database can open it.
+2. Install the new version with an empty data directory. On PostgreSQL, use an empty database and run `boardtape migrate`. In Home Assistant, uninstall the app, which deletes its data, and install it again.
+3. To keep your published files, [use the existing library folder](/users/how-to/organise-a-library/#use-an-existing-library-folder-with-a-new-installation).
+4. Set up the administrator, the sources, the players and the library as new.
 
 ## Go back to an older version
 

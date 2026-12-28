@@ -39,7 +39,7 @@ A newer Boardtape has used this database. Install that version again, or [go bac
 
 ## The database is from an alpha
 
-A database from `0.1.0a2` or `0.1.0a3` cannot be upgraded. Follow [Upgrading from an alpha](https://github.com/Boardtape/boardtape/blob/main/README.md#upgrading-from-an-alpha).
+A database from `0.1.0a2` or `0.1.0a3` cannot be upgraded. Follow [Upgrade from an alpha](/users/how-to/upgrade/#upgrade-from-an-alpha).
 
 ## The setup page refuses you
 
@@ -61,3 +61,5 @@ The database does not answer, or the job worker or the scheduler is not running.
 ```bash
 docker compose exec boardtape boardtape doctor
 ```
+
+Docker does not restart an unhealthy container by itself. If you monitor `/api/v1/system/health`, check that `status` in the answer is `ok`: the HTTP status is 200 even when it is `degraded`.
