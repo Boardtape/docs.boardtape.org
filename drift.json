@@ -1,8 +1,10 @@
 {
   "release": "0.1.0rc4",
   "olderReleasesNamed": {
+    "0.1.0a1": "the alpha whose database upgrades, but whose Compose variables were renamed",
     "0.1.0a2": "the alpha that cannot be upgraded in place",
     "0.1.0a3": "the alpha that cannot be upgraded in place",
+    "0.1.0b1": "the first release whose database can be upgraded in place, 0.1.0a1 apart",
     "0.1.0rc2": "the release candidate after which subscriptions and edits of a CUE tracklist need a look"
   },
   "defaultsInWords": {
