@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Boardtape HTTP API",
-    "version": "0.1.0rc3",
+    "version": "0.1.0rc4",
     "description": "Every endpoint of `/api/v1`, generated from Boardtape's source on the `main` branch, which can be ahead of the latest release. For authentication, paging, errors and limits, see [API conventions](/developers/reference/api-conventions/)."
   },
   "paths": {
@@ -928,7 +928,7 @@
           "jobs"
         ],
         "summary": "Retry Job",
-        "description": "Queue a failed or cancelled job again (ACT-6). Idempotent.\n\nThe answer is the job queued, which is another job when one with the same\nwork was already active. A pipeline step that waits on a step that was\ncancelled or failed is retried from the earliest such step, and the answer\nis that job (``retry_target``). A pipeline step's followers, which a cancel\ncancelled with it, are queued again behind it, and the steps the operator\ncancelled themselves stay cancelled (``after_retry``, PIPE-1).",
+        "description": "Queue a failed or cancelled job again (ACT-6). Idempotent.\n\nThe answer is the job queued, which is another job when one with the same\nwork was already active. A pipeline step that waits on a step that was\ncancelled or failed is retried from the earliest such step, and the answer\nis that job (``retry_target``). A pipeline step's followers, which a cancel\ncancelled with it, are queued again behind it, and the steps the operator\ncancelled themselves stay cancelled (``retry_step``, PIPE-1).",
         "operationId": "jobs_retry",
         "parameters": [
           {

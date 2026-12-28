@@ -23,7 +23,7 @@ Use this guide if you run containers without Compose. If you can use Compose, [I
      --tmpfs /tmp:rw,size=256m,noexec,nosuid,nodev \
      -p 127.0.0.1:8000:8000 \
      -v "$PWD/data:/data" -v "$PWD/library:/library" \
-     ghcr.io/boardtape/boardtape:0.1.0rc3
+     ghcr.io/boardtape/boardtape:0.1.0rc4
    ```
 
 3. Read the setup token from `docker logs boardtape`, open `http://localhost:8000/setup`, and create the administrator and a library with the folder `/library`.
@@ -34,7 +34,7 @@ Set options with `-e BOARDTAPE__SECTION__KEY=value` or in `data/config.yaml`. Th
 
 Downloads work without the sidecar, but YouTube may refuse some of them. To add it:
 
-1. Read the tag that `BGUTIL_IMAGE_TAG` has in [`deploy/versions.env`](https://github.com/Boardtape/boardtape/blob/v0.1.0rc3/deploy/versions.env).
+1. Read the tag that `BGUTIL_IMAGE_TAG` has in [`deploy/versions.env`](https://github.com/Boardtape/boardtape/blob/v0.1.0rc4/deploy/versions.env).
 2. Run the sidecar on a network that both containers join:
 
    ```bash
