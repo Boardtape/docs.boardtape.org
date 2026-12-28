@@ -15,6 +15,10 @@ You need Music Assistant 2.10 or later, and an administrator account in it.
 
    A set with a tracklist then appears as an album, with one track for each entry. Choose **Audiobooks** instead of **Music** if you want one item with a chapter list.
 
+   <Screenshot app="music-assistant" screen="Album">
+     ![Harbor Lights After-Hours Set as an album in Music Assistant: its cover, a Play button and ten tracks with their lengths. Tracks by other artists name them.](../../../../assets/screenshots/music-assistant-album.png)
+   </Screenshot>
+
 2. **Create a token** in Music Assistant's own interface, as an administrator: **Settings**, **Profile**, **Security**, **Long-lived access tokens**, **Create new token**. Give it a name, such as `Boardtape`, and copy it. A Home Assistant token does not work.
 
 3. **Create the player.** In Boardtape, open **Settings**, **Players**, and choose **Music Assistant** under **Add a player**. Enter its address, normally on port 8095, and the token. Tick the libraries that it serves, and choose **Create**. Inside Home Assistant, Boardtape fills in the address itself.
