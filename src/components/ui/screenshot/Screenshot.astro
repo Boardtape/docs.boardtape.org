@@ -1,6 +1,6 @@
 ---
 /**
- * Screenshot — frames a picture of Boardtape's UI, and says which UI it is.
+ * Screenshot — frames a picture of a UI, and says which UI it is.
  * Boardtape and these docs share a design, so a bare screenshot reads as part
  * of the page.
  *
@@ -9,8 +9,11 @@
  *   </Screenshot>
  */
 interface Props {
-  /** `web`: Boardtape in its own browser tab. `home-assistant`: the Home Assistant app. */
-  app: "web" | "home-assistant";
+  /**
+   * `web`: Boardtape in its own browser tab. `home-assistant`: Boardtape or its
+   * app page in Home Assistant. `music-assistant`: Music Assistant's own UI.
+   */
+  app: "web" | "home-assistant" | "music-assistant";
   /** The name of the screen, as the UI's navigation has it. */
   screen: string;
 }
@@ -19,6 +22,7 @@ const { app, screen } = Astro.props;
 const labels: Record<Props["app"], string> = {
   web: "Boardtape web UI",
   "home-assistant": "Boardtape in Home Assistant",
+  "music-assistant": "Music Assistant",
 };
 ---
 
