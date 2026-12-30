@@ -24,6 +24,10 @@ Create an API key in *Dashboard*, *API Keys*.
 | Headers | `Authorization: MediaBrowser Token="${secret}"` |
 | Secret | the API key |
 
+Do not put the key in the address as `?api_key=`. Jellyfin 12 refuses that unless its legacy authorization is turned on, and Boardtape does not encrypt what is in the address.
+
+In a music library, Jellyfin 12 shows each recording as one track, without its chapters: it reads chapters from audio files only in an audiobook library, and does not read CUE sheets. The chapters are still in the file, for players that read them.
+
 ## Plex
 
 Find the number of the library section in `/library/sections` on your Plex server.

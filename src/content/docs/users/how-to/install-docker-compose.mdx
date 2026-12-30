@@ -8,6 +8,8 @@ sidebar:
 
 Use this guide to run Boardtape on a server or NAS that has Docker. You need Docker Compose v2: `docker compose version` prints its version. On Ubuntu, the `docker.io` package does not include it, so install `docker-compose-v2` too.
 
+If `docker` answers `permission denied`, put `sudo` before each `docker` command in this guide, or [add your user to the `docker` group](https://docs.docker.com/engine/install/linux-postinstall/). That group gives the user the same power as root.
+
 ## Install and start
 
 1. Fetch the deployment files of the release into a folder of their own:
@@ -42,7 +44,7 @@ Use this guide to run Boardtape on a server or NAS that has Docker. You need Doc
 
 1. Find the setup token: `docker compose logs boardtape`.
 2. Open the setup address that the log gives, enter the token, and create the administrator.
-3. Create the first library with the folder `/library`.
+3. Create the first library with the folder `/library`. That is the path inside the container. On the server it is the folder in `BT_LIBRARY`, which is `library` beside `compose.yaml` unless you changed it.
 
 To create the administrator without a browser, run `docker compose exec boardtape boardtape create-admin <username>` instead.
 

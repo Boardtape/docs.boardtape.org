@@ -16,6 +16,11 @@ By default Boardtape answers only on the machine it runs on. Keep it on a networ
 
 You can now open Boardtape by IP address, such as `http://192.168.1.20:8000`.
 
+If the server has a firewall:
+
+- **PyPI:** allow TCP port 8000 from your network. With `ufw`, for example: `sudo ufw allow from 192.168.1.0/24 to any port 8000 proto tcp`.
+- **Docker:** `ufw` and `firewalld` do not filter a port that Docker publishes, so there is nothing to allow, and they do not protect the port either. [Docker's documentation](https://docs.docker.com/engine/network/packet-filtering-firewalls/) says how to restrict it.
+
 ## Use a name
 
 Boardtape refuses a host name that it does not know, with status 400. Tell it the name:
