@@ -21,11 +21,19 @@ const pagePathname = new URL(page.href, Astro.url).pathname;
 const socialImage = new URL(page.href, Astro.url).search
   ? undefined
   : `/og${pagePathname.replace(/\/$/, "")}.png`;
+// The page shows the whole description; search results and link previews get its
+// first paragraph, without Markdown.
+const summary = page.description
+  ?.split(/\n\s*\n/)[0]
+  .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+  .replace(/[`*]/g, "")
+  .replace(/\s+/g, " ")
+  .trim();
 ---
 
 <BaseLayout
   title={part ? `${page.title}: endpoints ${part.start}–${part.end} · API` : page.kind === "api" ? page.title : `${page.title} · API`}
-  description={page.description}
+  description={summary}
   markdownUrl={page.markdownHref}
   socialImage={socialImage}
   noindex={part !== undefined}

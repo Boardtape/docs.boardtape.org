@@ -8,6 +8,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { cleanSchema } from "./openapi-text.mjs";
 
 const repo = resolve(process.env.BOARDTAPE_REPO ?? "../boardtape");
 const ref = process.argv[2] ?? "origin/main";
@@ -27,8 +28,8 @@ try {
     cwd: work,
     stdio: ["ignore", "inherit", "inherit"],
   });
-  const schema = JSON.parse(readFileSync(out, "utf8"));
-  // The heading and introduction of the reference's first page; the rest is as generated.
+  const schema = cleanSchema(JSON.parse(readFileSync(out, "utf8")));
+  // The heading and introduction of the reference's first page; cleanSchema words the rest for readers.
   schema.info.title = "Boardtape HTTP API";
   schema.info.description =
     "Every endpoint of `/api/v1`, generated from Boardtape's source on the `main` branch, which can be ahead of " +

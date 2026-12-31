@@ -8,6 +8,10 @@ sidebar:
 
 Use this guide if you run containers without Compose. If you can use Compose, [Install with Docker Compose](/users/how-to/install-docker-compose/) needs fewer steps.
 
+<Aside type="caution" title="Release candidate">
+`0.1.0rc4` is for testing and not yet for real use.
+</Aside>
+
 1. Create the two folders, owned by the user the container runs as:
 
    ```bash
@@ -47,3 +51,7 @@ Downloads work without the sidecar, but YouTube may refuse some of them. To add 
 
 3. Remove the Boardtape container, and run it again with two more options: `--network boardtape` and `-e BOARDTAPE__YOUTUBE__POT_BASE_URL=http://pot:4416`.
 4. Check in **Settings**, **Sources** that the sidecar answers.
+
+## Next
+
+[Add a recording](/users/how-to/add-a-recording/).
