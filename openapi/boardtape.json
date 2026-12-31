@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Boardtape HTTP API",
-    "version": "0.1.0rc4",
+    "version": "0.1.0rc5.dev0",
     "description": "Every endpoint of `/api/v1`, generated from Boardtape's source on the `main` branch, which can be ahead of the latest release. For authentication, paging, errors and limits, see [API conventions](/developers/reference/api-conventions/)."
   },
   "paths": {
@@ -35,7 +35,8 @@
               }
             }
           }
-        }
+        },
+        "security": []
       }
     },
     "/api/v1/system/diagnostics": {
@@ -67,7 +68,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/setup": {
@@ -99,7 +108,8 @@
               }
             }
           }
-        }
+        },
+        "security": []
       },
       "post": {
         "tags": [
@@ -139,7 +149,8 @@
               }
             }
           }
-        }
+        },
+        "security": []
       }
     },
     "/api/v1/events": {
@@ -193,7 +204,32 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "curl",
+            "label": "cURL",
+            "source": "curl --no-buffer --request GET \\\n  --url '<base-url>/api/v1/events' \\\n  --header 'Authorization: Bearer <token>'"
+          },
+          {
+            "lang": "typescript",
+            "label": "TypeScript",
+            "source": "const url = '<base-url>/api/v1/events';\nconst options = {method: 'GET', headers: {Authorization: 'Bearer <token>'}};\n\nconst res = await fetch(url, options);\nif (!res.ok || !res.body) throw new Error(`${res.status} ${await res.text()}`);\n\nconst reader = res.body.pipeThrough(new TextDecoderStream()).getReader();\nlet buffer = '';\nwhile (true) {\n  const {value, done} = await reader.read();\n  if (done) break;\n  buffer += value;\n  // A blank line ends each event.\n  const events = buffer.split(/\\r?\\n\\r?\\n/);\n  buffer = events.pop() ?? '';\n  for (const event of events) console.log(event);\n}"
+          },
+          {
+            "lang": "python",
+            "label": "Python",
+            "source": "import requests\n\nurl = \"<base-url>/api/v1/events\"\n\nheaders = {\"Authorization\": \"Bearer <token>\"}\n\nwith requests.get(url, headers=headers, stream=True) as response:\n    response.raise_for_status()\n    for line in response.iter_lines(decode_unicode=True):\n        if line:\n            print(line)"
+          }
+        ]
       }
     },
     "/api/v1/auth/sign-in": {
@@ -228,7 +264,8 @@
               }
             }
           }
-        }
+        },
+        "security": []
       }
     },
     "/api/v1/auth/session": {
@@ -260,7 +297,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/auth/sign-out": {
@@ -285,7 +327,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/auth/password": {
@@ -320,7 +367,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/auth/first-password": {
@@ -355,7 +407,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "homeAssistant": []
+          }
+        ]
       }
     },
     "/api/v1/auth/reset-password": {
@@ -390,7 +447,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "homeAssistant": []
+          }
+        ]
       }
     },
     "/api/v1/auth/end-other-sessions": {
@@ -422,7 +484,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/auth/keys": {
@@ -489,7 +556,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ]
       },
       "post": {
         "tags": [
@@ -529,7 +601,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/auth/keys/{key_id}": {
@@ -565,7 +642,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/audit-log": {
@@ -632,7 +714,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/jobs": {
@@ -738,7 +828,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/jobs/{job_id}": {
@@ -783,7 +881,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/jobs/{job_id}/log": {
@@ -919,7 +1025,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/jobs/{job_id}/retry": {
@@ -964,7 +1078,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/jobs/{job_id}/cancel": {
@@ -1009,7 +1131,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/plugins": {
@@ -1041,7 +1171,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/plugins/instances": {
@@ -1126,7 +1264,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       },
       "post": {
         "tags": [
@@ -1166,7 +1312,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/plugins/instances/{instance_id}": {
@@ -1211,7 +1365,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       },
       "patch": {
         "tags": [
@@ -1264,7 +1426,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       },
       "delete": {
         "tags": [
@@ -1300,7 +1470,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/plugins/instances/{instance_id}/health": {
@@ -1345,7 +1523,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/plugins/instances/{instance_id}/test-notification": {
@@ -1390,7 +1576,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/plugins/instances/{instance_id}/library-sources": {
@@ -1435,7 +1629,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/plugins/instances/{instance_id}/downloader": {
@@ -1480,7 +1682,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/plugins/music-assistant/found": {
@@ -1512,7 +1722,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/plugins/youtube/yt-dlp/update": {
@@ -1544,7 +1762,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/settings": {
@@ -1576,7 +1802,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/bookmarklet": {
@@ -1639,7 +1873,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/libraries": {
@@ -1706,7 +1948,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       },
       "post": {
         "tags": [
@@ -1746,7 +1996,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/libraries/layout-preview": {
@@ -1788,7 +2046,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/libraries/{library_id}": {
@@ -1831,7 +2097,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       },
       "patch": {
         "tags": [
@@ -1882,7 +2156,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/libraries/{library_id}/relayout": {
@@ -1925,7 +2207,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/performances": {
@@ -2061,7 +2351,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/performances/{performance_id}": {
@@ -2106,7 +2404,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       },
       "patch": {
         "tags": [
@@ -2159,7 +2465,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       },
       "delete": {
         "tags": [
@@ -2202,7 +2516,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/performances/{performance_id}/artwork": {
@@ -2243,7 +2565,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       },
       "put": {
         "tags": [
@@ -2296,7 +2626,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       },
       "delete": {
         "tags": [
@@ -2339,7 +2677,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/performances/{performance_id}/check": {
@@ -2384,7 +2730,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/performances/{performance_id}/republish": {
@@ -2446,7 +2800,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/performances/{performance_id}/download": {
@@ -2491,7 +2853,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/libraries/{library_id}/check": {
@@ -2534,7 +2904,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/libraries/{library_id}/check-schedule": {
@@ -2577,7 +2955,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       },
       "put": {
         "tags": [
@@ -2628,7 +3014,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/performances/{performance_id}/restore": {
@@ -2673,7 +3067,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/performances/{performance_id}/tracklists": {
@@ -2718,7 +3120,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/performances/{performance_id}/tracklists/{tracklist_id}/activate": {
@@ -2774,7 +3184,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/performances/{performance_id}/tracklists/{tracklist_id}": {
@@ -2830,7 +3248,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/performances/{performance_id}/tracklists/{tracklist_id}/edits/preview": {
@@ -2896,7 +3322,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/performances/{performance_id}/tracklists/{tracklist_id}/edits": {
@@ -2962,7 +3396,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/ingest/recognise": {
@@ -3004,7 +3446,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/libraries/{library_id}/ingest/previews": {
@@ -3057,7 +3507,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/libraries/{library_id}/ingest/previews/{job_id}": {
@@ -3111,7 +3569,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/libraries/{library_id}/ingest/previews/{job_id}/thumbnail": {
@@ -3161,7 +3627,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/libraries/{library_id}/ingest/previews/{job_id}/confirm": {
@@ -3215,7 +3689,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/libraries/{library_id}/ingest/tracklists/preview": {
@@ -3268,7 +3750,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/libraries/{library_id}/ingest/tracklists": {
@@ -3321,7 +3811,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/ingest/import-roots": {
@@ -3353,7 +3851,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/libraries/{library_id}/ingest/imports/scan": {
@@ -3406,7 +3912,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/libraries/{library_id}/ingest/imports": {
@@ -3459,7 +3973,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/subscriptions/schedule-check": {
@@ -3501,7 +4023,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/libraries/{library_id}/ingest/previews/{job_id}/subscription-estimate": {
@@ -3566,7 +4096,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/libraries/{library_id}/ingest/previews/{job_id}/subscribe": {
@@ -3631,7 +4169,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/subscriptions": {
@@ -3698,7 +4244,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/subscriptions/{subscription_id}": {
@@ -3743,7 +4297,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       },
       "delete": {
         "tags": [
@@ -3779,7 +4341,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/subscriptions/{subscription_id}/pause": {
@@ -3824,7 +4394,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/subscriptions/{subscription_id}/resume": {
@@ -3869,7 +4447,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/api/v1/subscriptions/{subscription_id}/run": {
@@ -3914,7 +4500,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ]
       }
     }
   },
@@ -10090,6 +10684,26 @@
           "message"
         ],
         "title": "YtDlpUpdate"
+      }
+    },
+    "securitySchemes": {
+      "apiKey": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "bt_...",
+        "description": "An API key, sent as `Authorization: Bearer bt_...`. Create one in Settings, under Security. It acts as the user who made it."
+      },
+      "session": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "boardtape_session",
+        "description": "The cookie that `POST /api/v1/auth/sign-in` sets in a browser. For scripts, use an API key where the operation takes one."
+      },
+      "homeAssistant": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Remote-User-Id",
+        "description": "Home Assistant's own sign-in, inside the Home Assistant app. Home Assistant adds this header when you open Boardtape through it; Boardtape ignores one that a client sends itself. Opened that way, Boardtape needs no API key or session for its other operations either."
       }
     }
   },
