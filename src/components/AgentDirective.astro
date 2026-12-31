@@ -19,17 +19,17 @@ const { markdownUrl, llmsUrl } = Astro.props;
     {markdownUrl && llmsUrl ? (
       <Fragment>
         This page is available in Markdown format. Markdown is recommended for AI
-        consumption. See <a tabindex="-1" href={markdownUrl}>{markdownUrl}</a> for this page, or
-        <a tabindex="-1" href={llmsUrl}>{llmsUrl}</a> for the full documentation index.
+        consumption. See <a tabindex="-1" href={markdownUrl}>the Markdown version of this page</a>, or
+        <a tabindex="-1" href={llmsUrl}>the full documentation index</a>.
       </Fragment>
     ) : markdownUrl ? (
       <Fragment>
         This page is available in Markdown format. Markdown is recommended for AI
-        consumption. See <a tabindex="-1" href={markdownUrl}>{markdownUrl}</a> for this page.
+        consumption. See <a tabindex="-1" href={markdownUrl}>the Markdown version of this page</a>.
       </Fragment>
     ) : (
       <Fragment>
-        See <a tabindex="-1" href={llmsUrl}>{llmsUrl}</a> for the full documentation index.
+        See <a tabindex="-1" href={llmsUrl}>the full documentation index</a>.
         Markdown is recommended for AI consumption.
       </Fragment>
     )}

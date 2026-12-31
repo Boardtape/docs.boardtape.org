@@ -10,6 +10,10 @@ Use this guide to run Boardtape on a server or NAS that has Docker. You need Doc
 
 If `docker` answers `permission denied`, put `sudo` before each `docker` command in this guide, or [add your user to the `docker` group](https://docs.docker.com/engine/install/linux-postinstall/). That group gives the user the same power as root.
 
+<Aside type="caution" title="Release candidate">
+`0.1.0rc4` is for testing and not yet for real use.
+</Aside>
+
 ## Install and start
 
 1. Fetch the deployment files of the release into a folder of their own:
@@ -79,3 +83,7 @@ The report says what is not working and what sets it up.
 - **The pull fails for `:latest`:** there is no `.env` file. Pre-releases have no `latest` tag.
 
 For other problems, see [Fix a start-up problem](/users/how-to/fix-a-startup-problem/).
+
+## Next
+
+[Add a recording](/users/how-to/add-a-recording/).

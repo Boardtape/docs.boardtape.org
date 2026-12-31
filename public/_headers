@@ -3,6 +3,7 @@
 # because it holds the hash of each inline script, and Nimbus adds rules for its agent files.
 
 /*
+  Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin

@@ -1,14 +1,19 @@
 ---
-title: Install in Home Assistant
-description: Install the Boardtape app in Home Assistant, create a library in the media folder and turn on its own port.
+title: Install the Boardtape app in Home Assistant
+description: Install the Boardtape app (once called an add-on) in Home Assistant, create a library in the media folder and turn on its own port.
 diataxis: how-to
 sidebar:
+  label: Install in Home Assistant
   order: 4
 ---
 
 Use this guide to run Boardtape inside Home Assistant. You need Home Assistant 2026.12.0 or later, on Home Assistant OS, on a 64-bit machine. It needs about 200 MiB of memory, and [more while it processes a long recording](/users/how-to/find-out-why-a-job-failed/#if-a-job-runs-out-of-memory). The app is experimental. (Home Assistant called its apps add-ons until 2026.)
 
 If Boardtape is new to you, start with the tutorial [Play your first live set in Home Assistant](/users/tutorials/home-assistant-music-assistant/).
+
+<Aside type="caution" title="Release candidate">
+`0.1.0rc4` is for testing and not yet for real use.
+</Aside>
 
 ## Install the app
 
@@ -34,7 +39,7 @@ Save your changes before you leave Boardtape through Home Assistant's sidebar. H
 
 Boardtape opens on an empty **Archive**, which shows the first steps. Choose **Create a library**, and keep the folder `/media/boardtape`. It is the only folder in the media folder that the app can write.
 
-To play your sets, go on with [Connect Music Assistant](/users/how-to/connect-music-assistant/).
+Then [add a recording](/users/how-to/add-a-recording/). To play your sets, go on with [Connect Music Assistant](/users/how-to/connect-music-assistant/).
 
 ## Open Boardtape outside Home Assistant
 

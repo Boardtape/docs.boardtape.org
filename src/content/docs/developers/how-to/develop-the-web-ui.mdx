@@ -31,8 +31,8 @@ For the tokens, classes and shared components that a screen uses, see [Design sy
 2. [Make an API key](/developers/how-to/call-the-api/#make-an-api-key), and queue a job that does nothing:
 
    ```bash
-   curl -s -X POST -H "Authorization: Bearer $BOARDTAPE_KEY" -H "Content-Type: application/json" \
-     -d '{}' "$BOARDTAPE_URL/development/fake-jobs"
+   curl -s -X POST -H "Authorization: Bearer $API_KEY" -H "Content-Type: application/json" \
+     -d '{}' "$API_URL/development/fake-jobs"
    ```
 
 ## Serve the built UI from the server

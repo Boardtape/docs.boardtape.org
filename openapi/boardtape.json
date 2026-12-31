@@ -44,7 +44,7 @@
           "system"
         ],
         "summary": "Diagnostics",
-        "description": "The diagnostics report, and the same as redacted text (CFG-10, SEC-7).",
+        "description": "The diagnostics report, and the same as redacted text.",
         "operationId": "system_diagnostics",
         "responses": {
           "200": {
@@ -148,7 +148,7 @@
           "events"
         ],
         "summary": "Events",
-        "description": "Live job events, as server-sent events: ``ready``, then ``job`` events, then ``reconnect``.\n\n``ready`` comes first: fetch the job list after it. Each ``job`` event is a\njob's new state. The server ends every stream within 4 minutes with a\n``reconnect`` event; open a new stream then, and fetch the list again.\nEvents have no ids and are not replayed.",
+        "description": "Live job events, as server-sent events: `ready`, then `job` events, then `reconnect`.\n\n`ready` comes first: fetch the job list after it. Each `job` event is a\njob's new state. The server ends every stream within 4 minutes with a\n`reconnect` event; open a new stream then, and fetch the list again.\nEvents have no ids and are not replayed.",
         "operationId": "events_stream",
         "responses": {
           "200": {
@@ -202,7 +202,7 @@
           "auth"
         ],
         "summary": "Sign In",
-        "description": "Sign in with a username and password, and start a session (AUTH-1, AUTH-3, AUTH-4).",
+        "description": "Sign in with a username and password, and start a session.",
         "operationId": "auth_sign_in",
         "requestBody": {
           "content": {
@@ -237,7 +237,7 @@
           "auth"
         ],
         "summary": "Get Session",
-        "description": "Who the request is signed in as: ``401`` when it is not signed in.",
+        "description": "Who the request is signed in as: `401` when it is not signed in.",
         "operationId": "auth_session",
         "responses": {
           "200": {
@@ -294,7 +294,7 @@
           "auth"
         ],
         "summary": "Change Password",
-        "description": "Change your password, giving the current one. Ends every other session (AUTH-5).\n\nThrough Home Assistant, which needs no Boardtape session, every session\nends: they are all on HA-10's own port (ADR-0023 decision 26). A user with\nno password sets a first one instead (``409 auth.no_password``).\n\nWrong current passwords count towards the sign-in throttle (AUTH-3), as\nsign-in failures for the same username.",
+        "description": "Change your password, giving the current one. Ends every other session.\n\nThrough Home Assistant, which needs no Boardtape session, every session\nends: they are all on the app's own port. A user with\nno password sets a first one instead (`409 auth.no_password`).\n\nWrong current passwords count towards the sign-in throttle, as\nsign-in failures for the same username.",
         "operationId": "auth_change_password",
         "requestBody": {
           "content": {
@@ -329,7 +329,7 @@
           "auth"
         ],
         "summary": "First Password",
-        "description": "Set a first username and password, to sign in on HA-10's own port (ADR-0023 decision 26).\n\nFor a user Home Assistant's sign-in made, who has no password: it needs no\ncurrent one, and AUTH-2's rule applies. ``409 auth.password_already_set``\nfor a user who has one, who changes it instead; ``422 auth.username_taken``\nfor another user's username.",
+        "description": "Set a first username and password, to sign in on the app's own port.\n\nFor a user Home Assistant's sign-in made, who has no password: it needs no\ncurrent one, and at least 12 characters. `409 auth.password_already_set`\nfor a user who has one, who changes it instead; `422 auth.username_taken`\nfor another user's username.",
         "operationId": "auth_first_password",
         "requestBody": {
           "content": {
@@ -364,7 +364,7 @@
           "auth"
         ],
         "summary": "Reset Password",
-        "description": "Reset your own lost password through Home Assistant, without the current one (HA-10).\n\nHome Assistant's sign-in is the authority (ADR-0032): a Boardtape session\nand an API key are each refused with ``403 auth.home_assistant_required``.\nAUTH-2's rule applies. Every session of yours ends, since they are all on\nHA-10's own port; your API keys keep working. A user with no password sets\na first one instead (``409 auth.no_password``).",
+        "description": "Reset your own lost password through Home Assistant, without the current one.\n\nHome Assistant's sign-in is the authority: a Boardtape session\nand an API key are each refused with `403 auth.home_assistant_required`.\nThe new password needs at least 12 characters. Every session of yours ends, since they are all on\nthe app's own port; your API keys keep working. A user with no password sets\na first one instead (`409 auth.no_password`).",
         "operationId": "auth_reset_password",
         "requestBody": {
           "content": {
@@ -399,7 +399,7 @@
           "auth"
         ],
         "summary": "End Other Sessions",
-        "description": "End every session of yours but this one: other browsers are signed out (AUTH-5).",
+        "description": "End every session of yours but this one: other browsers are signed out.",
         "operationId": "auth_end_other_sessions",
         "responses": {
           "200": {
@@ -496,7 +496,7 @@
           "auth"
         ],
         "summary": "Create Api Key",
-        "description": "Create an API key that acts as you. The answer holds the key, once (AUTH-7).",
+        "description": "Create an API key that acts as you. The answer holds the key, once.",
         "operationId": "auth_create_key",
         "requestBody": {
           "required": true,
@@ -538,7 +538,7 @@
           "auth"
         ],
         "summary": "Revoke Api Key",
-        "description": "Revoke one of your API keys: it stops working at once. ``404`` if you have no such key.",
+        "description": "Revoke one of your API keys: it stops working at once. `404` if you have no such key.",
         "operationId": "auth_revoke_key",
         "parameters": [
           {
@@ -641,7 +641,7 @@
           "jobs"
         ],
         "summary": "List Jobs",
-        "description": "Jobs, newest first (ACT-1, ACT-2).",
+        "description": "Jobs, newest first.",
         "operationId": "jobs_list",
         "parameters": [
           {
@@ -747,7 +747,7 @@
           "jobs"
         ],
         "summary": "Get Job",
-        "description": "One job, with what its detail view needs (ACT-3, ACT-6).",
+        "description": "One job, with what its detail view needs.",
         "operationId": "jobs_get",
         "parameters": [
           {
@@ -792,7 +792,7 @@
           "jobs"
         ],
         "summary": "Get Job Log",
-        "description": "A job's log, oldest first (ACT-3). Its text was redacted before it was stored (SEC-7).",
+        "description": "A job's log, oldest first. Its text was redacted before it was stored.",
         "operationId": "jobs_log",
         "parameters": [
           {
@@ -928,7 +928,7 @@
           "jobs"
         ],
         "summary": "Retry Job",
-        "description": "Queue a failed or cancelled job again (ACT-6). Idempotent.\n\nThe answer is the job queued, which is another job when one with the same\nwork was already active. A pipeline step that waits on a step that was\ncancelled or failed is retried from the earliest such step, and the answer\nis that job (``retry_target``). A pipeline step's followers, which a cancel\ncancelled with it, are queued again behind it, and the steps the operator\ncancelled themselves stay cancelled (``retry_step``, PIPE-1).",
+        "description": "Queue a failed or cancelled job again. Idempotent.\n\nThe answer is the job queued, which is another job when one with the same\nwork was already active. A pipeline step that waits on a step that was\ncancelled or failed is retried from the earliest such step, and the answer\nis that job (`retry_target`). A pipeline step's followers, which a cancel\ncancelled with it, are queued again behind it, and the steps the operator\ncancelled themselves stay cancelled (`retry_step`).",
         "operationId": "jobs_retry",
         "parameters": [
           {
@@ -973,7 +973,7 @@
           "jobs"
         ],
         "summary": "Cancel Job",
-        "description": "Cancel a queued or running job (ACT-6). Idempotent.\n\nA running job is ``cancelling`` until its worker has stopped it, then\n``cancelled``; the event stream reports both. A cancelled pipeline step\nmakes its performance *needs attention* (``after_cancel``, PIPE-1).",
+        "description": "Cancel a queued or running job. Idempotent.\n\nA running job is `cancelling` until its worker has stopped it, then\n`cancelled`; the event stream reports both. A cancelled pipeline step\nmakes its performance *needs attention* (`after_cancel`).",
         "operationId": "jobs_cancel",
         "parameters": [
           {
@@ -1018,7 +1018,7 @@
           "plugins"
         ],
         "summary": "List Plugins",
-        "description": "The installed plugins, with their states and what configuring one takes (CFG-3, CFG-4).",
+        "description": "The installed plugins, with their states and what configuring one takes.",
         "operationId": "plugins_list",
         "responses": {
           "200": {
@@ -1133,7 +1133,7 @@
           "plugins"
         ],
         "summary": "Create Instance",
-        "description": "Create a plugin instance, once the plugin has accepted its settings (CFG-3, CFG-6).",
+        "description": "Create a plugin instance, once the plugin has accepted its settings.",
         "operationId": "plugin_instances_create",
         "requestBody": {
           "required": true,
@@ -1218,7 +1218,7 @@
           "plugins"
         ],
         "summary": "Update Instance",
-        "description": "Change a plugin instance. A change the plugin refuses saves nothing (CFG-3).",
+        "description": "Change a plugin instance. A change the plugin refuses saves nothing.",
         "operationId": "plugin_instances_update",
         "parameters": [
           {
@@ -1271,7 +1271,7 @@
           "plugins"
         ],
         "summary": "Delete Instance",
-        "description": "Delete a plugin instance that nothing uses, with its secrets (CFG-12).\n\nA refusal names what uses it, and changes nothing. A player's deliveries\nare kept under its name.",
+        "description": "Delete a plugin instance that nothing uses, with its secrets.\n\nA refusal names what uses it, and changes nothing. A player's deliveries\nare kept under its name.",
         "operationId": "plugin_instances_delete",
         "parameters": [
           {
@@ -1309,7 +1309,7 @@
           "plugins"
         ],
         "summary": "Check Instance Health",
-        "description": "Run the instance's health check now, and keep its result with the time it ran (CFG-5).",
+        "description": "Run the instance's health check now, and keep its result with the time it ran.",
         "operationId": "plugin_instances_check_health",
         "parameters": [
           {
@@ -1354,7 +1354,7 @@
           "plugins"
         ],
         "summary": "Send Test Notification",
-        "description": "Send a player instance a test notification now, and answer with the result (PLY-7).",
+        "description": "Send a player instance a test notification now, and answer with the result.",
         "operationId": "plugin_instances_send_test_notification",
         "parameters": [
           {
@@ -1399,7 +1399,7 @@
           "plugins"
         ],
         "summary": "List Library Sources",
-        "description": "The library sources of a player's media server, to choose from (PLY-6).",
+        "description": "The library sources of a player's media server, to choose from.",
         "operationId": "plugin_instances_list_library_sources",
         "parameters": [
           {
@@ -1444,7 +1444,7 @@
           "plugins"
         ],
         "summary": "Show Downloader",
-        "description": "What a source instance downloads with: versions, and its sidecar (CFG-8).",
+        "description": "What a source instance downloads with: versions, and its sidecar.",
         "operationId": "plugin_instances_show_downloader",
         "parameters": [
           {
@@ -1489,7 +1489,7 @@
           "plugins"
         ],
         "summary": "Find Music Assistant",
-        "description": "The Music Assistant app in this Home Assistant, to offer without its address (PLY-6).",
+        "description": "The Music Assistant app in this Home Assistant, to offer without its address.",
         "operationId": "music_assistant_find",
         "responses": {
           "200": {
@@ -1521,7 +1521,7 @@
           "plugins"
         ],
         "summary": "Update Ytdlp",
-        "description": "Update yt-dlp now: the newest from the Python package index, if it is newer (SRC-8).",
+        "description": "Update yt-dlp now: the newest from the Python package index, if it is newer.",
         "operationId": "youtube_update_yt_dlp",
         "responses": {
           "200": {
@@ -1553,7 +1553,7 @@
           "settings"
         ],
         "summary": "List Settings",
-        "description": "The boot-time settings in effect, and where each came from (CFG-2).",
+        "description": "The boot-time settings in effect, and where each came from.",
         "operationId": "settings_list",
         "responses": {
           "200": {
@@ -1585,7 +1585,7 @@
           "bookmarklet"
         ],
         "summary": "Make",
-        "description": "Make the bookmarklet for an address the operator confirmed (CFG-7).",
+        "description": "Make the bookmarklet for an address the operator confirmed.",
         "operationId": "bookmarklet_make",
         "parameters": [
           {
@@ -1648,7 +1648,7 @@
           "libraries"
         ],
         "summary": "List Libraries",
-        "description": "The libraries, by id (LIB-4).",
+        "description": "The libraries, by id.",
         "operationId": "libraries_list",
         "parameters": [
           {
@@ -1713,7 +1713,7 @@
           "libraries"
         ],
         "summary": "Create Library",
-        "description": "Create a library on a storage instance, which first writes its marker (LIB-1, LIB-3).",
+        "description": "Create a library on a storage instance, which first writes its marker.",
         "operationId": "libraries_create",
         "requestBody": {
           "required": true,
@@ -1755,7 +1755,7 @@
           "libraries"
         ],
         "summary": "Preview Library Layout",
-        "description": "The paths a layout gives a sample performance, before it is saved (PUB-6).",
+        "description": "The paths a layout gives a sample performance, before it is saved.",
         "operationId": "libraries_preview_layout",
         "requestBody": {
           "content": {
@@ -1838,7 +1838,7 @@
           "libraries"
         ],
         "summary": "Update Library",
-        "description": "Rename a library, or change its layout, genre or player targets (LIB-2, LIB-5, PUB-6).\n\nA new layout applies to what is published from then on (PUB-12).",
+        "description": "Rename a library, or change its layout, genre or player targets.\n\nA new layout applies to what is published from then on.",
         "operationId": "libraries_update",
         "parameters": [
           {
@@ -1891,7 +1891,7 @@
           "libraries"
         ],
         "summary": "Relayout Library",
-        "description": "Move the library's published files to the paths its layout now gives (PUB-12).\n\nQueues the library's move, or finds the one already queued, and answers\nwith it. The job tells the library's players the old and the new paths.",
+        "description": "Move the library's published files to the paths its layout now gives.\n\nQueues the library's move, or finds the one already queued, and answers\nwith it. The job tells the library's players the old and the new paths.",
         "operationId": "libraries_relayout",
         "parameters": [
           {
@@ -1934,7 +1934,7 @@
           "performances"
         ],
         "summary": "List Performances",
-        "description": "Performances, newest added first, or by the date performed (ARC-1).",
+        "description": "Performances, newest added first, or by the date performed.",
         "operationId": "performances_list",
         "parameters": [
           {
@@ -2070,7 +2070,7 @@
           "performances"
         ],
         "summary": "Get Performance",
-        "description": "One performance, with what its page shows (ARC-3, ARC-5).",
+        "description": "One performance, with what its page shows.",
         "operationId": "performances_get",
         "parameters": [
           {
@@ -2113,7 +2113,7 @@
           "performances"
         ],
         "summary": "Edit Performance",
-        "description": "Edit the performance's title, performer and date, and republish it (PUB-5, PIPE-4).\n\nA field that is cleared (``null``, or text that is empty once cleaned)\ntakes the source's value again at once, from the metadata stored on the\nperformance's first recording; it is empty only if the source has none.\nA cleared performer takes the active tracklist's performer when it names\none, before the source's. A performer the operator sets is kept whatever\nthe tracklists or the source say later; the same text as now is not an\nedit, so saving the form unchanged leaves the performer to the tracklist.",
+        "description": "Edit the performance's title, performer and date, and republish it.\n\nA field that is cleared (`null`, or text that is empty once cleaned)\ntakes the source's value again at once, from the metadata stored on the\nperformance's first recording; it is empty only if the source has none.\nA cleared performer takes the active tracklist's performer when it names\none, before the source's. A performer the operator sets is kept whatever\nthe tracklists or the source say later; the same text as now is not an\nedit, so saving the form unchanged leaves the performer to the tracklist.",
         "operationId": "performances_edit",
         "parameters": [
           {
@@ -2166,7 +2166,7 @@
           "performances"
         ],
         "summary": "Delete Performance",
-        "description": "Delete the performance to its library's trash, and tell its players (REC-7).",
+        "description": "Delete the performance to its library's trash, and tell its players.",
         "operationId": "performances_delete",
         "parameters": [
           {
@@ -2211,7 +2211,7 @@
           "performances"
         ],
         "summary": "Get Artwork",
-        "description": "The cover, made from the uploaded artwork or the source's thumbnail; ``404`` if neither.",
+        "description": "The cover, made from the uploaded artwork or the source's thumbnail; `404` if neither.",
         "operationId": "performances_artwork",
         "parameters": [
           {
@@ -2250,7 +2250,7 @@
           "performances"
         ],
         "summary": "Replace Artwork",
-        "description": "Replace the performance's artwork with an uploaded image, and republish it (PUB-3).",
+        "description": "Replace the performance's artwork with an uploaded image, and republish it.",
         "operationId": "performances_replace_artwork",
         "parameters": [
           {
@@ -2303,7 +2303,7 @@
           "performances"
         ],
         "summary": "Remove Uploaded Artwork",
-        "description": "Remove the uploaded artwork: the cover comes from the source's thumbnail again (PUB-3).",
+        "description": "Remove the uploaded artwork: the cover comes from the source's thumbnail again.",
         "operationId": "performances_remove_artwork",
         "parameters": [
           {
@@ -2348,7 +2348,7 @@
           "performances"
         ],
         "summary": "Check Performance",
-        "description": "Check the performance's files against the library (REC-1, REC-2, ARC-4).",
+        "description": "Check the performance's files against the library.",
         "operationId": "performances_check",
         "parameters": [
           {
@@ -2393,7 +2393,7 @@
           "performances"
         ],
         "summary": "Republish Performance",
-        "description": "Publish the performance again, restoring its missing files (ARC-4, REC-3, REC-6).",
+        "description": "Publish the performance again, restoring its missing files.",
         "operationId": "performances_republish",
         "parameters": [
           {
@@ -2455,7 +2455,7 @@
           "performances"
         ],
         "summary": "Download Performance",
-        "description": "Download the recording again, then publish it (REC-6).",
+        "description": "Download the recording again, then publish it.",
         "operationId": "performances_download",
         "parameters": [
           {
@@ -2500,7 +2500,7 @@
           "libraries"
         ],
         "summary": "Check Library",
-        "description": "Check every published file of the library against it (REC-1, REC-2).",
+        "description": "Check every published file of the library against it.",
         "operationId": "libraries_check",
         "parameters": [
           {
@@ -2543,7 +2543,7 @@
           "libraries"
         ],
         "summary": "Get Check Schedule",
-        "description": "The library's scheduled check (REC-9): off until it is turned on.",
+        "description": "The library's scheduled check: off until it is turned on.",
         "operationId": "libraries_check_schedule",
         "parameters": [
           {
@@ -2584,7 +2584,7 @@
           "libraries"
         ],
         "summary": "Set Check Schedule",
-        "description": "Turn the library's scheduled check on or off, or change when it runs (REC-9).",
+        "description": "Turn the library's scheduled check on or off, or change when it runs.",
         "operationId": "libraries_set_check_schedule",
         "parameters": [
           {
@@ -2637,7 +2637,7 @@
           "performances"
         ],
         "summary": "Restore Performance",
-        "description": "Restore the performance from the trash, and tell its players (REC-8).",
+        "description": "Restore the performance from the trash, and tell its players.",
         "operationId": "performances_restore",
         "parameters": [
           {
@@ -2682,7 +2682,7 @@
           "tracklists"
         ],
         "summary": "List Tracklists",
-        "description": "A performance's tracklists, the active one first (SET-1).",
+        "description": "A performance's tracklists, the active one first.",
         "operationId": "tracklists_list",
         "parameters": [
           {
@@ -2727,7 +2727,7 @@
           "tracklists"
         ],
         "summary": "Activate Tracklist",
-        "description": "Make a tracklist the active one, as the operator's choice (SET-2, PD-6, PIPE-4).",
+        "description": "Make a tracklist the active one, as the operator's choice.",
         "operationId": "tracklists_activate",
         "parameters": [
           {
@@ -2783,7 +2783,7 @@
           "tracklists"
         ],
         "summary": "Read Tracklist",
-        "description": "One tracklist, its rows and the chapter plan it gives (SET-4, SET-6).",
+        "description": "One tracklist, its rows and the chapter plan it gives.",
         "operationId": "tracklists_read",
         "parameters": [
           {
@@ -2839,7 +2839,7 @@
           "tracklists"
         ],
         "summary": "Preview Edit",
-        "description": "The plan an edit would give, and its problems (SET-5, SET-6). Stores nothing.",
+        "description": "The plan an edit would give, and its problems. Stores nothing.",
         "operationId": "tracklists_preview_edit",
         "parameters": [
           {
@@ -2905,7 +2905,7 @@
           "tracklists"
         ],
         "summary": "Save Edit",
-        "description": "Save an edit as a new, active tracklist, keep the original, and republish (SET-7).",
+        "description": "Save an edit as a new, active tracklist, keep the original, and republish.",
         "operationId": "tracklists_save_edit",
         "parameters": [
           {
@@ -2971,7 +2971,7 @@
           "ingest"
         ],
         "summary": "Recognise",
-        "description": "Which source claims a URL, offline and at once (ING-2). Queues nothing.",
+        "description": "Which source claims a URL, offline and at once. Queues nothing.",
         "operationId": "ingest_recognise",
         "requestBody": {
           "content": {
@@ -3013,7 +3013,7 @@
           "ingest"
         ],
         "summary": "Create Preview",
-        "description": "Queue the preview of a URL for a library: a job that asks its source (ING-3, ING-4).\n\nAsking again while that job is queued or running returns the same job.",
+        "description": "Queue the preview of a URL for a library: a job that asks its source.\n\nAsking again while that job is queued or running returns the same job.",
         "operationId": "ingest_previews_create",
         "parameters": [
           {
@@ -3120,7 +3120,7 @@
           "ingest"
         ],
         "summary": "Get Preview Thumbnail",
-        "description": "The item's thumbnail, which the preview job fetched; ``404`` if it has none.",
+        "description": "The item's thumbnail, which the preview job fetched; `404` if it has none.",
         "operationId": "ingest_previews_thumbnail",
         "parameters": [
           {
@@ -3170,7 +3170,7 @@
           "ingest"
         ],
         "summary": "Confirm Preview",
-        "description": "Add a preview's recordings to the library and queue their jobs (ING-12, PIPE-3).\n\nIdempotent: confirming again returns the same performances and jobs, and\nqueues nothing (API-5). A live or upcoming item is refused and never\nqueued (ING-5).",
+        "description": "Add a preview's recordings to the library and queue their jobs.\n\nIdempotent: confirming again returns the same performances and jobs, and\nqueues nothing. A live or upcoming item is refused and never\nqueued.",
         "operationId": "ingest_previews_confirm",
         "parameters": [
           {
@@ -3224,7 +3224,7 @@
           "ingest"
         ],
         "summary": "Preview Tracklist",
-        "description": "What a draft holds and the chapters it gives (ING-8). Stores and queues nothing.",
+        "description": "What a draft holds and the chapters it gives. Stores and queues nothing.",
         "operationId": "ingest_tracklists_preview",
         "parameters": [
           {
@@ -3277,7 +3277,7 @@
           "ingest"
         ],
         "summary": "Submit Tracklist",
-        "description": "Check a draft again and queue its import (ING-11, ING-12).\n\nIdempotent: the same draft sent again returns the same job and queues\nnothing while that job is queued, running or has succeeded (API-5). A\ndraft that gives fewer chapters than the active tracklist needs the\noperator's answer first (SET-2): see the module docstring.",
+        "description": "Check a draft again and queue its import.\n\nIdempotent: the same draft sent again returns the same job and queues\nnothing while that job is queued, running or has succeeded. A\ndraft that gives fewer chapters than the active tracklist needs the\noperator's answer first, in `fewer_chapters`; without it, the request is refused with `409 tracklist.fewer_chapters`.",
         "operationId": "ingest_tracklists_submit",
         "parameters": [
           {
@@ -3330,7 +3330,7 @@
           "ingest"
         ],
         "summary": "Import Roots",
-        "description": "The import roots files can be imported from (IMP-1, ING-15).",
+        "description": "The import roots files can be imported from.",
         "operationId": "ingest_import_roots",
         "responses": {
           "200": {
@@ -3362,7 +3362,7 @@
           "ingest"
         ],
         "summary": "Scan Import",
-        "description": "What importing the folder would do with each file: the dry run (IMP-2, ING-15).",
+        "description": "What importing the folder would do with each file: the dry run.",
         "operationId": "ingest_imports_scan",
         "parameters": [
           {
@@ -3415,7 +3415,7 @@
           "ingest"
         ],
         "summary": "Queue Import",
-        "description": "Queue one import job per file the scan accepts (IMP-3). Idempotent (IMP-5, API-5).",
+        "description": "Queue one import job per file the scan accepts. Idempotent.",
         "operationId": "ingest_imports_queue",
         "parameters": [
           {
@@ -3468,7 +3468,7 @@
           "subscriptions"
         ],
         "summary": "Check Schedule",
-        "description": "A schedule, checked, with its next three run times (SUB-1). Touches nothing.",
+        "description": "A schedule, checked, with its next three run times. Touches nothing.",
         "operationId": "subscriptions_check_schedule",
         "requestBody": {
           "content": {
@@ -3511,7 +3511,7 @@
           "ingest"
         ],
         "summary": "Estimate Subscription",
-        "description": "What subscribing with these choices would queue on the first run (SUB-2, ING-4).",
+        "description": "What subscribing with these choices would queue on the first run.",
         "operationId": "ingest_previews_subscription_estimate",
         "parameters": [
           {
@@ -3576,7 +3576,7 @@
           "ingest"
         ],
         "summary": "Subscribe",
-        "description": "Subscribe the library to the preview's playlist or channel, and queue its first run.\n\nThe first run applies the backfill choice (SUB-2). ``409\nsubscription.exists`` if the library already subscribes to it.",
+        "description": "Subscribe the library to the preview's playlist or channel, and queue its first run.\n\nThe first run applies the backfill choice. `409\nsubscription.exists` if the library already subscribes to it.",
         "operationId": "ingest_previews_subscribe",
         "parameters": [
           {
@@ -3640,7 +3640,7 @@
           "subscriptions"
         ],
         "summary": "List Subscriptions",
-        "description": "Every subscription, by id, with its schedule, its last and next runs (SUB-5).",
+        "description": "Every subscription, by id, with its schedule, its last and next runs.",
         "operationId": "subscriptions_list",
         "parameters": [
           {
@@ -3707,7 +3707,7 @@
           "subscriptions"
         ],
         "summary": "Get Subscription",
-        "description": "One subscription (SUB-5).",
+        "description": "One subscription.",
         "operationId": "subscriptions_get",
         "parameters": [
           {
@@ -3750,7 +3750,7 @@
           "subscriptions"
         ],
         "summary": "Delete Subscription",
-        "description": "Delete the subscription and its schedule; its performances are kept (SUB-4).",
+        "description": "Delete the subscription and its schedule; its performances are kept.",
         "operationId": "subscriptions_delete",
         "parameters": [
           {
@@ -3788,7 +3788,7 @@
           "subscriptions"
         ],
         "summary": "Pause Subscription",
-        "description": "Pause the subscription's schedule (SUB-4). Idempotent.",
+        "description": "Pause the subscription's schedule. Idempotent.",
         "operationId": "subscriptions_pause",
         "parameters": [
           {
@@ -3833,7 +3833,7 @@
           "subscriptions"
         ],
         "summary": "Resume Subscription",
-        "description": "Resume the subscription's schedule, from now (SUB-4). Idempotent.",
+        "description": "Resume the subscription's schedule, from now. Idempotent.",
         "operationId": "subscriptions_resume",
         "parameters": [
           {
@@ -3878,7 +3878,7 @@
           "subscriptions"
         ],
         "summary": "Run Subscription",
-        "description": "Queue a run now, or find the one queued or running (SUB-4).",
+        "description": "Queue a run now, or find the one queued or running.",
         "operationId": "subscriptions_run",
         "parameters": [
           {
@@ -4066,7 +4066,7 @@
           "version"
         ],
         "title": "ArtworkOut",
-        "description": "What the performance's cover is made from (PUB-3)."
+        "description": "What the performance's cover is made from."
       },
       "AttentionStep": {
         "properties": {
@@ -4097,7 +4097,7 @@
           "status"
         ],
         "title": "AttentionStep",
-        "description": "The step that failed or was cancelled, for a performance that needs attention (PIPE-1)."
+        "description": "The step that failed or was cancelled, for a performance that needs attention."
       },
       "AuditEntryInfo": {
         "properties": {
@@ -4419,7 +4419,7 @@
           "skipped"
         ],
         "title": "ChapterPlan",
-        "description": "The chapters the active tracklist gives the recording (ARC-3)."
+        "description": "The chapters the active tracklist gives the recording."
       },
       "CheckSchedule": {
         "properties": {
@@ -4438,7 +4438,7 @@
               }
             ],
             "title": "Preset",
-            "description": "hourly, every_6_hours or daily; null for ``cron``."
+            "description": "hourly, every_6_hours or daily; null for `cron`."
           },
           "cron": {
             "anyOf": [
@@ -4473,7 +4473,7 @@
           "enabled"
         ],
         "title": "CheckSchedule",
-        "description": "Whether the library is checked on a schedule, and when (REC-9)."
+        "description": "Whether the library is checked on a schedule, and when."
       },
       "CheckScheduleOut": {
         "properties": {
@@ -4527,7 +4527,7 @@
           "last_run_at"
         ],
         "title": "CheckScheduleOut",
-        "description": "The library's scheduled check (REC-9)."
+        "description": "The library's scheduled check."
       },
       "CreateAdmin": {
         "properties": {
@@ -4615,7 +4615,7 @@
               }
             ],
             "title": "Player Instance Id",
-            "description": "Null once the player instance is deleted: its deliveries are kept, under its name (CFG-12)."
+            "description": "Null once the player instance is deleted: its deliveries are kept, under its name."
           },
           "player_name": {
             "type": "string",
@@ -4682,7 +4682,7 @@
           "attempted_at"
         ],
         "title": "DeliveryOut",
-        "description": "A player's latest result for the publication (PLY-2)."
+        "description": "A player's latest result for the publication."
       },
       "DiagnosticCheck": {
         "properties": {
@@ -4792,7 +4792,7 @@
           "text"
         ],
         "title": "DiagnosticsReport",
-        "description": "The diagnostics report (CFG-10)."
+        "description": "The diagnostics report."
       },
       "Downloader": {
         "properties": {
@@ -4875,7 +4875,7 @@
           "hint"
         ],
         "title": "DownloaderComponent",
-        "description": "One part of what a source downloads with (CFG-8)."
+        "description": "One part of what a source downloads with."
       },
       "DraftPlan": {
         "properties": {
@@ -5095,7 +5095,7 @@
           "warnings"
         ],
         "title": "DraftRow",
-        "description": "One row of a draft's tracklist, and what the chapter plan does with it (ING-8)."
+        "description": "One row of a draft's tracklist, and what the chapter plan does with it."
       },
       "DraftTracklist": {
         "properties": {
@@ -5214,7 +5214,7 @@
           "plan"
         ],
         "title": "DraftTracklist",
-        "description": "One tracklist a draft holds (ING-8)."
+        "description": "One tracklist a draft holds."
       },
       "EditPreview": {
         "properties": {
@@ -5243,7 +5243,7 @@
           "problems"
         ],
         "title": "EditPreview",
-        "description": "The plan an edit would give, and what is wrong with its rows (SET-5, SET-6)."
+        "description": "The plan an edit would give, and what is wrong with its rows."
       },
       "EditedRow": {
         "properties": {
@@ -5300,7 +5300,7 @@
         },
         "type": "object",
         "title": "EditedRow",
-        "description": "One row of an edited tracklist, as the chapter editor holds it (SET-4)."
+        "description": "One row of an edited tracklist, as the chapter editor holds it."
       },
       "EndedSessions": {
         "properties": {
@@ -5415,7 +5415,7 @@
           "active_provider"
         ],
         "title": "FewerChapters",
-        "description": "A draft that would replace the active tracklist but give fewer chapters (SET-2).\n\nThe operator answers before confirming: keep the active tracklist, or use\nthe import. Both counts are chapter plans against the same recording length."
+        "description": "A draft that would replace the active tracklist but give fewer chapters.\n\nThe operator answers before confirming: keep the active tracklist, or use\nthe import. Both counts are chapter plans against the same recording length."
       },
       "FewerChaptersAnswer": {
         "properties": {
@@ -5575,7 +5575,7 @@
           "hint"
         ],
         "title": "FoundMusicAssistant",
-        "description": "A Music Assistant app that Boardtape found inside Home Assistant (PLY-6)."
+        "description": "A Music Assistant app that Boardtape found inside Home Assistant."
       },
       "FoundMusicAssistantList": {
         "properties": {
@@ -5680,7 +5680,7 @@
           "checked_at"
         ],
         "title": "HealthResult",
-        "description": "The result of a health check (CFG-5)."
+        "description": "The result of a health check."
       },
       "ImportAccepted": {
         "properties": {
@@ -5733,7 +5733,7 @@
           "performer"
         ],
         "title": "ImportAccepted",
-        "description": "A file that would be imported, and the performance it would become (IMP-2)."
+        "description": "A file that would be imported, and the performance it would become."
       },
       "ImportFailure": {
         "properties": {
@@ -5761,7 +5761,7 @@
             "maxLength": 4096,
             "minLength": 1,
             "title": "Root",
-            "description": "The import root, as ``GET /api/v1/ingest/import-roots`` lists it."
+            "description": "The import root, as `GET /api/v1/ingest/import-roots` lists it."
           },
           "directory": {
             "type": "string",
@@ -5805,7 +5805,7 @@
           "failed"
         ],
         "title": "ImportQueued",
-        "description": "What a real run did: the report, the jobs it queued, and any it could not (IMP-3)."
+        "description": "What a real run did: the report, the jobs it queued, and any it could not."
       },
       "ImportReport": {
         "properties": {
@@ -5847,7 +5847,7 @@
           "skipped"
         ],
         "title": "ImportReport",
-        "description": "What importing a folder does with each file in it (IMP-2)."
+        "description": "What importing a folder does with each file in it."
       },
       "ImportRoot": {
         "properties": {
@@ -5862,7 +5862,7 @@
           "path"
         ],
         "title": "ImportRoot",
-        "description": "An import root: a folder on the server that files may be imported from (IMP-1)."
+        "description": "An import root: a folder on the server that files may be imported from."
       },
       "ImportRoots": {
         "properties": {
@@ -5892,7 +5892,7 @@
           "hint"
         ],
         "title": "ImportRoots",
-        "description": "The import roots that ``imports.roots`` names."
+        "description": "The import roots that `imports.roots` names."
       },
       "ImportSkipped": {
         "properties": {
@@ -5932,7 +5932,7 @@
           "performance_id"
         ],
         "title": "ImportSkipped",
-        "description": "A file that would be skipped, and why (IMP-2)."
+        "description": "A file that would be skipped, and why."
       },
       "IngestAdded": {
         "properties": {
@@ -5950,7 +5950,7 @@
           "skipped_live_or_upcoming": {
             "type": "integer",
             "title": "Skipped Live Or Upcoming",
-            "description": "A listing's items left out because they are live or upcoming (ING-5)."
+            "description": "A listing's items left out because they are live or upcoming."
           }
         },
         "type": "object",
@@ -5960,7 +5960,7 @@
           "skipped_live_or_upcoming"
         ],
         "title": "IngestAdded",
-        "description": "What confirming a preview did (ING-12)."
+        "description": "What confirming a preview did."
       },
       "IngestPreview": {
         "properties": {
@@ -6059,7 +6059,7 @@
           "reason"
         ],
         "title": "IngestPreview",
-        "description": "The preview of a URL for one library (ING-3, ING-4).\n\n``item`` or ``listing`` is set once the job has succeeded, by ``kind``."
+        "description": "The preview of a URL for one library.\n\n`item` or `listing` is set once the job has succeeded, by `kind`."
       },
       "IngestUrl": {
         "properties": {
@@ -6165,7 +6165,7 @@
           "thumbnail": {
             "type": "boolean",
             "title": "Thumbnail",
-            "description": "Whether ``.../thumbnail`` has an image to show."
+            "description": "Whether `.../thumbnail` has an image to show."
           },
           "in_library": {
             "anyOf": [
@@ -6190,7 +6190,7 @@
           "in_library"
         ],
         "title": "ItemPreview",
-        "description": "A single item, as its source describes it (ING-3)."
+        "description": "A single item, as its source describes it."
       },
       "JobAction": {
         "properties": {
@@ -6217,7 +6217,7 @@
           "reason"
         ],
         "title": "JobAction",
-        "description": "Whether an action on a job is available now, and why not when it is not (ACT-6)."
+        "description": "Whether an action on a job is available now, and why not when it is not."
       },
       "JobDetail": {
         "properties": {
@@ -6373,7 +6373,7 @@
                 "type": "null"
               }
             ],
-            "description": "The job this one waits for (``depends_on_id``), while it still exists."
+            "description": "The job this one waits for (`depends_on_id`), while it still exists."
           },
           "warnings": {
             "type": "integer",
@@ -6413,7 +6413,7 @@
           "cancel"
         ],
         "title": "JobDetail",
-        "description": "A job, as its detail view shows it (ACT-3, ACT-6)."
+        "description": "A job, as its detail view shows it."
       },
       "JobError": {
         "properties": {
@@ -6511,7 +6511,7 @@
           "hint"
         ],
         "title": "JobLogLine",
-        "description": "One line of a job's log, redacted before it was stored (SEC-7)."
+        "description": "One line of a job's log, redacted before it was stored."
       },
       "JobRef": {
         "properties": {
@@ -6554,7 +6554,7 @@
           "finished_at"
         ],
         "title": "JobRef",
-        "description": "The performance's latest job of one kind (ACT-7)."
+        "description": "The performance's latest job of one kind."
       },
       "JobStatus": {
         "type": "string",
@@ -6567,7 +6567,7 @@
           "cancelled"
         ],
         "title": "JobStatus",
-        "description": "``jobs.status`` (ADR-0002). A job waiting on ``depends_on_id`` is still queued."
+        "description": "`jobs.status`. A job waiting on `depends_on_id` is still queued."
       },
       "JobSummary": {
         "properties": {
@@ -6737,7 +6737,7 @@
           "updated_at"
         ],
         "title": "JobSummary",
-        "description": "A job's state, as the Activity screen shows it. The ``job`` event's data."
+        "description": "A job's state, as the Activity screen shows it. The `job` event's data."
       },
       "JobWaitsOn": {
         "properties": {
@@ -6761,7 +6761,7 @@
           "status"
         ],
         "title": "JobWaitsOn",
-        "description": "The job a queued job waits for, to name it and link to it (ACT-3)."
+        "description": "The job a queued job waits for, to name it and link to it."
       },
       "LayoutField": {
         "properties": {
@@ -6825,7 +6825,7 @@
           "fields"
         ],
         "title": "LayoutPreview",
-        "description": "The paths a layout gives the sample performance, in the library (PUB-6)."
+        "description": "The paths a layout gives the sample performance, in the library."
       },
       "LayoutPreviewRequest": {
         "properties": {
@@ -6833,7 +6833,7 @@
             "type": "string",
             "maxLength": 1024,
             "title": "Path Layout",
-            "description": "Where each performance's files go: a relative path ending in .m4a, with the fields {performer}, {title}, {date} and {source_id} (PUB-6)."
+            "description": "Where each performance's files go: a relative path ending in .m4a, with the fields {performer}, {title}, {date} and {source_id}."
           },
           "sample": {
             "anyOf": [
@@ -6872,7 +6872,7 @@
             "type": "string",
             "maxLength": 1024,
             "title": "Path Layout",
-            "description": "Where each performance's files go: a relative path ending in .m4a, with the fields {performer}, {title}, {date} and {source_id} (PUB-6).",
+            "description": "Where each performance's files go: a relative path ending in .m4a, with the fields {performer}, {title}, {date} and {source_id}.",
             "default": "{performer}/{date} {title}/{performer} - {title}.m4a"
           },
           "genre": {
@@ -6880,7 +6880,7 @@
             "maxLength": 255,
             "minLength": 1,
             "title": "Genre",
-            "description": "The genre written to tags and CUE files (LIB-2).",
+            "description": "The genre written to tags and CUE files.",
             "default": "DJ Set"
           },
           "player_instance_ids": {
@@ -6951,7 +6951,7 @@
           "updated_at"
         ],
         "title": "LibraryOut",
-        "description": "A library and its settings (LIB-1)."
+        "description": "A library and its settings."
       },
       "LibraryRef": {
         "properties": {
@@ -6977,7 +6977,7 @@
           "id": {
             "type": "string",
             "title": "Id",
-            "description": "The server's id for it: the value of ``library_source``."
+            "description": "The server's id for it: the value of `library_source`."
           },
           "name": {
             "type": "string",
@@ -7017,7 +7017,7 @@
           "chosen": {
             "type": "boolean",
             "title": "Chosen",
-            "description": "Whether the instance's ``library_source`` names it."
+            "description": "Whether the instance's `library_source` names it."
           }
         },
         "type": "object",
@@ -7031,7 +7031,7 @@
           "chosen"
         ],
         "title": "LibrarySource",
-        "description": "A library source of a player's media server, to choose from (PLY-6)."
+        "description": "A library source of a player's media server, to choose from."
       },
       "LibrarySourceList": {
         "properties": {
@@ -7070,7 +7070,7 @@
               {
                 "type": "string",
                 "maxLength": 1024,
-                "description": "Where each performance's files go: a relative path ending in .m4a, with the fields {performer}, {title}, {date} and {source_id} (PUB-6)."
+                "description": "Where each performance's files go: a relative path ending in .m4a, with the fields {performer}, {title}, {date} and {source_id}."
               },
               {
                 "type": "null"
@@ -7084,7 +7084,7 @@
                 "type": "string",
                 "maxLength": 255,
                 "minLength": 1,
-                "description": "The genre written to tags and CUE files (LIB-2)."
+                "description": "The genre written to tags and CUE files."
               },
               {
                 "type": "null"
@@ -7150,7 +7150,7 @@
           "truncated"
         ],
         "title": "ListingPreview",
-        "description": "A playlist or a channel: what confirming it would queue (ING-4)."
+        "description": "A playlist or a channel: what confirming it would queue."
       },
       "NamedRecording": {
         "properties": {
@@ -7272,7 +7272,7 @@
           "sent_at"
         ],
         "title": "NotificationResult",
-        "description": "The result of a test notification (PLY-7)."
+        "description": "The result of a test notification."
       },
       "Page_ApiKeyInfo_": {
         "properties": {
@@ -7536,7 +7536,7 @@
           "republish"
         ],
         "title": "PerformanceChanged",
-        "description": "What an edit of a performance did (PUB-3, PUB-5, PIPE-4)."
+        "description": "What an edit of a performance did."
       },
       "PerformanceDetail": {
         "properties": {
@@ -7724,7 +7724,7 @@
           "source_audio"
         ],
         "title": "PerformanceDetail",
-        "description": "A performance as its page shows it (ARC-3, ARC-5)."
+        "description": "A performance as its page shows it."
       },
       "PerformanceEdit": {
         "properties": {
@@ -7769,7 +7769,7 @@
         "additionalProperties": false,
         "type": "object",
         "title": "PerformanceEdit",
-        "description": "New values for a performance's title, performer and date (PUB-5).\n\nA field left out is kept. ``null``, or text that is empty once cleaned,\nclears it: it takes the source's value again, and is empty only if the\nsource gave none. A cleared performer takes the active tracklist's\nperformer first, when it names one (PUB-5)."
+        "description": "New values for a performance's title, performer and date.\n\nA field left out is kept. `null`, or text that is empty once cleaned,\nclears it: it takes the source's value again, and is empty only if the\nsource gave none. A cleared performer takes the active tracklist's\nperformer first, when it names one."
       },
       "PerformanceRef": {
         "properties": {
@@ -7800,7 +7800,7 @@
           "title"
         ],
         "title": "PerformanceRef",
-        "description": "A performance a preview's item already is in the library (PIPE-3)."
+        "description": "A performance a preview's item already is in the library."
       },
       "PerformanceSort": {
         "type": "string",
@@ -7809,7 +7809,7 @@
           "performed"
         ],
         "title": "PerformanceSort",
-        "description": "The orders of the Archive's list (ARC-1). Both are newest first."
+        "description": "The orders of the Archive's list. Both are newest first."
       },
       "PerformanceState": {
         "type": "string",
@@ -7822,7 +7822,7 @@
           "deleted"
         ],
         "title": "PerformanceState",
-        "description": "``performances.state``: the one visible state of PIPE-1."
+        "description": "`performances.state`: its one visible state."
       },
       "PerformanceSummary": {
         "properties": {
@@ -7922,7 +7922,7 @@
           "updated_at"
         ],
         "title": "PerformanceSummary",
-        "description": "A performance as the Archive lists it (ARC-1)."
+        "description": "A performance as the Archive lists it."
       },
       "PlannedChapter": {
         "properties": {
@@ -7969,7 +7969,7 @@
           "id": {
             "type": "string",
             "title": "Id",
-            "description": "The plugin's id, which an instance's ``plugin`` names. For one that failed to load, the name its package gives it."
+            "description": "The plugin's id, which an instance's `plugin` names. For one that failed to load, the name its package gives it."
           },
           "version": {
             "anyOf": [
@@ -7986,7 +7986,7 @@
           "state": {
             "type": "string",
             "title": "State",
-            "description": "ready; not_configured, when it needs an instance and has none; invalid_configuration, when the saved settings of an instance are not valid; or failed_to_load, when ``error`` says why. More values may be added."
+            "description": "ready; not_configured, when it needs an instance and has none; invalid_configuration, when the saved settings of an instance are not valid; or failed_to_load, when `error` says why. More values may be added."
           },
           "error": {
             "anyOf": [
@@ -8023,7 +8023,7 @@
               }
             ],
             "title": "Config Schema",
-            "description": "The JSON Schema of its settings, secret fields included (``writeOnly``); null when the plugin's settings cannot be described, or it failed to load."
+            "description": "The JSON Schema of its settings, secret fields included (`writeOnly`); null when the plugin's settings cannot be described, or it failed to load."
           },
           "secret_fields": {
             "items": {
@@ -8031,7 +8031,7 @@
             },
             "type": "array",
             "title": "Secret Fields",
-            "description": "The settings that are secret: write-only, sent under ``secrets``."
+            "description": "The settings that are secret: write-only, sent under `secrets`."
           }
         },
         "type": "object",
@@ -8059,7 +8059,7 @@
           "plugin": {
             "type": "string",
             "title": "Plugin",
-            "description": "The plugin's id, as ``GET /plugins`` lists it."
+            "description": "The plugin's id, as `GET /plugins` lists it."
           },
           "name": {
             "type": "string",
@@ -8094,7 +8094,7 @@
             },
             "type": "object",
             "title": "Secrets",
-            "description": "Secret field to its new value. On an update, ``null`` or an empty string clears the secret, and a secret left out keeps its value."
+            "description": "Secret field to its new value. On an update, `null` or an empty string clears the secret, and a secret left out keeps its value."
           }
         },
         "additionalProperties": false,
@@ -8132,7 +8132,7 @@
             "additionalProperties": true,
             "type": "object",
             "title": "Config",
-            "description": "The settings that were set, secret fields left out. Defaults are in the plugin's ``config_schema``."
+            "description": "The settings that were set, secret fields left out. Defaults are in the plugin's `config_schema`."
           },
           "secrets": {
             "items": {
@@ -8274,7 +8274,7 @@
             },
             "type": "object",
             "title": "Secrets",
-            "description": "Secret field to its new value. On an update, ``null`` or an empty string clears the secret, and a secret left out keeps its value."
+            "description": "Secret field to its new value. On an update, `null` or an empty string clears the secret, and a secret left out keeps its value."
           }
         },
         "additionalProperties": false,
@@ -8345,7 +8345,7 @@
           "message"
         ],
         "title": "Problem",
-        "description": "Something wrong with the performance's files or their delivery (ARC-5)."
+        "description": "Something wrong with the performance's files or their delivery."
       },
       "PublicationFileOut": {
         "properties": {
@@ -8395,7 +8395,7 @@
           "checked_at"
         ],
         "title": "PublicationFileOut",
-        "description": "One published file (ARC-3)."
+        "description": "One published file."
       },
       "PublicationOut": {
         "properties": {
@@ -8509,7 +8509,7 @@
           "canonical_url"
         ],
         "title": "Recognised",
-        "description": "What a source made of a URL (ING-2)."
+        "description": "What a source made of a URL."
       },
       "Recognition": {
         "properties": {
@@ -8569,7 +8569,7 @@
           "sources"
         ],
         "title": "Recognition",
-        "description": "Which source claims a URL, offline (ING-2)."
+        "description": "Which source claims a URL, offline."
       },
       "RecordingOut": {
         "properties": {
@@ -8648,7 +8648,7 @@
           "created_at"
         ],
         "title": "RecordingOut",
-        "description": "A recording of the performance, and the source item it came from (ARC-3)."
+        "description": "A recording of the performance, and the source item it came from."
       },
       "Republish": {
         "properties": {
@@ -8664,7 +8664,7 @@
         },
         "type": "object",
         "title": "Republish",
-        "description": "A republish, with the changed files the operator confirms replacing (REC-3)."
+        "description": "A republish, with the changed files the operator confirms replacing."
       },
       "Republished": {
         "properties": {
@@ -8689,7 +8689,7 @@
             },
             "type": "array",
             "title": "Overwrite",
-            "description": "The files taken for replacing: those of ``overwrite`` still changed outside Boardtape when asked."
+            "description": "The files taken for replacing: those of `overwrite` still changed outside Boardtape when asked."
           }
         },
         "type": "object",
@@ -8699,7 +8699,7 @@
           "overwrite"
         ],
         "title": "Republished",
-        "description": "What a republish queued (ARC-4, REC-3)."
+        "description": "What a republish queued."
       },
       "ResetPassword": {
         "properties": {
@@ -8758,7 +8758,7 @@
           "before_backfill"
         ],
         "title": "RunCounts",
-        "description": "A run's counts (SUB-5)."
+        "description": "A run's counts."
       },
       "SamplePerformance": {
         "properties": {
@@ -8833,7 +8833,7 @@
               }
             ],
             "title": "Preset",
-            "description": "hourly, every_6_hours or daily; null for ``cron``."
+            "description": "hourly, every_6_hours or daily; null for `cron`."
           },
           "cron": {
             "anyOf": [
@@ -8860,7 +8860,7 @@
         },
         "type": "object",
         "title": "ScheduleChoice",
-        "description": "When a subscription runs: a preset, or a cron expression of five fields (SUB-1)."
+        "description": "When a subscription runs: a preset, or a cron expression of five fields."
       },
       "ScheduleOut": {
         "properties": {
@@ -8902,7 +8902,7 @@
           "upcoming"
         ],
         "title": "ScheduleOut",
-        "description": "A schedule, and its next three run times (SUB-1)."
+        "description": "A schedule, and its next three run times."
       },
       "SecretFieldState": {
         "properties": {
@@ -8921,7 +8921,7 @@
           "is_set"
         ],
         "title": "SecretFieldState",
-        "description": "A secret field of an instance: whether it has a value, never the value (CFG-6)."
+        "description": "A secret field of an instance: whether it has a value, never the value."
       },
       "SessionInfo": {
         "properties": {
@@ -9005,7 +9005,7 @@
           "password_rule": {
             "type": "string",
             "title": "Password Rule",
-            "description": "The password rule, for the form to show (AUTH-2)."
+            "description": "The password rule, for the form to show."
           },
           "min_password_length": {
             "type": "integer",
@@ -9089,7 +9089,7 @@
           "refused"
         ],
         "title": "SourceAudioOut",
-        "description": "Whether the performance can be published again from its downloaded audio (REC-6)."
+        "description": "Whether the performance can be published again from its downloaded audio."
       },
       "SourceInstanceRef": {
         "properties": {
@@ -9152,7 +9152,7 @@
           "ends_within"
         ],
         "title": "StreamReady",
-        "description": "The ``ready`` event's data: the stream is subscribed; fetch the snapshot now."
+        "description": "The `ready` event's data: the stream is subscribed; fetch the snapshot now."
       },
       "StreamReconnect": {
         "properties": {
@@ -9167,7 +9167,7 @@
           "reason"
         ],
         "title": "StreamReconnect",
-        "description": "The ``reconnect`` event's data: the stream ends here; open a new one."
+        "description": "The `reconnect` event's data: the stream ends here; open a new one."
       },
       "SubscriptionChoice": {
         "properties": {
@@ -9182,7 +9182,7 @@
               "all"
             ],
             "title": "Backfill",
-            "description": "How far back the first run goes: new items only, the most recent ``backfill_count``, or everything.",
+            "description": "How far back the first run goes: new items only, the most recent `backfill_count`, or everything.",
             "default": "new"
           },
           "backfill_count": {
@@ -9197,7 +9197,7 @@
               }
             ],
             "title": "Backfill Count",
-            "description": "For ``recent``: how many of the most recent items."
+            "description": "For `recent`: how many of the most recent items."
           },
           "title_filter": {
             "anyOf": [
@@ -9215,7 +9215,7 @@
           "schedule"
         ],
         "title": "SubscriptionChoice",
-        "description": "What the operator chooses when subscribing (SUB-1, SUB-2, SUB-7)."
+        "description": "What the operator chooses when subscribing."
       },
       "SubscriptionEstimate": {
         "properties": {
@@ -9256,7 +9256,7 @@
           "at_least": {
             "type": "boolean",
             "title": "At Least",
-            "description": "Whether ``would_queue`` is a lower bound: the listing holds more items than a preview lists, and the backfill choice reaches past them."
+            "description": "Whether `would_queue` is a lower bound: the listing holds more items than a preview lists, and the backfill choice reaches past them."
           },
           "subscribed": {
             "anyOf": [
@@ -9268,7 +9268,7 @@
               }
             ],
             "title": "Subscribed",
-            "description": "The id of this library's subscription to this playlist or channel, if it already has one: subscribing again is refused with ``409 subscription.exists``."
+            "description": "The id of this library's subscription to this playlist or channel, if it already has one: subscribing again is refused with `409 subscription.exists`."
           },
           "schedule": {
             "$ref": "#/components/schemas/ScheduleOut"
@@ -9288,7 +9288,7 @@
           "schedule"
         ],
         "title": "SubscriptionEstimate",
-        "description": "What a subscription with these choices would do on its first run (SUB-2, ING-4)."
+        "description": "What a subscription with these choices would do on its first run."
       },
       "SubscriptionOut": {
         "properties": {
@@ -9450,7 +9450,7 @@
           "created_at"
         ],
         "title": "SubscriptionOut",
-        "description": "A subscription, as the Settings screen lists it (SUB-1, SUB-4, SUB-5, SUB-7)."
+        "description": "A subscription, as the Settings screen lists it."
       },
       "SubscriptionRun": {
         "properties": {
@@ -9500,7 +9500,7 @@
           "mode"
         ],
         "title": "TitleFilterIn",
-        "description": "SUB-7's filter on the item title: text looked for anywhere in it, ignoring case."
+        "description": "A filter on the item title: text looked for anywhere in it, ignoring case."
       },
       "TitleFilterOut": {
         "properties": {
@@ -9520,7 +9520,7 @@
           "mode"
         ],
         "title": "TitleFilterOut",
-        "description": "A subscription's title filter (SUB-7)."
+        "description": "A subscription's title filter."
       },
       "TracklistActivated": {
         "properties": {
@@ -9531,7 +9531,7 @@
           "tracklist_chosen": {
             "type": "boolean",
             "title": "Tracklist Chosen",
-            "description": "Whether the operator chose the active tracklist; if not, SET-2's order did."
+            "description": "Whether the operator chose the active tracklist; if not, Boardtape's own order did."
           },
           "tracklists": {
             "items": {
@@ -9579,7 +9579,7 @@
           "content"
         ],
         "title": "TracklistDetail",
-        "description": "One tracklist, its rows and the chapter plan it gives the recording (SET-4, SET-6)."
+        "description": "One tracklist, its rows and the chapter plan it gives the recording."
       },
       "TracklistDraft": {
         "properties": {
@@ -9661,7 +9661,7 @@
               }
             ],
             "title": "Performance Id",
-            "description": "The performance the operator picked for it (ING-9)."
+            "description": "The performance the operator picked for it."
           },
           "url": {
             "anyOf": [
@@ -9675,7 +9675,7 @@
               }
             ],
             "title": "Url",
-            "description": "The address the operator entered for its recording (ING-9)."
+            "description": "The address the operator entered for its recording."
           },
           "fewer_chapters": {
             "anyOf": [
@@ -9686,12 +9686,12 @@
                 "type": "null"
               }
             ],
-            "description": "The operator's answer to the preview's fewer_chapters question (SET-2). Null when there was none."
+            "description": "The operator's answer to the preview's fewer_chapters question. Null when there was none."
           }
         },
         "type": "object",
         "title": "TracklistDraft",
-        "description": "A tracklist handed in on the Ingest screen, and the performance it is for (ING-9).\n\nThe document is ``content``, its bytes in base64, or ``data``, a JSON\nvalue, or both; at most 2 MiB in all."
+        "description": "A tracklist handed in on the Ingest screen, and the performance it is for.\n\nThe document is `content`, its bytes in base64, or `data`, a JSON\nvalue, or both; at most 2 MiB in all."
       },
       "TracklistEdit": {
         "properties": {
@@ -9710,7 +9710,7 @@
           "rows"
         ],
         "title": "TracklistEdit",
-        "description": "An edit of a tracklist: every row, in order (SET-4)."
+        "description": "An edit of a tracklist: every row, in order."
       },
       "TracklistEdited": {
         "properties": {
@@ -9721,7 +9721,7 @@
           "tracklist_chosen": {
             "type": "boolean",
             "title": "Tracklist Chosen",
-            "description": "Whether the operator chose the active tracklist; if not, SET-2's order did."
+            "description": "Whether the operator chose the active tracklist; if not, Boardtape's own order did."
           },
           "tracklists": {
             "items": {
@@ -9854,7 +9854,7 @@
           "created_at"
         ],
         "title": "TracklistOut",
-        "description": "One of the performance's tracklists (SET-1)."
+        "description": "One of the performance's tracklists."
       },
       "TracklistPreview": {
         "properties": {
@@ -9887,7 +9887,7 @@
                 "type": "null"
               }
             ],
-            "description": "Set when the import would replace the active tracklist but give fewer chapters (SET-2): the operator answers in the draft's fewer_chapters before confirming. Null otherwise."
+            "description": "Set when the import would replace the active tracklist but give fewer chapters: the operator answers in the draft's fewer_chapters before confirming. Null otherwise."
           }
         },
         "type": "object",
@@ -9898,7 +9898,7 @@
           "tracklists"
         ],
         "title": "TracklistPreview",
-        "description": "What a draft holds, the chapters it gives, and the performance it is for (ING-8).\n\nStores nothing and queues nothing (ING-11)."
+        "description": "What a draft holds, the chapters it gives, and the performance it is for.\n\nStores nothing and queues nothing."
       },
       "TracklistSubmitted": {
         "properties": {
@@ -9927,7 +9927,7 @@
           "target"
         ],
         "title": "TracklistSubmitted",
-        "description": "A submitted draft: its import job, and the performance it is for (ING-12)."
+        "description": "A submitted draft: its import job, and the performance it is for."
       },
       "TracklistTarget": {
         "properties": {
@@ -9971,7 +9971,7 @@
           "reason"
         ],
         "title": "TracklistTarget",
-        "description": "The performance a draft is for (ING-9, PD-5).\n\nOne of three: ``performance`` is in the library; or ``adds_recording`` is\nthe recording the import adds to the library, and the tracklist waits for\nit; or neither, and ``reason`` says why, and the operator picks a\nperformance or enters its recording's address before submitting."
+        "description": "The performance a draft is for.\n\nOne of three: `performance` is in the library; or `adds_recording` is\nthe recording the import adds to the library, and the tracklist waits for\nit; or neither, and `reason` says why, and the operator picks a\nperformance or enters its recording's address before submitting."
       },
       "Tracklists": {
         "properties": {
@@ -9982,7 +9982,7 @@
           "tracklist_chosen": {
             "type": "boolean",
             "title": "Tracklist Chosen",
-            "description": "Whether the operator chose the active tracklist; if not, SET-2's order did."
+            "description": "Whether the operator chose the active tracklist; if not, Boardtape's own order did."
           },
           "tracklists": {
             "items": {
@@ -10000,7 +10000,7 @@
           "tracklists"
         ],
         "title": "Tracklists",
-        "description": "A performance's tracklists (SET-1)."
+        "description": "A performance's tracklists."
       },
       "TrashJob": {
         "properties": {
@@ -10019,7 +10019,7 @@
           "job"
         ],
         "title": "TrashJob",
-        "description": "What a delete or a restore queued (REC-7, REC-8)."
+        "description": "What a delete or a restore queued."
       },
       "YtDlpUpdate": {
         "properties": {
@@ -10092,5 +10092,63 @@
         "title": "YtDlpUpdate"
       }
     }
-  }
+  },
+  "tags": [
+    {
+      "name": "audit",
+      "description": "The log of security-relevant actions."
+    },
+    {
+      "name": "auth",
+      "description": "Sign in and out, change or reset a password, end sessions and manage API keys."
+    },
+    {
+      "name": "bookmarklet",
+      "description": "Make the bookmarklet that sends a 1001tracklists page to Boardtape."
+    },
+    {
+      "name": "events",
+      "description": "Live job events, as a stream of server-sent events."
+    },
+    {
+      "name": "ingest",
+      "description": "Preview an address, add its recordings, import files and attach tracklists."
+    },
+    {
+      "name": "jobs",
+      "description": "List jobs, read their logs, and cancel or retry them."
+    },
+    {
+      "name": "libraries",
+      "description": "Create and change libraries, check their files and move them to a new layout."
+    },
+    {
+      "name": "performances",
+      "description": "List, edit, republish, delete and restore performances."
+    },
+    {
+      "name": "plugins",
+      "description": "Configure and test sources, storage and players."
+    },
+    {
+      "name": "settings",
+      "description": "Read the boot-time settings in effect."
+    },
+    {
+      "name": "setup",
+      "description": "Create the first administrator."
+    },
+    {
+      "name": "subscriptions",
+      "description": "Follow a YouTube playlist or channel, and run, pause or resume it."
+    },
+    {
+      "name": "system",
+      "description": "The server's health, and a diagnostics report."
+    },
+    {
+      "name": "tracklists",
+      "description": "Read, edit and activate the tracklists of a performance."
+    }
+  ]
 }

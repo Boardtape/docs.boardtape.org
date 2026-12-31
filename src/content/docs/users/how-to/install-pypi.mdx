@@ -12,6 +12,10 @@ Use this guide to run Boardtape without containers. You need:
 - `ffmpeg` and `ffprobe` on `PATH`;
 - [Deno](https://deno.com/) on `PATH`, which yt-dlp uses for YouTube. Without it, fewer formats are found, or none.
 
+<Aside type="caution" title="Release candidate">
+`0.1.0rc4` is for testing and not yet for real use.
+</Aside>
+
 ## Install and start
 
 1. Install the release by its version, because installers skip pre-releases otherwise:
@@ -55,3 +59,7 @@ To run it without Docker, see [the sidecar's own project](https://github.com/Bra
 ## Use PostgreSQL
 
 Install `"boardtape[postgres]==0.1.0rc4"`, set [`database.url`](/users/reference/configuration/#database), and run `boardtape migrate` before `boardtape serve`.
+
+## Next
+
+[Add a recording](/users/how-to/add-a-recording/).
