@@ -74,7 +74,7 @@ Internal links are absolute and end in a slash: `/users/how-to/upgrade/`.
 
 ## Writing
 
-Plain British English, short sentences, no emojis. **Boardtape** is one word and never plural. Say "Home Assistant app", not add-on. Use Boardtape's own terms: performance, recording, tracklist, library, source, player. Examples use invented names, never real artists, titles, video ids or secrets.
+Plain American English, short sentences, no emojis (Boardtape's ADR-0033). Pages written before 2026-12-31 are still British until the site's sweep; a change does not have to convert the text around it. Names that programs read keep their spelling, such as the job state `cancelled`. **Boardtape** is one word and never plural. Say "Home Assistant app", not add-on. Use Boardtape's own terms: performance, recording, tracklist, library, source, player. Examples use invented names, never real artists, titles, video ids or secrets.
 
 ## Design and assets
 
