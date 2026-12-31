@@ -36,6 +36,54 @@ const TAGS = {
   tracklists: "Read, edit and activate the tracklists of a performance.",
 };
 
+// The generated samples wait for one JSON answer, which a stream never gives. These
+// replace them. The placeholders are the ones that the generated samples use.
+const EVENT_SAMPLES = [
+  {
+    lang: "curl",
+    label: "cURL",
+    source: `curl --no-buffer --request GET \\
+  --url '<base-url>/api/v1/events' \\
+  --header 'Authorization: Bearer <token>'`,
+  },
+  {
+    lang: "typescript",
+    label: "TypeScript",
+    source: `const url = '<base-url>/api/v1/events';
+const options = {method: 'GET', headers: {Authorization: 'Bearer <token>'}};
+
+const res = await fetch(url, options);
+if (!res.ok || !res.body) throw new Error(\`\${res.status} \${await res.text()}\`);
+
+const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
+let buffer = '';
+while (true) {
+  const {value, done} = await reader.read();
+  if (done) break;
+  buffer += value;
+  // A blank line ends each event.
+  const events = buffer.split(/\\r?\\n\\r?\\n/);
+  buffer = events.pop() ?? '';
+  for (const event of events) console.log(event);
+}`,
+  },
+  {
+    lang: "python",
+    label: "Python",
+    source: `import requests
+
+url = "<base-url>/api/v1/events"
+
+headers = {"Authorization": "Bearer <token>"}
+
+with requests.get(url, headers=headers, stream=True) as response:
+    response.raise_for_status()
+    for line in response.iter_lines(decode_unicode=True):
+        if line:
+            print(line)`,
+  },
+];
+
 const readable = (text) => {
   let out = text.replace(inParentheses, "").replace(endOfParentheses, "").replaceAll("``", "`");
   for (const [from, to] of REWORDED) out = out.replaceAll(from, to);
@@ -55,6 +103,9 @@ const walk = (value) => {
 export function cleanSchema(schema) {
   walk(schema.paths);
   walk(schema.components);
+  const events = schema.paths["/api/v1/events"]?.get;
+  if (!events) throw new Error("GET /api/v1/events is gone: change EVENT_SAMPLES in scripts/openapi-text.mjs.");
+  events["x-codeSamples"] = EVENT_SAMPLES;
   const used = new Set(
     Object.values(schema.paths).flatMap((path) => Object.values(path).flatMap((operation) => operation.tags ?? [])),
   );
